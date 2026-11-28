@@ -8,6 +8,7 @@ import {
 } from './projectionConfig'
 import type { ProjectionResult } from './projection'
 import { parseProjectionsSnapshotEntry, type ProjectionsSnapshot } from './projectionsSnapshot'
+import { clearCachedSnapshot, readCachedSnapshot, writeCachedSnapshot } from './projectionCache'
 
 export type ProjectionStatus = 'loading' | 'ready' | 'error'
 
@@ -41,8 +42,9 @@ export const SNAPSHOT_FETCH_TIMEOUT_MS = 5_000
 
 /**
  * `BASE_URL` mantém o caminho certo sob o subdiretório do Pages
- * (`/brasileirao-2026/`). `no-cache` força revalidação: um arquivo velho em
- * cache do browser seria aceito pelo hash só se o pacote também fosse velho.
+ * (`/brasileirao-2026/`). O cache HTTP pode ficar com documento velho sem
+ * problema: toda adoção exige `inputHash` igual ao pacote deste build, então
+ * um artefato desatualizado é descartado pelo hash — não exibido.
  */
 const SNAPSHOT_URL = `${import.meta.env.BASE_URL}projecoes.json`
 
@@ -97,6 +99,14 @@ function warnSnapshotIgnored(reason: string): void {
  * (~18 s de simulação evitados). Qualquer falha — 404, rede, JSON malformado,
  * hash divergente — cai no worker, que continua sendo o caminho de verdade.
  *
+ * Cache local (`projectionCache.ts`): o documento adotado é gravado em
+ * `localStorage`, então a visita seguinte restaura a projeção no primeiro
+ * render — sem fetch esperado e sem worker — e confirma em segundo plano
+ * (revalidação que só aplica documento de hash igual; divergência é descarte
+ * silencioso). `retry` ignora cache e fetch de uma vez: é o usuário pedindo
+ * recálculo de verdade. Resultado de worker nunca é cacheado — a proveniência
+ * exibida (`snapshot` vs `worker`) continua fiel à origem.
+ *
  * O worker é one-shot e independente de cenário: ele devolve o resultado bruto
  * (histogramas de posição, curva por posição, backtests). Trocar de cenário é
  * derivação pura em `useMemo` — nunca re-simula, nunca refaz o fetch e nunca
@@ -124,6 +134,9 @@ export function ProjectionProvider({ children, enabled = true }: { children: Rea
   useEffect(() => {
     if (!started) return
     let settled = false
+    // O efeito morreu (retry ou unmount): nada do que estava em voo pode
+    // escrever estado — inclusive a revalidação em segundo plano.
+    let cancelled = false
     let worker: Worker | null = null
     let watchdog: ReturnType<typeof setTimeout> | undefined
     let messageErrorListener: (() => void) | null = null
@@ -189,20 +202,71 @@ export function ProjectionProvider({ children, enabled = true }: { children: Rea
     }
 
     /**
+     * Revalidação em segundo plano: o cache já restaurou um resultado com
+     * hash igual ao build, e o fetch confirma (ou atualiza) o carimbo sem
+     * voltar a `loading`. Divergência de hash é descarte silencioso — a
+     * publicação nova chega com o reload do bundle seguinte. `cancelled`
+     * (e não `settled`, que o próprio adopt já marca) protege contra retry
+     * ou unmount escrevendo estado depois que o efeito morreu.
+     */
+    const revalidateCachedSnapshot = async (adoptedGeneratedAt: string): Promise<void> => {
+      try {
+        const response = await fetch(SNAPSHOT_URL, { cache: 'default', signal: controller.signal })
+        if (cancelled || !response.ok) return
+        const value: unknown = await response.json()
+        if (cancelled) return
+        const snapshot = parseProjectionsSnapshotEntry(value)
+        if (snapshot === null) return
+        const { computeProjectionInputHash } = await import('./projectionInputHash')
+        if (cancelled) return
+        if (snapshot.inputHash !== computeProjectionInputHash()) return
+        if (snapshot.generatedAt === adoptedGeneratedAt) return
+        setRawResult(snapshot.raw)
+        setSnapshotGeneratedAt(snapshot.generatedAt)
+        writeCachedSnapshot(value)
+      } catch {
+        // Revalidação é best effort: rede fora ou abort não podem virar erro na tela.
+      }
+    }
+
+    /**
+     * Restauração instantânea: o cache local já tem o artefato adotado numa
+     * visita anterior. Hash igual ao pacote do build → `ready` no primeiro
+     * render da aba, sem fetch esperado e sem worker; a revalidação confirma
+     * em segundo plano. Hash divergente → cache descartado e fluxo normal.
+     */
+    const restoreCachedSnapshot = async (): Promise<boolean> => {
+      const cached = readCachedSnapshot()
+      if (cached === null) return false
+      const { computeProjectionInputHash } = await import('./projectionInputHash')
+      if (cancelled) return true
+      if (cached.inputHash !== computeProjectionInputHash()) {
+        clearCachedSnapshot()
+        return false
+      }
+      adoptSnapshot(cached)
+      void revalidateCachedSnapshot(cached.generatedAt)
+      return true
+    }
+
+    /**
      * `status` fica em `loading` durante o fetch (ele é rápido, mas evita
      * flash). O artefato só é adotado quando o hash prova que ele veio do
      * mesmo pacote deste build; caso contrário é descartado com um aviso no
-     * console — nunca com erro na tela.
+     * console — nunca com erro na tela. A adoção grava o cache local para a
+     * próxima visita restaurar sem rede.
      */
     const loadSnapshot = async (): Promise<void> => {
       const timeout = setTimeout(() => controller.abort(), SNAPSHOT_FETCH_TIMEOUT_MS)
       let adopted: ProjectionsSnapshot | null = null
+      let adoptedDocument: unknown = null
       try {
-        const response = await fetch(SNAPSHOT_URL, { cache: 'no-cache', signal: controller.signal })
+        const response = await fetch(SNAPSHOT_URL, { cache: 'default', signal: controller.signal })
         if (!response.ok) {
           warnSnapshotIgnored(`HTTP ${response.status}`)
         } else {
-          const snapshot = parseProjectionsSnapshotEntry(await response.json())
+          const value: unknown = await response.json()
+          const snapshot = parseProjectionsSnapshotEntry(value)
           if (snapshot === null) {
             warnSnapshotIgnored('documento fora do contrato')
           } else {
@@ -214,6 +278,7 @@ export function ProjectionProvider({ children, enabled = true }: { children: Rea
               warnSnapshotIgnored('hash de entrada divergente do pacote atual')
             } else {
               adopted = snapshot
+              adoptedDocument = value
             }
           }
         }
@@ -224,15 +289,26 @@ export function ProjectionProvider({ children, enabled = true }: { children: Rea
       }
       // Um desmonte (ou `retry`) durante o fetch não pode reabrir o fluxo.
       if (settled) return
-      if (adopted) adoptSnapshot(adopted)
-      else startWorker()
+      if (adopted && adoptedDocument !== null) {
+        adoptSnapshot(adopted)
+        writeCachedSnapshot(adoptedDocument)
+      } else {
+        startWorker()
+      }
     }
 
-    if (retryCount === 0) void loadSnapshot()
+    const bootstrap = async (): Promise<void> => {
+      if (await restoreCachedSnapshot()) return
+      if (cancelled || settled) return
+      await loadSnapshot()
+    }
+
+    if (retryCount === 0) void bootstrap()
     else startWorker()
 
     return () => {
       settled = true
+      cancelled = true
       clearWatchdog()
       controller.abort()
       if (worker && messageErrorListener) worker.removeEventListener('messageerror', messageErrorListener)

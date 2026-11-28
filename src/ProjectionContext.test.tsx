@@ -10,10 +10,15 @@ import { CURRENT_SEASON_PACK_GENERATED_AT } from './currentSeasonResults'
 import { buildPointOutcomeCurveFromSnapshot, type PointOutcomeCurve } from './pointCurve'
 import { runProjectionRaw } from './projection'
 import { scenarioFromKey } from './projectionConfig'
-import { deriveProjectionResult, scenarioCountsFrom } from './projectionDerived'
+import { deriveProjectionResult } from './projectionDerived'
 import { computeProjectionInputHash } from './projectionInputHash'
 import { parseProjectionsSnapshot } from './projectionsSnapshot'
-import { ANALYTICAL_CUTOFF_UTC } from './sourceMetadata'
+import {
+  PROJECTIONS_CACHE_KEY,
+  readCachedSnapshot,
+  writeCachedSnapshot,
+} from './projectionCache'
+import { snapshotDocument } from './projectionsSnapshotFixture'
 
 /**
  * Bruto real e pequeno: o teste exercita a costura worker → derivação, sem
@@ -78,50 +83,10 @@ function latestWorker(): FakeWorker {
 }
 
 /**
- * Documento no formato de `public/projecoes.json`, montado do próprio bruto.
- * O hash sai de `computeProjectionInputHash()` — o caminho mais legível: o
- * fixture já nasce correspondente ao pacote, sem mock de módulo. Quem quer
- * divergência passa um `inputHash` diferente.
- *
- * `generatedAt` vem da mesma constante que o gerador usa, nunca de um instante
- * literal; `pointCurve` é o agregado bruto da execução, como o schema 2 publica.
+ * `snapshotDocument` vem de `projectionsSnapshotFixture.ts`: documento no
+ * formato de `public/projecoes.json`, montado do bruto real, já nascendo com
+ * o hash do pacote atual (ou divergente, quando o teste passa um hash).
  */
-function snapshotDocument(inputHash: string = computeProjectionInputHash()): Record<string, unknown> {
-  return {
-    schemaVersion: 2,
-    generatedAt: CURRENT_SEASON_PACK_GENERATED_AT,
-    simulations: RAW.simulations,
-    seed: RAW.seed,
-    backtestSimulations: 1,
-    analyticalCutoffUtc: ANALYTICAL_CUTOFF_UTC,
-    inputHash,
-    model: {
-      leagueAverageGoals: RAW.leagueAverageGoals,
-      trainingGoalAverages: RAW.trainingGoalAverages,
-    },
-    clubs: RAW.clubs.map((club) => ({
-      id: club.id,
-      club: club.club,
-      currentPosition: club.currentPosition,
-      currentPoints: club.currentPoints,
-      positionCounts: [...club.positionCounts],
-      scenarioCounts: scenarioCountsFrom(club.positionCounts),
-      pointsStats: { ...club.pointsStats },
-    })),
-    pointsByPosition: RAW.pointsByPosition.map(({ points, positionCounts }) => ({
-      points,
-      positionCounts: [...positionCounts],
-    })),
-    pointCurve: {
-      simulationCount: RAW.pointCurve.simulationCount,
-      points: [...RAW.pointCurve.points],
-      masks: RAW.pointCurve.masks.map((masks) => [...masks]),
-      counts: RAW.pointCurve.counts.map((counts) => [...counts]),
-    },
-    backtest: RAW.backtest,
-    featureBacktest: RAW.featureBacktest,
-  }
-}
 
 /** `Response` mínimo: o provider só lê `ok`, `status` e `json()`. */
 function jsonResponse(body: unknown, init: { ok?: boolean; status?: number } = {}): Response {
@@ -137,6 +102,23 @@ function stubSnapshot(body: unknown): ReturnType<typeof vi.fn> {
   const fetchMock = vi.fn(async () => jsonResponse(body))
   vi.stubGlobal('fetch', fetchMock)
   return fetchMock
+}
+
+/**
+ * Fetch que só resolve quando o teste manda: isola a revalidação em segundo
+ * plano e permite provar o estado intermediário (resultado do cache, carimbo
+ * antigo) antes de o fetch responder. O caminho de restauração não faz fetch,
+ * então a promise pendente é só da revalidação.
+ */
+function stubPendingSnapshot(): { fetchMock: ReturnType<typeof vi.fn>; resolve: (body: unknown) => void } {
+  let resolve!: (response: Response) => void
+  const fetchMock = vi.fn(
+    () => new Promise<Response>((res) => {
+      resolve = res
+    }),
+  )
+  vi.stubGlobal('fetch', fetchMock)
+  return { fetchMock, resolve: (body) => resolve(jsonResponse(body)) }
 }
 
 /** Sem rede: é o padrão dos testes antigos, que só querem o caminho do worker. */
@@ -168,6 +150,9 @@ function sumLibertadores(clubs: readonly { libertadores: number }[]): number {
 beforeEach(() => {
   FakeWorker.instances = []
   vi.stubGlobal('Worker', FakeWorker as unknown as typeof Worker)
+  // jsdom mantém o localStorage entre testes do arquivo: um cache escrito por
+  // uma prova faria a seguinte restaurar em vez de fetch/worker.
+  window.localStorage.clear()
   // O fallback do caminho rápido avisa no console; o teste não precisa do ruído.
   vi.spyOn(console, 'warn').mockImplementation(() => {})
 })
@@ -321,7 +306,7 @@ describe('ProjectionProvider', () => {
     expect(bounds(result.current.result!.pointCurve)).toEqual(bounds(fromWorker.pointCurve))
 
     expect(fetchMock).toHaveBeenCalledTimes(1)
-    expect(fetchMock).toHaveBeenCalledWith(expect.stringMatching(/projecoes\.json$/), expect.objectContaining({ cache: 'no-cache' }))
+    expect(fetchMock).toHaveBeenCalledWith(expect.stringMatching(/projecoes\.json$/), expect.objectContaining({ cache: 'default' }))
   })
 
   it('descarta o snapshot com hash divergente e recalcula no worker', async () => {
@@ -428,6 +413,127 @@ describe('ProjectionProvider', () => {
     expect(result.current.result!.clubProbabilities.map(({ positionCounts }) => positionCounts)).toEqual(
       before.map(({ positionCounts }) => positionCounts),
     )
+  })
+
+  it('restaura o cache local instantaneamente: ready sem worker, fetch só na revalidação', async () => {
+    writeCachedSnapshot(snapshotDocument())
+    const fetchMock = stubSnapshot(snapshotDocument())
+    const { result } = renderHook(() => useProjection(), { wrapper })
+    await flushFastPath()
+
+    expect(result.current.status).toBe('ready')
+    expect(result.current.source).toBe('snapshot')
+    expect(result.current.snapshotGeneratedAt).toBe(CURRENT_SEASON_PACK_GENERATED_AT)
+    expect(result.current.result?.simulations).toBe(40)
+    expect(sumLibertadores(result.current.result!.clubProbabilities)).toBeCloseTo(6, 10)
+    expect(FakeWorker.instances).toHaveLength(0)
+    // A única chamada de rede é a revalidação em segundo plano.
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+  })
+
+  it('cache com hash divergente do build é descartado e o fetch adota o artefato atual', async () => {
+    writeCachedSnapshot(snapshotDocument(STALE_HASH))
+    const fetchMock = stubSnapshot(snapshotDocument())
+    const { result } = renderHook(() => useProjection(), { wrapper })
+    await flushFastPath()
+
+    expect(result.current.status).toBe('ready')
+    expect(result.current.source).toBe('snapshot')
+    expect(FakeWorker.instances).toHaveLength(0)
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    // O cache regravado voltou a bater com o pacote: a próxima visita restaura.
+    expect(readCachedSnapshot()?.inputHash).toBe(computeProjectionInputHash())
+  })
+
+  it('cache fora do contrato é ignorado: o fluxo cai no fetch', async () => {
+    window.localStorage.setItem(PROJECTIONS_CACHE_KEY, JSON.stringify({ schemaVersion: 2 }))
+    stubSnapshotUnavailable()
+    const { result } = renderHook(() => useProjection(), { wrapper })
+    await flushFastPath()
+
+    expect(FakeWorker.instances).toHaveLength(1)
+    act(() => latestWorker().emitMessage(RAW))
+    expect(result.current.source).toBe('worker')
+  })
+
+  it('revalidação em segundo plano atualiza o carimbo sem voltar a carregar', async () => {
+    const earlier = new Date(Date.parse(CURRENT_SEASON_PACK_GENERATED_AT) - 3_600_000).toISOString()
+    writeCachedSnapshot({ ...snapshotDocument(), generatedAt: earlier })
+    const { resolve } = stubPendingSnapshot()
+    const { result } = renderHook(() => useProjection(), { wrapper })
+    await flushFastPath()
+
+    // Estado intermediário provado com o fetch pendente: resultado do cache,
+    // carimbo antigo, nenhum loading entre a restauração e a revalidação.
+    expect(result.current.status).toBe('ready')
+    expect(result.current.snapshotGeneratedAt).toBe(earlier)
+
+    await act(async () => {
+      resolve(snapshotDocument())
+      for (let tick = 0; tick < 10; tick += 1) await Promise.resolve()
+    })
+
+    expect(result.current.status).toBe('ready')
+    expect(result.current.source).toBe('snapshot')
+    expect(result.current.snapshotGeneratedAt).toBe(CURRENT_SEASON_PACK_GENERATED_AT)
+    expect(result.current.result?.simulations).toBe(40)
+    expect(FakeWorker.instances).toHaveLength(0)
+  })
+
+  it('revalidação com hash divergente não altera o resultado restaurado', async () => {
+    writeCachedSnapshot(snapshotDocument())
+    const { resolve } = stubPendingSnapshot()
+    const { result } = renderHook(() => useProjection(), { wrapper })
+    await flushFastPath()
+    const before = result.current.result
+
+    await act(async () => {
+      resolve(snapshotDocument(STALE_HASH))
+      for (let tick = 0; tick < 10; tick += 1) await Promise.resolve()
+    })
+
+    expect(result.current.status).toBe('ready')
+    expect(result.current.snapshotGeneratedAt).toBe(CURRENT_SEASON_PACK_GENERATED_AT)
+    expect(result.current.result).toBe(before)
+    expect(FakeWorker.instances).toHaveLength(0)
+  })
+
+  it('adoção via fetch grava o cache: a segunda visita restaura sem worker', async () => {
+    const fetchMock = stubSnapshot(snapshotDocument())
+    const first = renderHook(() => useProjection(), { wrapper })
+    await flushFastPath()
+    expect(first.result.current.source).toBe('snapshot')
+    first.unmount()
+
+    const second = renderHook(() => useProjection(), { wrapper })
+    await flushFastPath()
+
+    expect(second.result.current.status).toBe('ready')
+    expect(second.result.current.source).toBe('snapshot')
+    expect(second.result.current.snapshotGeneratedAt).toBe(CURRENT_SEASON_PACK_GENERATED_AT)
+    expect(FakeWorker.instances).toHaveLength(0)
+    // 1ª chamada: caminho rápido da primeira visita; 2ª: revalidação do cache restaurado.
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+  })
+
+  it('retry ignora o cache e força o recálculo no worker', async () => {
+    writeCachedSnapshot(snapshotDocument())
+    stubSnapshot(snapshotDocument())
+    const { result } = renderHook(() => useProjection(), { wrapper })
+    await flushFastPath()
+    expect(result.current.source).toBe('snapshot')
+    expect(FakeWorker.instances).toHaveLength(0)
+
+    act(() => result.current.retry())
+
+    expect(FakeWorker.instances).toHaveLength(1)
+    expect(result.current.status).toBe('loading')
+    act(() => latestWorker().emitMessage(RAW))
+    expect(result.current.status).toBe('ready')
+    expect(result.current.source).toBe('worker')
+    // O cache não é apagado nem regravado pelo retry: a próxima visita segue
+    // com o artefato publicado, que continua batendo com o pacote.
+    expect(readCachedSnapshot()?.inputHash).toBe(computeProjectionInputHash())
   })
 })
 
