@@ -6,6 +6,7 @@ import { cutoffLabel } from './seasonFacts'
 import { ScoreLine } from './ScoreLine'
 import { filterAtOrBeforeAnalyticalCutoff } from './sourceMetadata'
 import { EmptyState } from './EmptyState'
+import { SortIndicator } from './icons'
 import { useTableSort, type SortableColumn } from './useTableSort'
 
 const PAGE_SIZE = 25
@@ -159,7 +160,7 @@ export function ResultsTable({ matches = currentSeasonResults }: { matches?: rea
                     <th key={column.id} scope="col" className={column.numeric ? 'numeric sortable' : 'sortable'} aria-sort={ariaSort(column.id)}>
                       <button type="button" className="sort-button" onClick={() => toggleSort(column.id)}>
                         {column.header}
-                        <span className="sort-indicator" aria-hidden="true">{ariaSort(column.id) === 'ascending' ? ' ↑' : ariaSort(column.id) === 'descending' ? ' ↓' : ' ↕'}</span>
+                        <span className="sort-indicator" aria-hidden="true"><SortIndicator ariaSort={ariaSort(column.id)} /></span>
                       </button>
                     </th>
                   ))}

@@ -1,5 +1,6 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
+import { BrowserRouter } from 'react-router-dom'
 import App from './App'
 import { AppErrorBoundary } from './AppErrorBoundary'
 import './styles.css'
@@ -31,7 +32,15 @@ window.addEventListener('vite:preloadError', (event) => {
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <AppErrorBoundary>
-      <App />
+      {/*
+        `BASE_URL` carrega o base path do Pages (`/brasileirao-2026/`) no build
+        de publicação: rotas profundas como /projecoes funcionam no subdiretório.
+        Deep links diretos são servidos pelo 404.html (cópia do index.html
+        emitida no build com GITHUB_PAGES=true).
+      */}
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
+        <App />
+      </BrowserRouter>
     </AppErrorBoundary>
   </React.StrictMode>,
 )

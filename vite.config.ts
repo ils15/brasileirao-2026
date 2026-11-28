@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
-import { defineConfig } from 'vitest/config'
+import { copyFileSync, readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { defineConfig, type Plugin } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 
 /** Saída de um comando git; `null` quando o git ou o repositório não existem. */
@@ -35,9 +36,28 @@ function resolveBuildTime(): string | null {
   return Number.isNaN(date.getTime()) ? null : date.toISOString()
 }
 
+/**
+ * Deep links do react-router no GitHub Pages: o Pages não tem SPA fallback e
+ * responde 404 para caminhos desconhecidos — servindo o 404.html como cópia
+ * do index.html, o app sobe em qualquer rota direta e o router resolve o
+ * pathname. Só faz sentido no build publicado; em dev o Vite já cai no index.
+ */
+function pages404Fallback(): Plugin {
+  return {
+    name: 'pages-404-fallback',
+    apply: 'build',
+    // `closeBundle` roda depois da escrita do dist: copia o index.html já
+    // renderizado (com assets resolvidos e base aplicada).
+    closeBundle() {
+      if (process.env.GITHUB_PAGES !== 'true') return
+      copyFileSync(resolve('dist', 'index.html'), resolve('dist', '404.html'))
+    },
+  }
+}
+
 export default defineConfig({
   base: process.env.GITHUB_PAGES === 'true' ? '/brasileirao-2026/' : '/',
-  plugins: [react()],
+  plugins: [react(), pages404Fallback()],
   define: {
     __APP_VERSION__: JSON.stringify(packageVersion),
     __BUILD_SHA__: JSON.stringify(gitOutput(['rev-parse', 'HEAD']) ?? 'dev'),
@@ -59,7 +79,7 @@ export default defineConfig({
       output: {
         codeSplitting: {
           groups: [
-            { name: 'react-vendor', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
+            { name: 'react-vendor', test: /node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/ },
             // Histórico (≈424 KB de fonte) é compartilhado só por abas lazy e
             // pelo worker. Sem grupo próprio, o Rolldown o promove ao chunk
             // inicial por ser dependência comum; aqui ele vira chunk sob demanda.

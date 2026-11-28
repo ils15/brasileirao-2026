@@ -17,11 +17,22 @@ export type AsyncStatusProps =
 
 /**
  * Estado assíncrono padronizado: as superfícies não repetem marcação nem
- * papéis, e o erro nunca aparece sem o caminho de recuperação.
+ * papéis, e o erro nunca aparece sem o caminho de recuperação. O carregamento
+ * mostra a mensagem + linhas de skeleton (puro CSS; a animação respeita
+ * `prefers-reduced-motion` pela regra global).
  */
 export function AsyncStatus(props: AsyncStatusProps): JSX.Element {
   if (props.phase === 'loading') {
-    return <p className="projection-status" role="status">{props.message}</p>
+    return (
+      <div className="projection-status" role="status">
+        <p className="projection-status-message">{props.message}</p>
+        <div className="skeleton" aria-hidden="true">
+          <span className="skeleton-line skeleton-line--wide" />
+          <span className="skeleton-line" />
+          <span className="skeleton-line skeleton-line--short" />
+        </div>
+      </div>
+    )
   }
   return (
     <div className="projection-status projection-error" role="alert">

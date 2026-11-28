@@ -1,0 +1,19 @@
+{
+  "name": "Brasileirão 2026 — Painel da Série A",
+  "short_name": "Brasileirão 2026",
+  "description": "Classificação, probabilidades de vagas, simulador de cenários e auditoria de dados da Série A 2026 — atualizado automaticamente após cada rodada.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a1220",
+  "theme_color": "#0a1220",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

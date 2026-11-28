@@ -4,14 +4,21 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
-    <!-- Tema antes de qualquer CSS/módulo: o valor salvo vale no primeiro paint, sem flash claro. -->
+    <!-- Tema antes de qualquer CSS/módulo: o modo salvo (incluindo `system`) é
+         resolvido para um tema concreto — o CSS só conhece `light` e `dark`. -->
     <script>
-      try {
-        var saved = localStorage.getItem('br2026-theme')
-        document.documentElement.dataset.theme = saved === 'light' || saved === 'dark' || saved === 'system' ? saved : 'system'
-      } catch (error) {
-        document.documentElement.dataset.theme = 'system'
-      }
+      (function () {
+        var mode = 'system'
+        try {
+          var saved = localStorage.getItem('br2026-theme')
+          if (saved === 'light' || saved === 'dark') mode = saved
+        } catch (error) {
+          mode = 'system'
+        }
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        var dark = mode === 'dark' || (mode === 'system' && prefersDark)
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+      })()
     </script>
     <style>
       html { background: #f4f5f1; }
@@ -21,13 +28,17 @@
     </style>
     <meta name="theme-color" content="#f4f5f1" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0a1220" media="(prefers-color-scheme: dark)" />
-    <meta name="description" content="Painel do Brasileirão Série A 2026: classificação oficial, projeções Monte Carlo, calendário e auditoria de dados em snapshot estático." />
+    <meta name="description" content="Classificação, probabilidades de Libertadores e rebaixamento, simulador de cenários e auditoria de dados do Brasileirão Série A 2026 — atualizado automaticamente após cada rodada." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="canonical" href="https://ils15.github.io/brasileirao-2026/" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Brasileirão 2026" />
+    <meta property="og:locale" content="pt_BR" />
     <meta property="og:title" content="Brasileirão 2026 — Painel da Série A" />
-    <meta property="og:description" content="Painel do Brasileirão Série A 2026: classificação oficial, projeções Monte Carlo, calendário e auditoria de dados em snapshot estático." />
+    <meta property="og:description" content="Classificação, probabilidades de vagas, simulador de cenários e auditoria de dados da Série A 2026 — atualizado automaticamente após cada rodada." />
     <meta property="og:url" content="https://ils15.github.io/brasileirao-2026/" />
+    <meta name="twitter:card" content="summary" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />

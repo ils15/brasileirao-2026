@@ -1,6 +1,8 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { BrowserRouter, MemoryRouter } from 'react-router-dom'
+import type { ReactElement } from 'react'
 import snapshotJson from '../public/projecoes.json?raw'
 import { ProjectionPanel } from './ProjectionSection'
 import { deriveProjectionResult, runProjection, runProjectionRaw } from './projection'
@@ -9,6 +11,11 @@ import { EXPECTED_SIMULATION_COUNT } from './ProjectionContext'
 import { parseProjectionsSnapshot } from './projectionsSnapshot'
 
 const percentFormat = new Intl.NumberFormat('pt-BR', { style: 'percent', minimumFractionDigits: 2, maximumFractionDigits: 2 })
+
+/** ProjectionPanel consome `useSearchParams` (?vista=): todo render precisa de router. */
+function renderWithRouter(ui: ReactElement): ReturnType<typeof render> {
+  return render(<MemoryRouter>{ui}</MemoryRouter>)
+}
 
 /**
  * Menor chave de cenário que produz a linha G-n — a mesma busca canônica que o
@@ -38,7 +45,8 @@ describe('painel de projeções', () => {
   it('apresenta probabilidades por clube, distribuições de pontuação exata e as limitações do modelo', { timeout: 30_000 }, async () => {
     const user = userEvent.setup()
     const result = runProjection({ simulations: 8, seed: 123 })
-    render(<ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
+    renderWithRouter(
+      <ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
 
     expect(screen.getByRole('heading', { name: 'O que ainda pode acontecer' })).toBeInTheDocument()
     expect(screen.getByRole('status')).toHaveTextContent('Projeção concluída')
@@ -104,7 +112,8 @@ describe('painel de projeções', () => {
   it('colapsa pontuações consecutivas de mesmo valor exibido em uma faixa com uma barra', { timeout: 30_000 }, async () => {
     const user = userEvent.setup()
     const result = runProjection({ simulations: 8, seed: 123 })
-    render(<ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
+    renderWithRouter(
+      <ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
 
     await user.click(screen.getByRole('tab', { name: 'Por pontuação' }))
 
@@ -215,7 +224,8 @@ describe('painel de projeções', () => {
   it('expõe o resumo completo só no nome acessível da barra, sem duplicar o texto visível', { timeout: 30_000 }, async () => {
     const user = userEvent.setup()
     const result = runProjection({ simulations: 8, seed: 123 })
-    render(<ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
+    renderWithRouter(
+      <ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
 
     await user.click(screen.getByRole('tab', { name: 'Por pontuação' }))
 
@@ -267,7 +277,8 @@ describe('painel de projeções', () => {
     const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
 
     const result = runProjection({ simulations: 8, seed: 123 })
-    render(<ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
+    renderWithRouter(
+      <ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
 
     const zones = screen.getByRole('region', { name: /Zonas possíveis por clube/ })
     const points = screen.getByRole('region', { name: /Pontos finais projetados por clube/ })
@@ -311,7 +322,8 @@ describe('painel de projeções', () => {
 
   it('alinha cada valor projetado com seu cabeçalho sem descartar pontos presentes', { timeout: 30_000 }, () => {
     const result = runProjection({ simulations: 8, seed: 123 })
-    render(<ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
+    renderWithRouter(
+      <ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
 
     const points = screen.getByRole('region', { name: /Pontos finais projetados por clube/ })
     const headerCount = within(points).getAllByRole('columnheader').length
@@ -350,7 +362,8 @@ describe('painel de projeções', () => {
         { points: 50, outcome: 'relegation', successes: 10, denominator: 100, probability: 0.1, lower95: 0.06, upper95: 0.14, clusterCount: 100, lowSample: false },
       ],
     }
-    render(<ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
+    renderWithRouter(
+      <ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
 
     await user.click(screen.getByRole('tab', { name: 'Por pontuação' }))
     await user.click(screen.getByRole('button', { name: 'Sul-Americana' }))
@@ -382,7 +395,8 @@ describe('painel de projeções', () => {
         { points: 50, outcome: 'relegation', successes: 1, denominator: 8, probability: 1 / 8, lower95: 0.02, upper95: 0.3, clusterCount: 4, lowSample: true },
       ],
     }
-    render(<ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
+    renderWithRouter(
+      <ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
 
     await user.click(screen.getByRole('tab', { name: 'Por pontuação' }))
     await user.click(screen.getByRole('button', { name: 'Libertadores' }))
@@ -413,7 +427,8 @@ describe('painel de projeções', () => {
         { points: 52, outcome: 'title', successes: 100, denominator: 100, probability: 1, lower95: 0.97, upper95: 1, clusterCount: 100, lowSample: false },
       ],
     }
-    render(<ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
+    renderWithRouter(
+      <ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
 
     await user.click(screen.getByRole('tab', { name: 'Por pontuação' }))
     await user.click(screen.getByRole('button', { name: 'Campeão' }))
@@ -484,7 +499,8 @@ describe('painel de projeções', () => {
         },
       ],
     }
-    render(<ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
+    renderWithRouter(
+      <ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
 
     await user.click(screen.getByRole('tab', { name: 'Por pontuação' }))
     await user.click(screen.getByRole('button', { name: 'Sul-Americana' }))
@@ -524,7 +540,8 @@ describe('painel de projeções', () => {
         { points: 52, outcome: 'relegation' as const, successes: 1_100, denominator: 10_000, probability: 0.11, lower95: 0.1, upper95: 0.12, clusterCount: 10_000, lowSample: false },
       ],
     }
-    render(<ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
+    renderWithRouter(
+      <ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
 
     await user.click(screen.getByRole('tab', { name: 'Por pontuação' }))
     const table = screen.getByRole('region', { name: /Chance de ser rebaixado para a Série B por pontuação exata/ })
@@ -577,7 +594,8 @@ describe('painel de projeções', () => {
         { points: 39, outcome: 'relegation' as const, successes: 5_000, denominator: 10_000, probability: 0.5, lower95: 0.4, upper95: 0.6, clusterCount: 10_000, lowSample: false },
       ],
     }
-    render(<ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
+    renderWithRouter(
+      <ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
     await user.click(screen.getByRole('tab', { name: 'Por pontuação' }))
 
     const table = screen.getByRole('region', { name: /Chance de ser rebaixado para a Série B por pontuação exata/ })
@@ -631,7 +649,8 @@ describe('painel de projeções', () => {
         })),
       ],
     }
-    render(<ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
+    renderWithRouter(
+      <ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
 
     await user.click(screen.getByRole('tab', { name: 'Por pontuação' }))
 
@@ -685,7 +704,8 @@ describe('painel de projeções', () => {
         zeroTitle(56, 500),
       ],
     }
-    render(<ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
+    renderWithRouter(
+      <ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
 
     await user.click(screen.getByRole('tab', { name: 'Por pontuação' }))
     await user.click(screen.getByRole('button', { name: 'Campeão' }))
@@ -722,7 +742,8 @@ describe('painel de projeções', () => {
       { ...firstClub, title: 0.1, libertadores: 0.4, libertadoresDirect: 0.3, sudamericana: 0.2, relegation: 0.1 },
       ...result.clubProbabilities.slice(1),
     ]
-    render(<ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
+    renderWithRouter(
+      <ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
 
     const bar = screen.getByRole('img', { name: new RegExp(`Cenários de ${firstClub.club}`) })
     const widths = [...bar.querySelectorAll('.zone-bar-segment')].map((segment) => Number.parseFloat((segment as HTMLElement).style.width))
@@ -753,13 +774,15 @@ describe('painel de projeções', () => {
   })
 
   it('informa quando as simulações ainda estão em processamento', () => {
-    render(<ProjectionPanel result={null} status="loading" onRetry={vi.fn()} />)
+    renderWithRouter(
+      <ProjectionPanel result={null} status="loading" onRetry={vi.fn()} />)
     expect(screen.getByRole('status')).toHaveTextContent('Carregando simulações')
   })
 
   it('anuncia o número de simulações do resultado, não a constante de produção', { timeout: 30_000 }, () => {
     const result = runProjection({ simulations: 8, seed: 123 })
-    render(<ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
+    renderWithRouter(
+      <ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
 
     const meta = document.querySelector('.projection-meta')
     expect(meta).toHaveTextContent('8 simulações')
@@ -767,7 +790,8 @@ describe('painel de projeções', () => {
   })
 
   it('mostra o orçamento esperado do ambiente antes do primeiro resultado', () => {
-    render(<ProjectionPanel result={null} status="loading" onRetry={vi.fn()} />)
+    renderWithRouter(
+      <ProjectionPanel result={null} status="loading" onRetry={vi.fn()} />)
     expect(document.querySelector('.projection-meta')).toHaveTextContent(`${EXPECTED_SIMULATION_COUNT.toLocaleString('pt-BR')} simulações`)
   })
 
@@ -776,7 +800,8 @@ describe('painel de projeções', () => {
     const result = runProjection({ simulations: 8, seed: 123 })
     const onScenarioChange = vi.fn()
     const scenario = scenarioFromKey(1)
-    render(<ProjectionPanel result={result} status="ready" onRetry={vi.fn()} scenario={scenario} onScenarioChange={onScenarioChange} />)
+    renderWithRouter(
+      <ProjectionPanel result={result} status="ready" onRetry={vi.fn()} scenario={scenario} onScenarioChange={onScenarioChange} />)
 
     const line = screen.getByRole('combobox', { name: 'Linha da Libertadores' })
     expect(line).toHaveValue('auto')
@@ -796,7 +821,8 @@ describe('painel de projeções', () => {
     const user = userEvent.setup()
     const result = runProjection({ simulations: 8, seed: 123 })
     const onScenarioChange = vi.fn()
-    render(<ProjectionPanel result={result} status="ready" onRetry={vi.fn()} scenario={scenarioFromKey(1)} onScenarioChange={onScenarioChange} />)
+    renderWithRouter(
+      <ProjectionPanel result={result} status="ready" onRetry={vi.fn()} scenario={scenarioFromKey(1)} onScenarioChange={onScenarioChange} />)
 
     await user.selectOptions(screen.getByRole('combobox', { name: 'Linha da Libertadores' }), '9')
     expect(onScenarioChange).toHaveBeenCalledWith({
@@ -809,12 +835,14 @@ describe('painel de projeções', () => {
 
   it('mostra no resumo as faixas de G-6 e G-9', { timeout: 30_000 }, () => {
     const g6 = runProjection({ simulations: 8, seed: 123, scenario: scenarioFromKey(1) })
-    const { unmount } = render(<ProjectionPanel result={g6} status="ready" onRetry={vi.fn()} scenario={scenarioFromKey(1)} onScenarioChange={vi.fn()} />)
+    const { unmount } = renderWithRouter(
+      <ProjectionPanel result={g6} status="ready" onRetry={vi.fn()} scenario={scenarioFromKey(1)} onScenarioChange={vi.fn()} />)
     expect(screen.getByText(/Libertadores 1º–6º \(4 diretas \+ 2 na pré\) · Sul-Americana 7º–12º/)).toHaveAttribute('aria-live', 'polite')
     unmount()
 
     const g9 = runProjection({ simulations: 8, seed: 123, scenario: scenarioFromKey(15) })
-    render(<ProjectionPanel result={g9} status="ready" onRetry={vi.fn()} scenario={scenarioFromKey(15)} onScenarioChange={vi.fn()} />)
+    renderWithRouter(
+      <ProjectionPanel result={g9} status="ready" onRetry={vi.fn()} scenario={scenarioFromKey(15)} onScenarioChange={vi.fn()} />)
     expect(screen.getByText(/Libertadores 1º–9º \(6 diretas \+ 3 na pré\) · Sul-Americana 10º–15º/)).toHaveAttribute('aria-live', 'polite')
     const line = screen.getByRole('combobox', { name: 'Linha da Libertadores' })
     expect(within(line).getByRole('option', { name: 'Automático (G-9)' })).toBeInTheDocument()
@@ -822,7 +850,8 @@ describe('painel de projeções', () => {
 
   it('exibe a coluna Libertadores (grupos) com a probabilidade direta', { timeout: 30_000 }, () => {
     const result = runProjection({ simulations: 8, seed: 123 })
-    render(<ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
+    renderWithRouter(
+      <ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
 
     const zones = screen.getByRole('region', { name: /Zonas possíveis por clube/ })
     expect(within(zones).getByRole('columnheader', { name: /Libertadores \(grupos\)/ })).toBeInTheDocument()
@@ -835,7 +864,7 @@ describe('painel de projeções', () => {
   it('declara faixa e convenção em cada coluna de zona, seguindo o cenário', { timeout: 30_000 }, () => {
     const g6Scenario = scenarioFromKey(scenarioKeyForLine(6))
     const g6 = runProjection({ simulations: 8, seed: 123, scenario: g6Scenario })
-    const { unmount } = render(
+    const { unmount } = renderWithRouter(
       <ProjectionPanel result={g6} status="ready" onRetry={vi.fn()} scenario={g6Scenario} onScenarioChange={vi.fn()} />,
     )
     const g6Zones = screen.getByRole('region', { name: /Zonas possíveis por clube/ })
@@ -852,7 +881,8 @@ describe('painel de projeções', () => {
     // G-9 desloca a linha: nada do G-6 pode ficar cravado no cabeçalho.
     const g9Scenario = scenarioFromKey(scenarioKeyForLine(9))
     const g9 = runProjection({ simulations: 8, seed: 123, scenario: g9Scenario })
-    render(<ProjectionPanel result={g9} status="ready" onRetry={vi.fn()} scenario={g9Scenario} onScenarioChange={vi.fn()} />)
+    renderWithRouter(
+      <ProjectionPanel result={g9} status="ready" onRetry={vi.fn()} scenario={g9Scenario} onScenarioChange={vi.fn()} />)
     const g9Zones = screen.getByRole('region', { name: /Zonas possíveis por clube/ })
     expect(within(g9Zones).getByRole('columnheader', { name: /^LIBERTADORES · 1º–9º¹ \(acumulada\)/ })).toBeInTheDocument()
     expect(within(g9Zones).getByRole('columnheader', { name: /^Libertadores \(grupos\) · 1º–6º \(acumulada\)/ })).toBeInTheDocument()
@@ -862,7 +892,8 @@ describe('painel de projeções', () => {
 
   it('explica na nota de rodapé que as faixas são exclusivas e que título e grupos são subconjuntos', { timeout: 30_000 }, () => {
     const result = runProjection({ simulations: 8, seed: 123 })
-    render(<ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
+    renderWithRouter(
+      <ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
 
     const footnote = screen.getByText(/Cada clube termina em uma única posição/).closest('p')!
     expect(footnote).toHaveTextContent(/mutuamente exclusivas com a da Libertadores/i)
@@ -937,7 +968,8 @@ describe('painel de projeções', () => {
 
   it('rotula cada checkbox de devolução e mantém a tabela anterior ao recalcular', { timeout: 30_000 }, () => {
     const result = runProjection({ simulations: 8, seed: 123 })
-    render(<ProjectionPanel result={result} status="loading" onRetry={vi.fn()} scenario={scenarioFromKey(15)} onScenarioChange={vi.fn()} />)
+    renderWithRouter(
+      <ProjectionPanel result={result} status="loading" onRetry={vi.fn()} scenario={scenarioFromKey(15)} onScenarioChange={vi.fn()} />)
 
     const flags = screen.getByRole('group', { name: 'Vagas devolvidas à tabela' })
     for (const label of [
@@ -954,7 +986,8 @@ describe('painel de projeções', () => {
   })
 
   it.each(['loading', 'error'] as const)('mantém destinos de navegação disponíveis no estado %s', (status) => {
-    render(<ProjectionPanel result={null} status={status} onRetry={vi.fn()} />)
+    renderWithRouter(
+      <ProjectionPanel result={null} status={status} onRetry={vi.fn()} />)
 
     expect(document.getElementById('probabilidades-time')).toHaveTextContent(/Probabilidades por time/)
     expect(document.getElementById('por-pontuacao')).toHaveTextContent(/Probabilidade por pontuação/)
@@ -969,7 +1002,8 @@ describe('painel de projeções', () => {
 
   it('explica o timeout e oferece retry quando nenhum resultado existe', () => {
     const onRetry = vi.fn()
-    render(<ProjectionPanel result={null} status="error" onRetry={onRetry} errorReason="timeout" />)
+    renderWithRouter(
+      <ProjectionPanel result={null} status="error" onRetry={onRetry} errorReason="timeout" />)
 
     expect(screen.getByRole('alert')).toHaveTextContent('tempo limite')
     screen.getByRole('button', { name: 'Tentar novamente' }).click()
@@ -979,7 +1013,8 @@ describe('painel de projeções', () => {
   it('degrada em vez de apagar a tabela quando a execução falha com resultado anterior', { timeout: 30_000 }, () => {
     const result = runProjection({ simulations: 8, seed: 123 })
     const onRetry = vi.fn()
-    render(<ProjectionPanel result={result} status="error" onRetry={onRetry} errorReason="timeout" />)
+    renderWithRouter(
+      <ProjectionPanel result={result} status="error" onRetry={onRetry} errorReason="timeout" />)
 
     const alert = screen.getByRole('alert')
     expect(alert).toHaveTextContent('último resultado concluído')
@@ -993,7 +1028,7 @@ describe('painel de projeções', () => {
 
   it('usa as linhas disponíveis do contexto como opções do seletor de cenário', { timeout: 30_000 }, () => {
     const result = runProjection({ simulations: 8, seed: 123 })
-    render(
+    renderWithRouter(
       <ProjectionPanel
         result={result}
         status="ready"
@@ -1015,7 +1050,7 @@ describe('painel de projeções', () => {
 
   it('identifica números publicados pelo pipeline e o carimbo do pacote', { timeout: 30_000 }, () => {
     const result = runProjection({ simulations: 8, seed: 123 })
-    render(
+    renderWithRouter(
       <ProjectionPanel
         result={result}
         status="ready"
@@ -1033,7 +1068,8 @@ describe('painel de projeções', () => {
 
   it('identifica números recalculados neste navegador', { timeout: 30_000 }, () => {
     const result = runProjection({ simulations: 8, seed: 123 })
-    render(<ProjectionPanel result={result} status="ready" onRetry={vi.fn()} source="worker" />)
+    renderWithRouter(
+      <ProjectionPanel result={result} status="ready" onRetry={vi.fn()} source="worker" />)
 
     const meta = screen.getByLabelText('Parâmetros da projeção')
     expect(within(meta).getByText(/Calculado agora neste navegador/)).toBeInTheDocument()
@@ -1042,11 +1078,50 @@ describe('painel de projeções', () => {
 
   it('não inventa proveniência antes do primeiro resultado', { timeout: 30_000 }, () => {
     const result = runProjection({ simulations: 8, seed: 123 })
-    render(<ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
+    renderWithRouter(
+      <ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
 
     const meta = screen.getByLabelText('Parâmetros da projeção')
     expect(within(meta).queryByText(/publicados pelo pipeline/)).not.toBeInTheDocument()
     expect(within(meta).queryByText(/Calculado agora neste navegador/)).not.toBeInTheDocument()
+  })
+
+  it('abre no simulador a partir do deep link ?vista=simulador e ignora valor desconhecido', { timeout: 30_000 }, () => {
+    const result = runProjection({ simulations: 8, seed: 123 })
+    const deepLink = render(
+      <MemoryRouter initialEntries={['/projecoes?vista=simulador']}>
+        <ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />
+      </MemoryRouter>,
+    )
+    expect(screen.getByRole('tab', { name: /Simulador Interativo/ })).toHaveAttribute('aria-selected', 'true')
+    expect(screen.getByRole('tabpanel', { name: 'Simulador Interativo' })).not.toHaveAttribute('hidden')
+    deepLink.unmount()
+
+    // Valor desconhecido volta ao default (Por clube), nunca quebra a tela.
+    render(
+      <MemoryRouter initialEntries={['/projecoes?vista=inexistente']}>
+        <ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />
+      </MemoryRouter>,
+    )
+    expect(screen.getByRole('tab', { name: 'Por clube' })).toHaveAttribute('aria-selected', 'true')
+  })
+
+  it('trocar de sub-aba grava ?vista= na URL e voltar ao default remove', { timeout: 30_000 }, async () => {
+    const user = userEvent.setup()
+    const result = runProjection({ simulations: 8, seed: 123 })
+    // BrowserRouter de verdade: o parâmetro precisa aparecer no histórico.
+    window.history.replaceState(null, '', '/projecoes')
+    render(
+      <BrowserRouter>
+        <ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />
+      </BrowserRouter>,
+    )
+
+    await user.click(screen.getByRole('tab', { name: /Simulador Interativo/ }))
+    expect(window.location.search).toContain('vista=simulador')
+    await user.click(screen.getByRole('tab', { name: 'Por clube' }))
+    expect(window.location.search).not.toContain('vista=')
+    window.history.replaceState(null, '', '/')
   })
 })
 
@@ -1083,7 +1158,8 @@ describe('exportação das projeções com cenário', () => {
     const user = userEvent.setup()
     const download = captureDownloads()
     const result = runProjection({ simulations: 8, seed: 123 })
-    render(<ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
+    renderWithRouter(
+      <ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
 
     const button = screen.getByRole('button', { name: /Exportar projeções do cenário G-6 em CSV/ })
     expect(button.getAttribute('title')).toContain('cenário G-6')
@@ -1116,7 +1192,8 @@ describe('exportação das projeções com cenário', () => {
     const user = userEvent.setup()
     const download = captureDownloads()
     const result = runProjection({ simulations: 8, seed: 123 })
-    render(<ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
+    renderWithRouter(
+      <ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
 
     await user.click(screen.getByRole('button', { name: /Exportar projeções do cenário G-6 em JSON/ }))
 
@@ -1137,7 +1214,8 @@ describe('exportação das projeções com cenário', () => {
     const user = userEvent.setup()
     const download = captureDownloads()
     const result = runProjection({ simulations: 8, seed: 123 })
-    render(<ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
+    renderWithRouter(
+      <ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
 
     await user.click(screen.getByRole('button', { name: /Exportar projeções do cenário G-6 em XLSX/ }))
 
@@ -1166,13 +1244,15 @@ describe('exportação das projeções com cenário', () => {
     const download = captureDownloads()
 
     const g6 = runProjection({ simulations: 8, seed: 123 })
-    const firstRender = render(<ProjectionPanel result={g6} status="ready" onRetry={vi.fn()} />)
+    const firstRender = renderWithRouter(
+      <ProjectionPanel result={g6} status="ready" onRetry={vi.fn()} />)
     await user.click(screen.getByRole('button', { name: /Exportar projeções do cenário G-6 em CSV/ }))
     firstRender.unmount()
 
     const g9Scenario = scenarioFromKey(15)
     const g9 = runProjection({ simulations: 8, seed: 123, scenario: g9Scenario })
-    render(<ProjectionPanel result={g9} status="ready" onRetry={vi.fn()} scenario={g9Scenario} onScenarioChange={vi.fn()} />)
+    renderWithRouter(
+      <ProjectionPanel result={g9} status="ready" onRetry={vi.fn()} scenario={g9Scenario} onScenarioChange={vi.fn()} />)
     await user.click(screen.getByRole('button', { name: /Exportar projeções do cenário G-9 em CSV/ }))
 
     const [g6Name, g9Name] = download.filenames()

@@ -1,7 +1,8 @@
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
+import { renderWithRouter } from './test-utils'
 import { currentClubs } from './projectionData'
 import { cutoffLabel, cutoffSummaryLine, scorersCaptureLabel, scorersCaptureRelation, scorersCoverageNote, cbfArchiveProvenance } from './seasonFacts'
 import { scorers, SCORERS_SOURCE } from './data'
@@ -62,12 +63,10 @@ describe('painel do Brasileirão 2026', () => {
 
   it('permite selecionar e persistir o tema de exibição', async () => {
     const user = userEvent.setup()
-    render(<App />)
+    renderWithRouter(<App />)
 
-    const themeSelect = screen.getByRole('combobox', { name: 'Tema de exibição' })
-    expect(themeSelect).toHaveValue('system')
-
-    await user.selectOptions(themeSelect, 'dark')
+    const themeGroup = screen.getByRole('group', { name: 'Tema de exibição' })
+    await user.click(within(themeGroup).getByRole('button', { name: 'Escuro' }))
 
     expect(document.documentElement).toHaveAttribute('data-theme', 'dark')
     expect(window.localStorage.getItem('br2026-theme')).toBe('dark')
@@ -75,72 +74,83 @@ describe('painel do Brasileirão 2026', () => {
 
   it('restaura o tema Sistema depois de salvar essa preferência e recarregar o app', async () => {
     const user = userEvent.setup()
-    const view = render(<App />)
-    const themeSelect = screen.getByRole('combobox', { name: 'Tema de exibição' })
+    const view = renderWithRouter(<App />)
+    const themeGroup = screen.getByRole('group', { name: 'Tema de exibição' })
 
-    await user.selectOptions(themeSelect, 'dark')
-    await user.selectOptions(themeSelect, 'system')
-    expect(document.documentElement).toHaveAttribute('data-theme', 'system')
+    await user.click(within(themeGroup).getByRole('button', { name: 'Escuro' }))
+    expect(document.documentElement).toHaveAttribute('data-theme', 'dark')
+
+    // `system` segue o esquema do SO; no jsdom (claro) o tema concreto é light.
+    await user.click(within(themeGroup).getByRole('button', { name: 'Sistema' }))
+    expect(document.documentElement).toHaveAttribute('data-theme', 'light')
     expect(window.localStorage.getItem('br2026-theme')).toBe('system')
 
     view.unmount()
-    render(<App />)
-    expect(screen.getByRole('combobox', { name: 'Tema de exibição' })).toHaveValue('system')
-    expect(document.documentElement).toHaveAttribute('data-theme', 'system')
+    renderWithRouter(<App />)
+    const restoredGroup = screen.getByRole('group', { name: 'Tema de exibição' })
+    expect(within(restoredGroup).getByRole('button', { name: 'Sistema' })).toHaveAttribute('aria-pressed', 'true')
+    expect(document.documentElement).toHaveAttribute('data-theme', 'light')
   })
 
-  it('organiza o painel em cinco abas acessíveis com seleção por clique e teclado', async () => {
+  it('organiza o painel em cinco rotas acessíveis com links navegáveis por clique e teclado', async () => {
     const user = userEvent.setup()
-    render(<App />)
+    renderWithRouter(<App />)
 
-    const tabs = screen.getAllByRole('tab')
-    expect(tabs.map((tab) => tab.textContent)).toEqual([
+    const nav = screen.getByRole('navigation', { name: 'Navegação principal' })
+    const links = within(nav).getAllByRole('link')
+    expect(links.map((link) => link.textContent)).toEqual([
       'Visão Geral', 'Classificações & Análises', 'Jogos & Confrontos', 'Projeções & Simulador', 'Metodologia & Auditoria',
     ])
-    const tablist = screen.getByRole('tablist', { name: 'Navegação principal' })
-    expect(within(tablist).getAllByRole('tab')).toHaveLength(5)
 
-    // Aba inicial: Visão Geral visível; as demais ocultas.
-    expect(screen.getByRole('tabpanel', { name: 'Visão Geral' })).toBeVisible()
+    // Rota inicial: Visão Geral visível e marcada como página atual; as demais ocultas.
+    expect(links[0]).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByRole('heading', { name: /O Brasileirão 2026/ })).toBeVisible()
+    expect(document.getElementById('painel-visao-geral')).toBeVisible()
     expect(document.getElementById('painel-classificacoes')!.hidden).toBe(true)
     expect(document.getElementById('painel-jogos')!.hidden).toBe(true)
     expect(document.getElementById('painel-projecoes')!.hidden).toBe(true)
     expect(document.getElementById('painel-metodologia')!.hidden).toBe(true)
 
-    // Seleção por clique troca o painel visível.
-    await user.click(screen.getByRole('tab', { name: 'Jogos & Confrontos' }))
-    expect(screen.getByRole('tabpanel', { name: 'Jogos & Confrontos' })).toBeVisible()
+    // Clique no link troca a rota e o painel visível.
+    await user.click(within(nav).getByRole('link', { name: 'Jogos & Confrontos' }))
+    expect(document.getElementById('painel-jogos')).toBeVisible()
     expect(document.getElementById('painel-visao-geral')!.hidden).toBe(true)
     expect(await screen.findByRole('heading', { name: 'Próxima rodada' }, { timeout: LAZY_TIMEOUT })).toBeVisible()
+    expect(within(nav).getByRole('link', { name: 'Jogos & Confrontos' })).toHaveAttribute('aria-current', 'page')
+    expect(within(nav).getByRole('link', { name: 'Visão Geral' })).not.toHaveAttribute('aria-current')
 
-    // Teclado: setas movem a seleção com foco gerenciado (roving tabindex).
-    const projecoesTab = screen.getByRole('tab', { name: 'Projeções & Simulador' })
-    projecoesTab.focus()
-    await user.keyboard('{ArrowRight}')
-    const metodologiaTab = screen.getByRole('tab', { name: 'Metodologia & Auditoria' })
-    expect(metodologiaTab).toHaveAttribute('aria-selected', 'true')
-    expect(metodologiaTab).toHaveFocus()
-    expect(screen.getByRole('tabpanel', { name: 'Metodologia & Auditoria' })).toBeVisible()
+    // Teclado: links entram na ordem natural de tabulação; Enter ativa.
+    const projecoesLink = within(nav).getByRole('link', { name: 'Projeções & Simulador' })
+    projecoesLink.focus()
+    await user.keyboard('{Enter}')
+    expect(within(nav).getByRole('link', { name: 'Projeções & Simulador' })).toHaveAttribute('aria-current', 'page')
+    expect(document.getElementById('painel-projecoes')).toBeVisible()
+    expect(document.getElementById('painel-jogos')!.hidden).toBe(true)
 
-    // End vai à última aba; Home volta à primeira.
-    await user.keyboard('{End}')
-    expect(screen.getByRole('tab', { name: 'Metodologia & Auditoria' })).toHaveAttribute('aria-selected', 'true')
-    await user.keyboard('{Home}')
-    expect(screen.getByRole('tab', { name: 'Visão Geral' })).toHaveAttribute('aria-selected', 'true')
-    expect(screen.getByRole('tabpanel', { name: 'Visão Geral' })).toBeVisible()
+    await user.click(within(nav).getByRole('link', { name: 'Metodologia & Auditoria' }))
+    expect(within(nav).getByRole('link', { name: 'Metodologia & Auditoria' })).toHaveAttribute('aria-current', 'page')
+    expect(document.getElementById('painel-metodologia')).toBeVisible()
+
+    // A barra inferior (mobile) replica os mesmos destinos.
+    const mobileNav = screen.getByRole('navigation', { name: 'Navegação inferior' })
+    const mobileLinks = within(mobileNav).getAllByRole('link')
+    expect(mobileLinks.map((link) => link.textContent)).toEqual([
+      'Início', 'Tabelas', 'Jogos', 'Projeções', 'Metodologia',
+    ])
+    expect(within(mobileNav).getByRole('link', { name: 'Metodologia' })).toHaveAttribute('aria-current', 'page')
   })
 
-  it('mantém aria-busy no tabpanel enquanto o chunk lazy da aba não monta', async () => {
+  it('mantém aria-busy na section enquanto o chunk lazy da rota não monta', async () => {
     const user = userEvent.setup()
-    render(<App />)
+    renderWithRouter(<App />)
 
     const panel = document.getElementById('painel-classificacoes')!
-    // Aba oculta não declara estado; só a ativa anuncia que está carregando.
+    // Rota oculta não declara estado; só a ativa anuncia que está carregando.
     expect(panel).not.toHaveAttribute('aria-busy')
 
     classificacoesChunk.close()
     try {
-      await user.click(screen.getByRole('tab', { name: 'Classificações & Análises' }))
+      await user.click(within(screen.getByRole('navigation', { name: 'Navegação principal' })).getByRole('link', { name: 'Classificações & Análises' }))
 
       // O import dinâmico está preso: o painel mostra o fallback e continua ocupado.
       expect(panel).toHaveAttribute('aria-busy', 'true')
@@ -157,7 +167,7 @@ describe('painel do Brasileirão 2026', () => {
   })
 
   it('mostra uma legenda única das quatro zonas acima da classificação, sem repetir chips por linha', () => {
-    render(<App />)
+    renderWithRouter(<App />)
 
     const legend = screen.getByRole('group', { name: 'Legenda de zonas da classificação' })
     expect(legend).toHaveTextContent('Libertadores · 1º–6º')
@@ -181,28 +191,34 @@ describe('painel do Brasileirão 2026', () => {
     expect(rows[16]).toHaveAccessibleName(/Rebaixamento · 17º–20º/)
   })
 
-  it('abre a aba correta a partir de âncoras legadas da versão anterior', async () => {
-    render(<App />)
-    expect(screen.getByRole('tabpanel', { name: 'Visão Geral' })).toBeVisible()
+  it('abre a rota correta a partir de âncoras legadas da versão anterior', async () => {
+    // Cada âncora legada entra como URL inicial do MemoryRouter: o primeiro
+    // render redireciona para a rota equivalente.
+    const estatisticas = renderWithRouter(<App />, { initialEntries: ['/#estatisticas'] })
+    expect(await estatisticas.findByRole('heading', { name: 'Metodologia & Validação' }, { timeout: LAZY_TIMEOUT })).toBeVisible()
+    expect(estatisticas.container.querySelector<HTMLElement>('#painel-visao-geral')!.hidden).toBe(true)
+    estatisticas.unmount()
 
-    window.history.replaceState(null, '', '#estatisticas')
-    window.dispatchEvent(new HashChangeEvent('hashchange'))
-    await waitFor(() => expect(screen.getByRole('tabpanel', { name: 'Metodologia & Auditoria' })).toBeVisible())
+    const dados = renderWithRouter(<App />, { initialEntries: ['/#dados'] })
+    expect(await dados.findByRole('heading', { name: 'Metodologia & Validação' }, { timeout: LAZY_TIMEOUT })).toBeVisible()
+    dados.unmount()
 
-    window.history.replaceState(null, '', '#dados')
-    window.dispatchEvent(new HashChangeEvent('hashchange'))
-    await waitFor(() => expect(screen.getByRole('tabpanel', { name: 'Metodologia & Auditoria' })).toBeVisible())
+    const calendario = renderWithRouter(<App />, { initialEntries: ['/#calendario'] })
+    expect(await calendario.findByRole('heading', { name: 'Próxima rodada' }, { timeout: LAZY_TIMEOUT })).toBeVisible()
+    calendario.unmount()
 
-    window.history.replaceState(null, '', '#calendario')
-    window.dispatchEvent(new HashChangeEvent('hashchange'))
-    await waitFor(() => expect(screen.getByRole('tabpanel', { name: 'Jogos & Confrontos' })).toBeVisible())
+    // Âncora in-page da versão antiga: segue na Visão Geral, sem rota nova.
+    const classificacao = renderWithRouter(<App />, { initialEntries: ['/#classificacao'] })
+    expect(classificacao.getByRole('heading', { name: /O Brasileirão 2026/ })).toBeVisible()
+    expect(classificacao.container.querySelector<HTMLElement>('#painel-metodologia')!.hidden).toBe(true)
   })
 
-  it('exibe as análises da aba Classificações e da aba Confrontos', async () => {
+  it('exibe as análises da rota Classificações e da rota Jogos', async () => {
     const user = userEvent.setup()
-    render(<App />)
+    renderWithRouter(<App />)
+    const nav = screen.getByRole('navigation', { name: 'Navegação principal' })
 
-    await user.click(screen.getByRole('tab', { name: 'Classificações & Análises' }))
+    await user.click(within(nav).getByRole('link', { name: 'Classificações & Análises' }))
     expect(await screen.findByRole('heading', { name: 'Classificações' }, { timeout: LAZY_TIMEOUT })).toBeVisible()
     expect(screen.getByRole('tablist', { name: 'Vistas da classificação' })).toBeInTheDocument()
     expect((await screen.findAllByText(/Libertadores · 1º–6º/, undefined, { timeout: LAZY_TIMEOUT })).length).toBeGreaterThan(0)
@@ -210,13 +226,13 @@ describe('painel do Brasileirão 2026', () => {
     expect((await screen.findAllByText('Meio de tabela · 13º–16º', undefined, { timeout: LAZY_TIMEOUT })).length).toBeGreaterThan(0)
     expect((await screen.findAllByText('Rebaixamento · 17º–20º', undefined, { timeout: LAZY_TIMEOUT })).length).toBeGreaterThan(0)
 
-    await user.click(screen.getByRole('tab', { name: 'Jogos & Confrontos' }))
+    await user.click(within(nav).getByRole('link', { name: 'Jogos & Confrontos' }))
     expect(await screen.findByRole('heading', { name: 'Próxima rodada' }, { timeout: LAZY_TIMEOUT })).toBeVisible()
     expect(await screen.findByRole('heading', { name: /Confronto direto|Flamengo × Palmeiras/ }, { timeout: LAZY_TIMEOUT })).toBeVisible()
   })
 
   it('mostra KPIs executivos da temporada na visão geral', () => {
-    render(<App />)
+    renderWithRouter(<App />)
 
     const kpis = screen.getByRole('region', { name: 'Indicadores da temporada' })
     expect(within(kpis).getByText(`Pontos do líder · ${currentClubs[0]!.club}`)).toBeInTheDocument()
@@ -235,7 +251,7 @@ describe('painel do Brasileirão 2026', () => {
 
   it('ordena a classificação por pontos ao clicar no cabeçalho', async () => {
     const user = userEvent.setup()
-    render(<App />)
+    renderWithRouter(<App />)
 
     await user.click(screen.getByRole('button', { name: /^Pts/ }))
     const table = screen.getByRole('region', { name: /Tabela classificatória/ })
@@ -250,7 +266,7 @@ describe('painel do Brasileirão 2026', () => {
   })
 
   it('mostra os 20 clubes na ordem oficial, com pontos e jogos do snapshot', () => {
-    render(<App />)
+    renderWithRouter(<App />)
 
     // A classificação da Visão Geral (outras abas também têm tabelas no DOM)
     const standingsTable = screen.getByRole('region', { name: /Tabela classificatória/ })
@@ -280,7 +296,7 @@ describe('painel do Brasileirão 2026', () => {
   })
 
   it('identifica os dados como snapshot estático sem atualização ao vivo', () => {
-    render(<App />)
+    renderWithRouter(<App />)
 
     const sourceSummary = screen.getByRole('region', { name: 'Fonte e horário dos dados' })
     expect(within(sourceSummary).getByText('Snapshot automático')).toBeInTheDocument()
@@ -288,7 +304,7 @@ describe('painel do Brasileirão 2026', () => {
   })
 
   it('distingue o corte analítico da captura sem cobertura temporal comprovada da artilharia', () => {
-    render(<App />)
+    renderWithRouter(<App />)
 
     const sourceSummary = screen.getByRole('region', { name: 'Fonte e horário dos dados' })
     expect(within(sourceSummary).getByText(cutoffSummaryLine)).toBeInTheDocument()
@@ -297,7 +313,7 @@ describe('painel do Brasileirão 2026', () => {
 
   it('pesquisa a classificação pelo nome do clube', async () => {
     const user = userEvent.setup()
-    render(<App />)
+    renderWithRouter(<App />)
 
     await user.type(screen.getByRole('searchbox', { name: 'Buscar clube na classificação' }), 'vasco')
 
@@ -308,7 +324,7 @@ describe('painel do Brasileirão 2026', () => {
 
   it('filtra a lista de clubes por zona de rebaixamento', async () => {
     const user = userEvent.setup()
-    render(<App />)
+    renderWithRouter(<App />)
 
     await user.click(screen.getByRole('button', { name: 'Série B' }))
 
@@ -323,7 +339,7 @@ describe('painel do Brasileirão 2026', () => {
   })
 
   it('artilharia derivada da fonte: primeira página ordenada, empates preservados e fonte declarada', () => {
-    render(<App />)
+    renderWithRouter(<App />)
 
     const topScorers = screen.getByRole('list', { name: 'Artilharia' })
     // Ordenação estrita por gols descendente nos itens renderizados
@@ -353,13 +369,13 @@ describe('painel do Brasileirão 2026', () => {
 
   it('separa classificação derivada, artilharia pós-corte e data programada do registro do evento', async () => {
     const user = userEvent.setup()
-    render(<App />)
+    renderWithRouter(<App />)
 
     expect(screen.getByText(/Classificação calculada dos resultados do pacote/)).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: /Classificação oficial/ })).not.toBeInTheDocument()
     expect(screen.getByText(/não representa a artilharia no corte/)).toBeInTheDocument()
 
-    await user.click(screen.getByRole('tab', { name: 'Jogos & Confrontos' }))
+    await user.click(within(screen.getByRole('navigation', { name: 'Navegação principal' })).getByRole('link', { name: 'Jogos & Confrontos' }))
     expect(await screen.findByRole('columnheader', { name: 'Data/hora na fonte' }, { timeout: LAZY_TIMEOUT })).toBeInTheDocument()
     // A nota visível mantém só o que o painel mostra; o detalhe fica no disclosure.
     expect(await screen.findByText(/Todos os .* resultados até o corte analítico/, undefined, { timeout: LAZY_TIMEOUT })).toBeVisible()
@@ -376,14 +392,14 @@ describe('painel do Brasileirão 2026', () => {
     const tiebreakNote = screen.getByText(/O desempate simulado \(não é classificação oficial\)/)
     expect(tiebreakNote.textContent).toContain('nem aplicação integral do Art. 15')
 
-    await user.click(screen.getByRole('tab', { name: 'Metodologia & Auditoria' }))
+    await user.click(within(screen.getByRole('navigation', { name: 'Navegação principal' })).getByRole('link', { name: 'Metodologia & Auditoria' }))
     expect(await screen.findByRole('heading', { name: 'CBF (HTML de classificação arquivado)' }, { timeout: LAZY_TIMEOUT })).toBeInTheDocument()
     expect(await screen.findByText(new RegExp(`Exibe ${escapeRegExp(CURRENT_SEASON_SOURCE.cbfStandings.displayedTimestamp)} \\(fuso e significado não declarados\\)`), undefined, { timeout: LAZY_TIMEOUT })).toBeInTheDocument()
   })
 
   it('pagina todos os atletas sem alterar ordem, posições ou perder/duplicar atletas', async () => {
     const user = userEvent.setup()
-    render(<App />)
+    renderWithRouter(<App />)
 
     const scorersPanel = screen.getByRole('region', { name: 'Artilharia' })
     const scorerList = within(scorersPanel).getByRole('list', { name: 'Artilharia' })
@@ -450,7 +466,7 @@ describe('painel do Brasileirão 2026', () => {
   })
 
   it('identifica as fontes oficiais e a conferência secundária', () => {
-    render(<App />)
+    renderWithRouter(<App />)
 
     for (const cbfLink of screen.getAllByRole('link', { name: /CBF/ })) {
       expect(cbfLink).toHaveAttribute(

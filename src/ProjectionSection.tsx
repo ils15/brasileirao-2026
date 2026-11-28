@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState, type ChangeEvent, type JSX, type KeyboardEvent } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import {
   LEGACY_LIBERTADORES_SCENARIO,
   LIBERTADORES_LINES,
@@ -21,7 +22,7 @@ import {
 import { zoneLabelsFor } from './data'
 import { AsyncStatus, SIMULATIONS_LOADING, SIMULATIONS_UNAVAILABLE } from './AsyncStatus'
 import { Crest } from './Crest'
-import { GamepadIcon } from './icons'
+import { GamepadIcon, SortIndicator } from './icons'
 import { seasonFacts, cutoffLabel } from './seasonFacts'
 import { useTableSort, type SortableColumn } from './useTableSort'
 import { buildXlsx, downloadFile, toCSV, toJson } from './exporters'
@@ -932,7 +933,26 @@ function ProjectionPanel({
   const errorMessage = errorReason === 'timeout'
     ? 'As simulações passaram do tempo limite e foram interrompidas.'
     : SIMULATIONS_UNAVAILABLE
-  const [activeAnalysis, setActiveAnalysis] = useState<'por-clube' | 'por-pontuacao' | 'simulador'>('por-clube')
+  /**
+   * A análise ativa vive na URL (`/projecoes?vista=…`) — o simulador é
+   * linkável e âncoras legadas (#simulador, #por-pontuacao) caem direto nela.
+   * `?vista` ausente é "Por clube", e o setter remove o parâmetro no default.
+   */
+  const [searchParams, setSearchParams] = useSearchParams()
+  const vistaParam = searchParams.get('vista')
+  const activeAnalysis: 'por-clube' | 'por-pontuacao' | 'simulador' = vistaParam === 'pontuacao'
+    ? 'por-pontuacao'
+    : vistaParam === 'simulador'
+      ? 'simulador'
+      : 'por-clube'
+  const setActiveAnalysis = (view: 'por-clube' | 'por-pontuacao' | 'simulador'): void => {
+    setSearchParams((current) => {
+      const next = new URLSearchParams(current)
+      if (view === 'por-clube') next.delete('vista')
+      else next.set('vista', view === 'por-pontuacao' ? 'pontuacao' : view)
+      return next
+    }, { replace: true })
+  }
   const analysisTabRefs = useRef<Array<HTMLButtonElement | null>>([])
   const probabilityRows = useMemo(() => result?.clubProbabilities ?? [], [result])
   const snapshotLabel = source === 'snapshot' ? snapshotDateLabel(snapshotGeneratedAt) : null
@@ -1088,7 +1108,7 @@ function ProjectionPanel({
                                 <span className={`zone-header-convention zone-header-convention--${spec.convention}`}>({spec.convention})</span>
                               </span>
                             )}
-                            <span className="sort-indicator" aria-hidden="true">{zoneAriaSort(column.id) === 'ascending' ? ' ↑' : zoneAriaSort(column.id) === 'descending' ? ' ↓' : ' ↕'}</span>
+                            <span className="sort-indicator" aria-hidden="true"><SortIndicator ariaSort={zoneAriaSort(column.id)} /></span>
                           </button>
                         </th>
                       )
@@ -1143,7 +1163,7 @@ function ProjectionPanel({
                       <th key={column.id} scope="col" className={column.numeric ? 'numeric sortable' : 'sortable'} aria-sort={pointsAriaSort(column.id)}>
                         <button type="button" className="sort-button" onClick={() => togglePointsSort(column.id)}>
                           {column.header}
-                          <span className="sort-indicator" aria-hidden="true">{pointsAriaSort(column.id) === 'ascending' ? ' ↑' : pointsAriaSort(column.id) === 'descending' ? ' ↓' : ' ↕'}</span>
+                          <span className="sort-indicator" aria-hidden="true"><SortIndicator ariaSort={pointsAriaSort(column.id)} /></span>
                         </button>
                       </th>
                     ))}

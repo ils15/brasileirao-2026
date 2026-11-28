@@ -1,4 +1,6 @@
 import { useMemo, useRef, useState, type JSX, type KeyboardEvent } from 'react'
+import { useSearchParams } from 'react-router-dom'
+import { SortIndicator } from './icons'
 import { attackDefenseLeaders, currentStreaks, lastNRounds, positionByRound, standingsFromResults, type StandingsRow } from './rounds'
 import { espnLogoUrl } from './projectionData'
 import { useTableSort, type SortableColumn } from './useTableSort'
@@ -70,7 +72,7 @@ function StandingsTableView({ rows, columns, initialSort, caption, zones }: Stan
               <th key={column.id} scope="col" className={column.numeric ? 'numeric sortable' : 'sortable'} aria-sort={ariaSort(column.id)}>
                 <button type="button" className="sort-button" onClick={() => toggleSort(column.id)}>
                   {column.header}
-                  <span className="sort-indicator" aria-hidden="true">{ariaSort(column.id) === 'ascending' ? ' ↑' : ariaSort(column.id) === 'descending' ? ' ↓' : ' ↕'}</span>
+                  <span className="sort-indicator" aria-hidden="true"><SortIndicator ariaSort={ariaSort(column.id)} /></span>
                 </button>
               </th>
             ))}
@@ -248,7 +250,24 @@ const VIEWS: { id: ViewId; label: string; table: boolean }[] = [
 ]
 
 export function StandingsViews({ zones }: { zones?: LibertadoresZones }): JSX.Element {
-  const [activeView, setActiveView] = useState<ViewId>('geral')
+  /**
+   * A vista ativa vive na URL (`/classificacoes?vista=…`) — cada vista tem
+   * link compartilhável. `?vista` ausente é a vista Geral, e o setter remove
+   * o parâmetro ao voltar para ela, mantendo a URL canônica limpa.
+   */
+  const [searchParams, setSearchParams] = useSearchParams()
+  const vistaParam = searchParams.get('vista')
+  const activeView: ViewId = vistaParam !== null && vistaParam !== 'geral' && VIEW_IDS.includes(vistaParam as ViewId)
+    ? (vistaParam as ViewId)
+    : 'geral'
+  const setActiveView = (view: ViewId): void => {
+    setSearchParams((current) => {
+      const next = new URLSearchParams(current)
+      if (view === 'geral') next.delete('vista')
+      else next.set('vista', view)
+      return next
+    }, { replace: true })
+  }
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
   const lastTenRounds = useMemo(() => lastNRounds(10), [])
 

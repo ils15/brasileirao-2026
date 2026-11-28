@@ -2,8 +2,10 @@
  * Gate de contraste calculado (WCAG 2.2 SC 1.4.3 e 1.4.11).
  *
  * O teste lê `src/styles.css` e resolve, por escopo de tema, as cores que o
- * navegador realmente aplica: `:root` (claro), `:root[data-theme='dark']` e
- * `:root[data-theme='system']` dentro de `prefers-color-scheme: dark`.
+ * navegador realmente aplica: `:root` (claro) e `:root[data-theme='dark']`.
+ * O modo `system` não tem escopo próprio: o script de boot e o
+ * `useThemeMode` resolvem a preferência do SO para um `data-theme` concreto,
+ * então toda visita de tema automático cai em um dos dois escopos aqui.
  *
  * Fail-closed: token ausente no escopo reprova nomeando o token, par abaixo do
  * limiar reprova nomeando par e razão. Não existe allowlist silenciosa — uma
@@ -116,12 +118,6 @@ const RULES = parseRules(readFileSync(STYLESHEET, 'utf8'))
 const SCOPES = [
   { id: 'claro', selector: ':root', media: null, rulePrefix: null },
   { id: 'escuro', selector: ":root[data-theme='dark']", media: null, rulePrefix: ":root[data-theme='dark'] " },
-  {
-    id: 'sistema',
-    selector: ":root[data-theme='system']",
-    media: '@media (prefers-color-scheme: dark)',
-    rulePrefix: ":root[data-theme='system'] ",
-  },
 ]
 
 function sameMedia(at, expected) {

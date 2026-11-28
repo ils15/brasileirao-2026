@@ -33,6 +33,21 @@ for (const assetPath of assetPaths) {
   await readFile(join(outputDirectory, assetPath.slice(basePath.length)))
 }
 
+// SPA fallback do Pages: o 404.html é a cópia do index.html emitida pelo
+// plugin `pages-404-fallback`. Sem ele, deep links do router (ex.
+// /brasileirao-2026/projecoes) devolvem o 404 do GitHub em vez do painel.
+let notFoundHtml
+try {
+  notFoundHtml = await readFile(join(outputDirectory, '404.html'), 'utf8')
+} catch {
+  throw new Error('dist/404.html is missing — the router fallback for GitHub Pages deep links was not emitted')
+}
+for (const assetPath of assetPaths) {
+  if (!notFoundHtml.includes(assetPath)) {
+    throw new Error(`dist/404.html does not reference the same assets as index.html: ${assetPath}`)
+  }
+}
+
 // O favicon vem de public/ e não entra na varredura de .js/.css acima: um href
 // sem o base path (ou um arquivo não copiado) só apareceria como 404 no
 // navegador, justamente o que este smoke existe para impedir.

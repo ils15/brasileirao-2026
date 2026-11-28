@@ -1,4 +1,5 @@
 import { render, screen, within } from '@testing-library/react'
+import { BrowserRouter, MemoryRouter } from 'react-router-dom'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { StandingsViews } from './StandingsViews'
@@ -8,9 +9,51 @@ import { resolveLibertadoresZones, scenarioFromKey } from './projectionConfig'
 import { advancedStatsCaptureRelation } from './advancedStatsFacts'
 import { ANALYTICAL_CUTOFF_UTC } from './sourceMetadata'
 
+/** StandingsViews consome `useSearchParams` (?vista=): todo render precisa de router. */
+function renderWithRouter(ui: Parameters<typeof render>[0]): ReturnType<typeof render> {
+  return render(<MemoryRouter>{ui}</MemoryRouter>)
+}
+
 describe('aba classificações', () => {
+  it('abre na vista indicada pela URL (?vista=) e ignora valor desconhecido', () => {
+    render(
+      <MemoryRouter initialEntries={['/classificacoes?vista=mandante']}>
+        <StandingsViews />
+      </MemoryRouter>,
+    )
+    // Deep link direto para a vista de mandantes.
+    expect(screen.getByRole('tab', { name: 'Mandante' })).toHaveAttribute('aria-selected', 'true')
+  })
+
+  it('ignora ?vista= desconhecido e cai na vista geral', () => {
+    render(
+      <MemoryRouter initialEntries={['/?vista=transeunte']}>
+        <StandingsViews />
+      </MemoryRouter>,
+    )
+    expect(screen.getByRole('tab', { name: 'Geral' })).toHaveAttribute('aria-selected', 'true')
+  })
+
+  it('trocar de vista grava ?vista= na URL e voltar ao default remove', async () => {
+    const user = userEvent.setup()
+    // BrowserRouter de verdade: o parâmetro precisa aparecer no histórico.
+    window.history.replaceState(null, '', '/classificacoes')
+    render(
+      <BrowserRouter>
+        <StandingsViews />
+      </BrowserRouter>,
+    )
+
+    await user.click(screen.getByRole('tab', { name: 'Evolução por rodada' }))
+    expect(window.location.search).toContain('vista=evolucao')
+    await user.click(screen.getByRole('tab', { name: 'Geral' }))
+    expect(window.location.search).not.toContain('vista=')
+    window.history.replaceState(null, '', '/')
+  })
+
   it('abre na vista geral com as 20 linhas e colunas completas', () => {
-    render(<StandingsViews />)
+    renderWithRouter(
+      <StandingsViews />)
     const table = screen.getByRole('region', { name: /Classificação geral/ })
     expect(within(table).getAllByRole('row')).toHaveLength(21)
     expect(within(table).getByRole('columnheader', { name: /^Pts/ })).toBeInTheDocument()
@@ -20,7 +63,8 @@ describe('aba classificações', () => {
   })
 
   it('associa à legenda visível e acessível a explicação do asterisco G-6', () => {
-    render(<StandingsViews />)
+    renderWithRouter(
+      <StandingsViews />)
     const legend = screen.getByRole('group', { name: 'Legenda de zonas da classificação' })
     const note = screen.getByText(/\* O asterisco indica o cenário G-6 adotado pelo painel/)
 
@@ -36,7 +80,8 @@ describe('aba classificações', () => {
 
   it('deriva legenda, rótulos e zonas da linha do cenário G-9', () => {
     const zones = resolveLibertadoresZones(scenarioFromKey(15))
-    render(<StandingsViews zones={zones} />)
+    renderWithRouter(
+      <StandingsViews zones={zones} />)
 
     const legend = screen.getByRole('group', { name: 'Legenda de zonas da classificação' })
     expect(within(legend).getByText('Libertadores · 1º–9º')).toBeInTheDocument()
@@ -55,7 +100,8 @@ describe('aba classificações', () => {
 
   it('exibe uma legenda única de zonas acima da tabela, sem chips repetidos por linha', async () => {
     const user = userEvent.setup()
-    render(<StandingsViews />)
+    renderWithRouter(
+      <StandingsViews />)
 
     const legend = screen.getByRole('group', { name: 'Legenda de zonas da classificação' })
     expect(legend.querySelectorAll('.zone-chip')).toHaveLength(4)
@@ -81,7 +127,8 @@ describe('aba classificações', () => {
   })
 
   it('separa a norma oficial, a ordem desta tabela e o limite temporal de cartões antes das vistas', () => {
-    render(<StandingsViews />)
+    renderWithRouter(
+      <StandingsViews />)
     const limitation = screen.getByRole('note', { name: 'Limitação do desempate pelo Art. 15 da CBF' })
     const viewTabs = screen.getByRole('tablist', { name: 'Vistas da classificação' })
 
@@ -95,7 +142,8 @@ describe('aba classificações', () => {
 
   it('troca entre as oito vistas por clique e teclado', async () => {
     const user = userEvent.setup()
-    render(<StandingsViews />)
+    renderWithRouter(
+      <StandingsViews />)
     expect(screen.getAllByRole('tab')).toHaveLength(8)
 
     await user.click(screen.getByRole('tab', { name: 'Últimas 10 rodadas' }))
@@ -113,7 +161,8 @@ describe('aba classificações', () => {
 
   it('reinicia a ordenação pela coluna inicial da vista ao trocar de aba', async () => {
     const user = userEvent.setup()
-    render(<StandingsViews />)
+    renderWithRouter(
+      <StandingsViews />)
 
     // Na vista geral, inverte a ordenação para gols pró descendente.
     await user.click(screen.getByRole('button', { name: /^GP/ }))
@@ -136,7 +185,8 @@ describe('aba classificações', () => {
 
   it('vista de mandantes soma só jogos em casa (menor total que a geral)', async () => {
     const user = userEvent.setup()
-    render(<StandingsViews />)
+    renderWithRouter(
+      <StandingsViews />)
     const geral = screen.getByRole('region', { name: /Classificação geral/ })
     const geralCells = within(within(geral).getAllByRole('row')[1]!).getAllByRole('cell')
     const flamengo = currentClubs.find(({ id }) => id === 'flamengo')!
@@ -153,7 +203,8 @@ describe('aba classificações', () => {
 
   it('ordena a vista geral por gols pró ao clicar no cabeçalho', async () => {
     const user = userEvent.setup()
-    render(<StandingsViews />)
+    renderWithRouter(
+      <StandingsViews />)
     await user.click(screen.getByRole('button', { name: /^GP/ }))
     const table = screen.getByRole('region', { name: /Classificação geral/ })
     // Numéricas começam descendente: maior GP primeiro
@@ -167,7 +218,8 @@ describe('aba classificações', () => {
 
   it('mostra o gráfico de evolução com seleção de foco, faixas de zona e acessibilidade', async () => {
     const user = userEvent.setup()
-    render(<StandingsViews />)
+    renderWithRouter(
+      <StandingsViews />)
     await user.click(screen.getByRole('tab', { name: 'Evolução por rodada' }))
     // 20 chips de seleção; Flamengo e Palmeiras destacados por padrão
     const picker = screen.getByRole('group', { name: 'Selecionar clubes para destacar no gráfico' })
@@ -187,7 +239,8 @@ describe('aba classificações', () => {
 
   it('exibe sequências vigentes e extremos de ataque/defesa', async () => {
     const user = userEvent.setup()
-    render(<StandingsViews />)
+    renderWithRouter(
+      <StandingsViews />)
     await user.click(screen.getByRole('tab', { name: 'Sequências e extremos' }))
     const streaks = screen.getByRole('region', { name: 'Sequências vigentes por clube' })
     expect(within(streaks).getAllByRole('row')).toHaveLength(21)
@@ -201,7 +254,8 @@ describe('aba classificações', () => {
 
   it('as vistas derivadas batem com standingsFromResults', async () => {
     const user = userEvent.setup()
-    render(<StandingsViews />)
+    renderWithRouter(
+      <StandingsViews />)
     await user.click(screen.getByRole('tab', { name: 'Turno (1º–19º)' }))
     const turno = screen.getByRole('region', { name: /turno/ })
     // Vista começa ordenada por pontos ascendente: o líder fica na ÚLTIMA linha

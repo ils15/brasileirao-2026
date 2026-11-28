@@ -1,4 +1,16 @@
+import { ChevronDown, ChevronUp, ChevronsUpDown } from 'lucide-react'
 import type { JSX } from 'react'
+
+/**
+ * Indicador de ordenação das tabelas (substituiu os glifos ↑/↓/↕): lucide
+ * em todos os cabeçalhos ordenáveis. O `aria-hidden` fica no uso, dentro do
+ * botão do cabeçalho — o nome acessível é só o rótulo da coluna.
+ */
+export function SortIndicator({ ariaSort: value }: { ariaSort: string | undefined }): JSX.Element {
+  if (value === 'ascending') return <ChevronUp size={13} strokeWidth={2.6} />
+  if (value === 'descending') return <ChevronDown size={13} strokeWidth={2.6} />
+  return <ChevronsUpDown size={13} strokeWidth={2.2} />
+}
 
 /** Ícone de mando: casa (mandante). */
 export function HomeIcon({ className = 'venue-icon venue-icon--filled' }: { className?: string }): JSX.Element {

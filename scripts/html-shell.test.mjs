@@ -67,19 +67,29 @@ describe('shell estático do index.html', () => {
     expect(themeScriptBody()).toContain('br2026-theme')
   })
 
-  it('valida o valor salvo e cai em system quando o storage falha', () => {
+  it('valida o valor salvo e resolve o modo para um tema concreto', () => {
+    // O script de boot resolve `system` com `matchMedia`; no jsdom o esquema
+    // claro do sistema vence, então modo automático vira `light`.
     expect(applyInlineTheme({ getItem: () => 'dark' })).toBe('dark')
     expect(applyInlineTheme({ getItem: () => 'light' })).toBe('light')
-    expect(applyInlineTheme({ getItem: () => 'system' })).toBe('system')
-    expect(applyInlineTheme({ getItem: () => null })).toBe('system')
-    expect(applyInlineTheme({ getItem: () => 'neon' })).toBe('system')
+    expect(applyInlineTheme({ getItem: () => 'system' })).toBe('light')
+    expect(applyInlineTheme({ getItem: () => null })).toBe('light')
+    expect(applyInlineTheme({ getItem: () => 'neon' })).toBe('light')
     expect(
       applyInlineTheme({
         getItem: () => {
           throw new Error('storage bloqueado')
         },
       }),
-    ).toBe('system')
+    ).toBe('light')
+  })
+
+  it('não aplica mais o tema simbólico `system` no data-theme', () => {
+    const body = themeScriptBody()
+    // A resolução system→concreto acontece no boot; o CSS não mantém tokens
+    // duplicados para o modo automático (ver docs/ui/conventions.md).
+    expect(body).toContain('matchMedia')
+    expect(body).toContain("? 'dark' : 'light'")
   })
 
   it('declara theme-color para os dois esquemas do sistema', () => {
