@@ -9,7 +9,8 @@ import { EmptyState } from './EmptyState'
 import { SortIndicator } from './icons'
 import { useTableSort, type SortableColumn } from './useTableSort'
 
-const PAGE_SIZE = 25
+/** Linhas por página da tabela de resultados; exportado para os testes derivarem a paginação. */
+export const PAGE_SIZE = 25
 
 function formatKickoff(kickoff: string): string {
   return kickoff.replace('T', ' ').replace(/Z$/, '') + (kickoff.endsWith('Z') ? ' UTC' : '')

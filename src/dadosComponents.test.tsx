@@ -1,9 +1,9 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { ResultsTable } from './ResultsTable'
+import { PAGE_SIZE, ResultsTable } from './ResultsTable'
 import { AuditPanel } from './AuditPanel'
-import { CURRENT_SEASON_PACK_GENERATED_AT, CURRENT_SEASON_SOURCE, currentSeasonResults } from './currentSeasonResults'
+import { CURRENT_SEASON_PACK_GENERATED_AT, CURRENT_SEASON_SOURCE, currentSeasonResults, type CurrentSeasonMatch } from './currentSeasonResults'
 import { ADVANCED_STATS_SOURCE, advancedMatches } from './advancedStats2026'
 import { currentClubs, remainingFixtures } from './projectionData'
 import { filterAtOrBeforeAnalyticalCutoff } from './sourceMetadata'
@@ -24,21 +24,21 @@ describe('tabela de resultados 2026', () => {
   it('lista os resultados paginados com contagem visível', () => {
     render(<ResultsTable />)
     const region = screen.getByRole('region', { name: /Resultados por data/ })
-    // 25 por página + cabeçalho
-    expect(within(region).getAllByRole('row')).toHaveLength(26)
-    const pageCount = Math.ceil(playedCount / 25)
-    expect(screen.getByText(`Página 1 de ${pageCount} · 1–25 de ${playedCount} linhas`)).toBeInTheDocument()
+    // PAGE_SIZE por página + cabeçalho
+    expect(within(region).getAllByRole('row')).toHaveLength(PAGE_SIZE + 1)
+    const pageCount = Math.ceil(playedCount / PAGE_SIZE)
+    expect(screen.getByText(`Página 1 de ${pageCount} · 1–${PAGE_SIZE} de ${playedCount} linhas`)).toBeInTheDocument()
     expect(screen.getByText(`${playedCount} resultados`)).toBeInTheDocument()
   })
 
-  it('pagina com Anterior/Próxima mantendo 25 linhas por página', async () => {
+  it('pagina com Anterior/Próxima mantendo o tamanho de página', async () => {
     const user = userEvent.setup()
     render(<ResultsTable />)
     await user.click(screen.getByRole('button', { name: 'Próxima' }))
-    const pageCount = Math.ceil(playedCount / 25)
-    expect(screen.getByText(`Página 2 de ${pageCount} · 26–50 de ${playedCount} linhas`)).toBeInTheDocument()
+    const pageCount = Math.ceil(playedCount / PAGE_SIZE)
+    expect(screen.getByText(`Página 2 de ${pageCount} · ${PAGE_SIZE + 1}–${2 * PAGE_SIZE} de ${playedCount} linhas`)).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Anterior' }))
-    expect(screen.getByText(`Página 1 de ${pageCount} · 1–25 de ${playedCount} linhas`)).toBeInTheDocument()
+    expect(screen.getByText(`Página 1 de ${pageCount} · 1–${PAGE_SIZE} de ${playedCount} linhas`)).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Anterior' })).toBeDisabled()
   })
 
@@ -61,11 +61,50 @@ describe('tabela de resultados 2026', () => {
     const espnCount = filterAtOrBeforeAnalyticalCutoff(currentSeasonResults).filter((match) => match.source === 'espn').length
     expect(screen.getByText(`${espnCount} de ${playedCount} resultados`)).toBeInTheDocument()
     const table = screen.getByRole('region', { name: /Resultados por data/ })
-    expect(within(table).getAllByRole('row')).toHaveLength(espnCount + 1)
+    // A tabela pagina em PAGE_SIZE linhas: quando os complementares ESPN
+    // passam de uma página, a página 1 mostra só o primeiro bloco — a
+    // contagem completa está no texto acima, nunca em `toHaveLength` de
+    // resultado empacotado.
+    expect(within(table).getAllByRole('row')).toHaveLength(Math.min(espnCount, PAGE_SIZE) + 1)
     // Todo resultado ESPN retém o id numérico do evento como referência
     const espnResults = filterAtOrBeforeAnalyticalCutoff(currentSeasonResults).filter((match) => match.source === 'espn')
     expect(espnResults.length).toBeGreaterThan(0)
     for (const match of espnResults) expect(match.sourceRef).toMatch(/^\d+$/)
+  })
+
+  it('pagina a fonte ESPN quando os complementares passam de uma página', async () => {
+    const user = userEvent.setup()
+    // Fixture sintética (data-fixa: kickoffs inventados antes do corte vigente)
+    // com um ESPN a mais que a página comporta — foi exatamente este volume que
+    // travou o updater quando o 26º complementar entrou na coleta.
+    const espnTotal = PAGE_SIZE + 2
+    const synthetic: CurrentSeasonMatch[] = [
+      ...Array.from({ length: espnTotal }, (_, index) => ({
+        home: 'flamengo',
+        away: 'palmeiras',
+        homeGoals: 2,
+        awayGoals: 1,
+        kickoff: `2026-11-20T${String(10 + Math.floor(index / 6)).padStart(2, '0')}:${String((index % 6) * 10).padStart(2, '0')}:00Z`,
+        source: 'espn' as const,
+        sourceRef: String(10_000 + index),
+      })),
+      ...Array.from({ length: 5 }, (_, index) => ({
+        home: 'cruzeiro',
+        away: 'bahia',
+        homeGoals: 2,
+        awayGoals: 1,
+        kickoff: `2026-11-21T0${index}:30:00Z`,
+        source: 'football-data' as const,
+        sourceRef: `L${index + 1}`,
+      })),
+    ]
+    render(<ResultsTable matches={synthetic} />)
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Filtrar resultados por fonte' }), 'espn')
+
+    expect(screen.getByText(`${espnTotal} de ${espnTotal + 5} resultados`)).toBeInTheDocument()
+    const table = screen.getByRole('region', { name: /Resultados por data/ })
+    expect(within(table).getAllByRole('row')).toHaveLength(PAGE_SIZE + 1)
+    expect(screen.getByText(`Página 1 de 2 · 1–${PAGE_SIZE} de ${espnTotal} linhas`)).toBeInTheDocument()
   })
 
   it('filtra por data inicial e limpa filtros de volta à base completa', async () => {
