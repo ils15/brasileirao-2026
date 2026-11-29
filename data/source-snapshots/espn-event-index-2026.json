@@ -1,7 +1,7 @@
 {
  "source": "ESPN",
  "endpoint": "site.api.espn.com/apis/site/v2/sports/soccer/bra.1/scoreboard?dates=2026",
- "fetchedAt": "2026-11-28T02:17:18.549Z",
+ "fetchedAt": "2026-11-29T15:44:34.420Z",
  "events": [
   {
    "eventId": "401840808",
@@ -2582,9 +2582,9 @@
   {
    "eventId": "401841336",
    "date": "2026-11-29T00:00Z",
-   "homeScore": 0,
-   "awayScore": 0,
-   "completed": false
+   "homeScore": 1,
+   "awayScore": 2,
+   "completed": true
   },
   {
    "eventId": "401841337",

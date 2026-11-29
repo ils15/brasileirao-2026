@@ -26,7 +26,7 @@ export const currentClubs: ProjectionClub[] = [
   { id: 'cruzeiro', club: 'Cruzeiro', initials: 'CRU', position: 3, points: 69, played: 37, wins: 21, draws: 6, losses: 10, goalsFor: 60, goalsAgainst: 50 },
   { id: 'fluminense', club: 'Fluminense', initials: 'FLU', position: 4, points: 63, played: 37, wins: 18, draws: 9, losses: 10, goalsFor: 57, goalsAgainst: 43 },
   { id: 'athletico-pr', club: 'Athletico Paranaense', initials: 'CAP', position: 5, points: 57, played: 36, wins: 16, draws: 9, losses: 11, goalsFor: 56, goalsAgainst: 47 },
-  { id: 'bahia', club: 'Bahia', initials: 'BAH', position: 6, points: 54, played: 36, wins: 14, draws: 12, losses: 10, goalsFor: 50, goalsAgainst: 46 },
+  { id: 'bahia', club: 'Bahia', initials: 'BAH', position: 6, points: 57, played: 37, wins: 15, draws: 12, losses: 10, goalsFor: 52, goalsAgainst: 47 },
   { id: 'atletico-mg', club: 'Atlético Mineiro', initials: 'CAM', position: 7, points: 52, played: 36, wins: 14, draws: 10, losses: 12, goalsFor: 45, goalsAgainst: 41 },
   { id: 'bragantino', club: 'Red Bull Bragantino', initials: 'RBB', position: 8, points: 50, played: 36, wins: 14, draws: 8, losses: 14, goalsFor: 46, goalsAgainst: 41 },
   { id: 'santos', club: 'Santos FC', initials: 'SAN', position: 9, points: 50, played: 36, wins: 13, draws: 11, losses: 12, goalsFor: 51, goalsAgainst: 51 },
@@ -34,7 +34,7 @@ export const currentClubs: ProjectionClub[] = [
   { id: 'vasco', club: 'Vasco da Gama SAF', initials: 'VAS', position: 11, points: 47, played: 36, wins: 13, draws: 8, losses: 15, goalsFor: 47, goalsAgainst: 52 },
   { id: 'coritiba', club: 'Coritiba SAF', initials: 'CFC', position: 12, points: 45, played: 36, wins: 12, draws: 9, losses: 15, goalsFor: 41, goalsAgainst: 52 },
   { id: 'vitoria', club: 'Vitória', initials: 'VIT', position: 13, points: 44, played: 36, wins: 12, draws: 8, losses: 16, goalsFor: 42, goalsAgainst: 54 },
-  { id: 'botafogo', club: 'Botafogo', initials: 'BOT', position: 14, points: 43, played: 36, wins: 11, draws: 10, losses: 15, goalsFor: 47, goalsAgainst: 58 },
+  { id: 'botafogo', club: 'Botafogo', initials: 'BOT', position: 14, points: 43, played: 37, wins: 11, draws: 10, losses: 16, goalsFor: 48, goalsAgainst: 60 },
   { id: 'corinthians', club: 'Corinthians', initials: 'COR', position: 15, points: 41, played: 36, wins: 10, draws: 11, losses: 15, goalsFor: 41, goalsAgainst: 43 },
   { id: 'gremio', club: 'Grêmio', initials: 'GRE', position: 16, points: 41, played: 36, wins: 10, draws: 11, losses: 15, goalsFor: 40, goalsAgainst: 47 },
   { id: 'mirassol', club: 'Mirassol', initials: 'MIR', position: 17, points: 41, played: 36, wins: 10, draws: 11, losses: 15, goalsFor: 39, goalsAgainst: 49 },
@@ -44,7 +44,6 @@ export const currentClubs: ProjectionClub[] = [
 ]
 
 export const remainingFixtures: RemainingFixture[] = [
-  { round: '37', home: 'botafogo', away: 'bahia', cbfRef: '362' },
   { round: '37', home: 'corinthians', away: 'gremio', cbfRef: '364' },
   { round: '37', home: 'mirassol', away: 'athletico-pr', cbfRef: '365' },
   { round: '37', home: 'atletico-mg', away: 'vasco', cbfRef: '366' },

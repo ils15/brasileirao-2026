@@ -1,6 +1,6 @@
 # Log de atualizações automáticas
 
-Cada entrada é uma execução pós-rodada do updater (`scripts/update-data.mjs`); resultados só entram se conciliarem com o calendário CBF de 380 jogos (par ordenado único, disputados + pendentes = 380) e a suíte completa passar. Execuções sem dados novos conciliáveis são no-op e não aparecem aqui. A data do título é o dia UTC de processamento (`today` no updater), não a data local do kickoff, da captura ou da publicação. O pacote atual foi gerado em `2026-11-28T02:17:18.620Z` (`2026-11-27T23:17:18-03:00`); captura individual das fontes e horário de publicação não são registrados.
+Cada entrada é uma execução pós-rodada do updater (`scripts/update-data.mjs`); resultados só entram se conciliarem com o calendário CBF de 380 jogos (par ordenado único, disputados + pendentes = 380) e a suíte completa passar. Execuções sem dados novos conciliáveis são no-op e não aparecem aqui. A data do título é o dia UTC de processamento (`today` no updater), não a data local do kickoff, da captura ou da publicação. O pacote atual foi gerado em `2026-11-29T15:44:34.622Z` (`2026-11-29T12:44:34-03:00`); captura individual das fontes e horário de publicação não são registrados.
 
 ## 2026-11-05 — 4 novo(s) resultado(s)
 
@@ -98,3 +98,10 @@ Resultados de 2026: 361 → 362; pendentes: 19 → 18 (362 disputados + 18 pende
 
 Corte do pacote: `2026-11-28T02:17:18Z` (`2026-11-27T23:17:18-03:00`); gerado em `2026-11-28T02:17:18.620Z`.
 Resultados de 2026: 362 → 363; pendentes: 18 → 17 (363 disputados + 17 pendentes = 380 do calendário CBF; 0 adiado(s)).
+
+## 2026-11-29 — 1 novo(s) resultado(s)
+
+- botafogo 1–2 bahia (espn, 401841336)
+
+Corte do pacote: `2026-11-29T15:44:34Z` (`2026-11-29T12:44:34-03:00`); gerado em `2026-11-29T15:44:34.622Z`.
+Resultados de 2026: 363 → 364; pendentes: 17 → 16 (364 disputados + 16 pendentes = 380 do calendário CBF; 0 adiado(s)).

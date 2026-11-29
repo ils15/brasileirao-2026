@@ -1,8 +1,8 @@
 {
  "source": "365scores",
  "seasonNum": 76,
- "fetchedAt": "2026-11-28T02:17:18.270Z",
- "sha256": "6f0190676c18d322fd8a2c38d840201a3f6beb99fc5fbfa09457da134aee554b",
+ "fetchedAt": "2026-11-29T15:44:33.812Z",
+ "sha256": "7aaac5ba133fde403ba0b9cc460246588d57dc570ad969c5c3837c3c5c49e38c",
  "records": [
   {
    "gameId": 4632512,
@@ -577,6 +577,24 @@
    "shotsAway": 6,
    "yellowHome": 1,
    "yellowAway": 4,
+   "redHome": 0,
+   "redAway": 0
+  },
+  {
+   "gameId": 4632585,
+   "seasonNum": 76,
+   "roundNum": 37,
+   "home": "botafogo",
+   "away": "bahia",
+   "homeScore": 1,
+   "awayScore": 2,
+   "hasXg": true,
+   "xgHome": 3.56,
+   "xgAway": 0.83,
+   "shotsHome": 22,
+   "shotsAway": 12,
+   "yellowHome": 1,
+   "yellowAway": 1,
    "redHome": 0,
    "redAway": 0
   },
