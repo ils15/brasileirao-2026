@@ -1,0 +1,60 @@
+{
+ "source": "ESPN",
+ "endpoint": "site.api.espn.com/apis/site/v2/sports/soccer/bra.1/summary",
+ "eventId": "401841330",
+ "fetchedAt": "2026-11-30T00:36:46.925Z",
+ "date": "2026-11-29T21:30Z",
+ "status": "post",
+ "home": "mirassol",
+ "away": "athletico-pr",
+ "homeGoals": 3,
+ "awayGoals": 0,
+ "goals": [
+  {
+   "athlete": "Carlos Eduardo",
+   "club": "mirassol",
+   "minute": "15'",
+   "penalty": false
+  },
+  {
+   "athlete": "Edson Carioca",
+   "club": "mirassol",
+   "minute": "23'",
+   "penalty": false
+  }
+ ],
+ "ownGoals": [
+  {
+   "athlete": "Luiz Gustavo",
+   "club": "mirassol",
+   "minute": "63'"
+  }
+ ],
+ "cards": [
+  {
+   "athlete": "Lucas Oliveira",
+   "club": "mirassol",
+   "type": "yellow",
+   "minute": "28'"
+  },
+  {
+   "athlete": "Zé Roberto",
+   "club": "mirassol",
+   "type": "yellow",
+   "minute": "45'+3'"
+  },
+  {
+   "athlete": "Jádson",
+   "club": "athletico-pr",
+   "type": "yellow",
+   "minute": "59'"
+  },
+  {
+   "athlete": "Igor Marques",
+   "club": "mirassol",
+   "type": "yellow",
+   "minute": "67'"
+  }
+ ],
+ "unresolved": []
+}

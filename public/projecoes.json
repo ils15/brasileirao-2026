@@ -1,19 +1,19 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-29T15:44:34.622Z",
+  "generatedAt": "2026-11-30T00:36:47.053Z",
   "simulations": 500000,
   "seed": 20261104,
   "backtestSimulations": 5000,
-  "analyticalCutoffUtc": "2026-11-29T15:44:34Z",
-  "inputHash": "7dee92a621f166ad",
+  "analyticalCutoffUtc": "2026-11-30T00:36:47Z",
+  "inputHash": "e1f87c140c6935ae",
   "model": {
     "leagueAverageGoals": {
       "home": 1.4213197969543148,
       "away": 0.9655950366610265
     },
     "trainingGoalAverages": {
-      "home": 1.4279429878585255,
-      "away": 0.9760689776526482
+      "home": 1.4283705396378976,
+      "away": 0.9764457725435051
     }
   },
   "clubs": [
@@ -21,7 +21,7 @@
       "id": "flamengo",
       "club": "Flamengo",
       "currentPosition": 1,
-      "currentPoints": 80,
+      "currentPoints": 81,
       "positionCounts": [
         0,
         500000,
@@ -161,15 +161,15 @@
       ],
       "pointsStats": {
         "samples": 500000,
-        "mean": 84.375604,
+        "mean": 83.372536,
         "median": 84,
-        "stdDev": 1.6431304376616336,
-        "min": 80,
-        "max": 86,
+        "stdDev": 1.0702564780025967,
+        "min": 81,
+        "max": 84,
         "p10": 82,
-        "p25": 83,
-        "p75": 86,
-        "p90": 86
+        "p25": 82,
+        "p75": 84,
+        "p90": 84
       }
     },
     {
@@ -316,9 +316,9 @@
       ],
       "pointsStats": {
         "samples": 500000,
-        "mean": 76.264634,
+        "mean": 76.26586,
         "median": 77,
-        "stdDev": 1.1412093786959925,
+        "stdDev": 1.1395483580888155,
         "min": 74,
         "max": 77,
         "p10": 74,
@@ -471,9 +471,9 @@
       ],
       "pointsStats": {
         "samples": 500000,
-        "mean": 70.816052,
+        "mean": 70.814234,
         "median": 72,
-        "stdDev": 1.2832502223929063,
+        "stdDev": 1.2835937804673778,
         "min": 69,
         "max": 72,
         "p10": 69,
@@ -492,8 +492,8 @@
         0,
         0,
         0,
-        478581,
-        21419,
+        500000,
+        0,
         0,
         0,
         0,
@@ -516,28 +516,28 @@
           "libertadoresTo": 5,
           "directTo": 4,
           "libertadores": 500000,
-          "direct": 478581
+          "direct": 500000
         },
         {
           "scenarioKey": 1,
           "libertadoresTo": 6,
           "directTo": 4,
           "libertadores": 500000,
-          "direct": 478581
+          "direct": 500000
         },
         {
           "scenarioKey": 2,
           "libertadoresTo": 6,
           "directTo": 4,
           "libertadores": 500000,
-          "direct": 478581
+          "direct": 500000
         },
         {
           "scenarioKey": 3,
           "libertadoresTo": 7,
           "directTo": 4,
           "libertadores": 500000,
-          "direct": 478581
+          "direct": 500000
         },
         {
           "scenarioKey": 4,
@@ -626,9 +626,9 @@
       ],
       "pointsStats": {
         "samples": 500000,
-        "mean": 64.158084,
+        "mean": 64.158888,
         "median": 64,
-        "stdDev": 1.275941005277664,
+        "stdDev": 1.2751543449507925,
         "min": 63,
         "max": 66,
         "p10": 63,
@@ -647,9 +647,9 @@
         0,
         0,
         0,
-        21419,
-        381550,
-        97031,
+        0,
+        367378,
+        132622,
         0,
         0,
         0,
@@ -670,85 +670,85 @@
           "scenarioKey": 0,
           "libertadoresTo": 5,
           "directTo": 4,
-          "libertadores": 402969,
-          "direct": 21419
+          "libertadores": 367378,
+          "direct": 0
         },
         {
           "scenarioKey": 1,
           "libertadoresTo": 6,
           "directTo": 4,
           "libertadores": 500000,
-          "direct": 21419
+          "direct": 0
         },
         {
           "scenarioKey": 2,
           "libertadoresTo": 6,
           "directTo": 4,
           "libertadores": 500000,
-          "direct": 21419
+          "direct": 0
         },
         {
           "scenarioKey": 3,
           "libertadoresTo": 7,
           "directTo": 4,
           "libertadores": 500000,
-          "direct": 21419
+          "direct": 0
         },
         {
           "scenarioKey": 4,
           "libertadoresTo": 6,
           "directTo": 5,
           "libertadores": 500000,
-          "direct": 402969
+          "direct": 367378
         },
         {
           "scenarioKey": 5,
           "libertadoresTo": 7,
           "directTo": 5,
           "libertadores": 500000,
-          "direct": 402969
+          "direct": 367378
         },
         {
           "scenarioKey": 6,
           "libertadoresTo": 7,
           "directTo": 5,
           "libertadores": 500000,
-          "direct": 402969
+          "direct": 367378
         },
         {
           "scenarioKey": 7,
           "libertadoresTo": 8,
           "directTo": 5,
           "libertadores": 500000,
-          "direct": 402969
+          "direct": 367378
         },
         {
           "scenarioKey": 8,
           "libertadoresTo": 6,
           "directTo": 5,
           "libertadores": 500000,
-          "direct": 402969
+          "direct": 367378
         },
         {
           "scenarioKey": 9,
           "libertadoresTo": 7,
           "directTo": 5,
           "libertadores": 500000,
-          "direct": 402969
+          "direct": 367378
         },
         {
           "scenarioKey": 10,
           "libertadoresTo": 7,
           "directTo": 5,
           "libertadores": 500000,
-          "direct": 402969
+          "direct": 367378
         },
         {
           "scenarioKey": 11,
           "libertadoresTo": 8,
           "directTo": 5,
           "libertadores": 500000,
-          "direct": 402969
+          "direct": 367378
         },
         {
           "scenarioKey": 12,
@@ -781,15 +781,15 @@
       ],
       "pointsStats": {
         "samples": 500000,
-        "mean": 59.96927,
+        "mean": 58.821444,
         "median": 60,
-        "stdDev": 1.8094125198849846,
+        "stdDev": 1.2835114938524543,
         "min": 57,
-        "max": 63,
+        "max": 60,
         "p10": 57,
         "p25": 58,
-        "p75": 61,
-        "p90": 63
+        "p75": 60,
+        "p90": 60
       }
     },
     {
@@ -803,9 +803,9 @@
         0,
         0,
         0,
-        85270,
-        340671,
-        74059,
+        132622,
+        367378,
+        0,
         0,
         0,
         0,
@@ -825,21 +825,21 @@
           "scenarioKey": 0,
           "libertadoresTo": 5,
           "directTo": 4,
-          "libertadores": 85270,
+          "libertadores": 132622,
           "direct": 0
         },
         {
           "scenarioKey": 1,
           "libertadoresTo": 6,
           "directTo": 4,
-          "libertadores": 425941,
+          "libertadores": 500000,
           "direct": 0
         },
         {
           "scenarioKey": 2,
           "libertadoresTo": 6,
           "directTo": 4,
-          "libertadores": 425941,
+          "libertadores": 500000,
           "direct": 0
         },
         {
@@ -853,92 +853,92 @@
           "scenarioKey": 4,
           "libertadoresTo": 6,
           "directTo": 5,
-          "libertadores": 425941,
-          "direct": 85270
+          "libertadores": 500000,
+          "direct": 132622
         },
         {
           "scenarioKey": 5,
           "libertadoresTo": 7,
           "directTo": 5,
           "libertadores": 500000,
-          "direct": 85270
+          "direct": 132622
         },
         {
           "scenarioKey": 6,
           "libertadoresTo": 7,
           "directTo": 5,
           "libertadores": 500000,
-          "direct": 85270
+          "direct": 132622
         },
         {
           "scenarioKey": 7,
           "libertadoresTo": 8,
           "directTo": 5,
           "libertadores": 500000,
-          "direct": 85270
+          "direct": 132622
         },
         {
           "scenarioKey": 8,
           "libertadoresTo": 6,
           "directTo": 5,
-          "libertadores": 425941,
-          "direct": 85270
+          "libertadores": 500000,
+          "direct": 132622
         },
         {
           "scenarioKey": 9,
           "libertadoresTo": 7,
           "directTo": 5,
           "libertadores": 500000,
-          "direct": 85270
+          "direct": 132622
         },
         {
           "scenarioKey": 10,
           "libertadoresTo": 7,
           "directTo": 5,
           "libertadores": 500000,
-          "direct": 85270
+          "direct": 132622
         },
         {
           "scenarioKey": 11,
           "libertadoresTo": 8,
           "directTo": 5,
           "libertadores": 500000,
-          "direct": 85270
+          "direct": 132622
         },
         {
           "scenarioKey": 12,
           "libertadoresTo": 7,
           "directTo": 6,
           "libertadores": 500000,
-          "direct": 425941
+          "direct": 500000
         },
         {
           "scenarioKey": 13,
           "libertadoresTo": 8,
           "directTo": 6,
           "libertadores": 500000,
-          "direct": 425941
+          "direct": 500000
         },
         {
           "scenarioKey": 14,
           "libertadoresTo": 8,
           "directTo": 6,
           "libertadores": 500000,
-          "direct": 425941
+          "direct": 500000
         },
         {
           "scenarioKey": 15,
           "libertadoresTo": 9,
           "directTo": 6,
           "libertadores": 500000,
-          "direct": 425941
+          "direct": 500000
         }
       ],
       "pointsStats": {
         "samples": 500000,
-        "mean": 58.553916,
+        "mean": 58.555742,
         "median": 58,
-        "stdDev": 1.3037396461566815,
+        "stdDev": 1.303108909280692,
         "min": 57,
         "max": 60,
         "p10": 57,
@@ -948,9 +948,164 @@
       }
     },
     {
+      "id": "santos",
+      "club": "Santos FC",
+      "currentPosition": 7,
+      "currentPoints": 53,
+      "positionCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        325316,
+        94339,
+        59453,
+        20892,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scenarioCounts": [
+        {
+          "scenarioKey": 0,
+          "libertadoresTo": 5,
+          "directTo": 4,
+          "libertadores": 0,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 1,
+          "libertadoresTo": 6,
+          "directTo": 4,
+          "libertadores": 0,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 2,
+          "libertadoresTo": 6,
+          "directTo": 4,
+          "libertadores": 0,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 3,
+          "libertadoresTo": 7,
+          "directTo": 4,
+          "libertadores": 325316,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 4,
+          "libertadoresTo": 6,
+          "directTo": 5,
+          "libertadores": 0,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 5,
+          "libertadoresTo": 7,
+          "directTo": 5,
+          "libertadores": 325316,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 6,
+          "libertadoresTo": 7,
+          "directTo": 5,
+          "libertadores": 325316,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 7,
+          "libertadoresTo": 8,
+          "directTo": 5,
+          "libertadores": 419655,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 8,
+          "libertadoresTo": 6,
+          "directTo": 5,
+          "libertadores": 0,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 9,
+          "libertadoresTo": 7,
+          "directTo": 5,
+          "libertadores": 325316,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 10,
+          "libertadoresTo": 7,
+          "directTo": 5,
+          "libertadores": 325316,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 11,
+          "libertadoresTo": 8,
+          "directTo": 5,
+          "libertadores": 419655,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 12,
+          "libertadoresTo": 7,
+          "directTo": 6,
+          "libertadores": 325316,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 13,
+          "libertadoresTo": 8,
+          "directTo": 6,
+          "libertadores": 419655,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 14,
+          "libertadoresTo": 8,
+          "directTo": 6,
+          "libertadores": 419655,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 15,
+          "libertadoresTo": 9,
+          "directTo": 6,
+          "libertadores": 479108,
+          "direct": 0
+        }
+      ],
+      "pointsStats": {
+        "samples": 500000,
+        "mean": 54.567116,
+        "median": 54,
+        "stdDev": 1.3170267432949359,
+        "min": 53,
+        "max": 56,
+        "p10": 53,
+        "p25": 53,
+        "p75": 56,
+        "p90": 56
+      }
+    },
+    {
       "id": "atletico-mg",
       "club": "Atlético Mineiro",
-      "currentPosition": 7,
+      "currentPosition": 8,
       "currentPoints": 52,
       "positionCounts": [
         0,
@@ -958,12 +1113,12 @@
         0,
         0,
         0,
-        11761,
-        62298,
-        238381,
-        116634,
-        54706,
-        16220,
+        0,
+        0,
+        95031,
+        167694,
+        164727,
+        72548,
         0,
         0,
         0,
@@ -980,286 +1135,131 @@
           "scenarioKey": 0,
           "libertadoresTo": 5,
           "directTo": 4,
-          "libertadores": 11761,
+          "libertadores": 0,
           "direct": 0
         },
         {
           "scenarioKey": 1,
           "libertadoresTo": 6,
           "directTo": 4,
-          "libertadores": 74059,
+          "libertadores": 0,
           "direct": 0
         },
         {
           "scenarioKey": 2,
           "libertadoresTo": 6,
           "directTo": 4,
-          "libertadores": 74059,
+          "libertadores": 0,
           "direct": 0
         },
         {
           "scenarioKey": 3,
           "libertadoresTo": 7,
           "directTo": 4,
-          "libertadores": 312440,
+          "libertadores": 95031,
           "direct": 0
         },
         {
           "scenarioKey": 4,
           "libertadoresTo": 6,
           "directTo": 5,
-          "libertadores": 74059,
-          "direct": 11761
+          "libertadores": 0,
+          "direct": 0
         },
         {
           "scenarioKey": 5,
           "libertadoresTo": 7,
           "directTo": 5,
-          "libertadores": 312440,
-          "direct": 11761
+          "libertadores": 95031,
+          "direct": 0
         },
         {
           "scenarioKey": 6,
           "libertadoresTo": 7,
           "directTo": 5,
-          "libertadores": 312440,
-          "direct": 11761
+          "libertadores": 95031,
+          "direct": 0
         },
         {
           "scenarioKey": 7,
           "libertadoresTo": 8,
           "directTo": 5,
-          "libertadores": 429074,
-          "direct": 11761
+          "libertadores": 262725,
+          "direct": 0
         },
         {
           "scenarioKey": 8,
           "libertadoresTo": 6,
           "directTo": 5,
-          "libertadores": 74059,
-          "direct": 11761
+          "libertadores": 0,
+          "direct": 0
         },
         {
           "scenarioKey": 9,
           "libertadoresTo": 7,
           "directTo": 5,
-          "libertadores": 312440,
-          "direct": 11761
+          "libertadores": 95031,
+          "direct": 0
         },
         {
           "scenarioKey": 10,
           "libertadoresTo": 7,
           "directTo": 5,
-          "libertadores": 312440,
-          "direct": 11761
+          "libertadores": 95031,
+          "direct": 0
         },
         {
           "scenarioKey": 11,
           "libertadoresTo": 8,
           "directTo": 5,
-          "libertadores": 429074,
-          "direct": 11761
+          "libertadores": 262725,
+          "direct": 0
         },
         {
           "scenarioKey": 12,
           "libertadoresTo": 7,
           "directTo": 6,
-          "libertadores": 312440,
-          "direct": 74059
+          "libertadores": 95031,
+          "direct": 0
         },
         {
           "scenarioKey": 13,
           "libertadoresTo": 8,
           "directTo": 6,
-          "libertadores": 429074,
-          "direct": 74059
+          "libertadores": 262725,
+          "direct": 0
         },
         {
           "scenarioKey": 14,
           "libertadoresTo": 8,
           "directTo": 6,
-          "libertadores": 429074,
-          "direct": 74059
+          "libertadores": 262725,
+          "direct": 0
         },
         {
           "scenarioKey": 15,
           "libertadoresTo": 9,
           "directTo": 6,
-          "libertadores": 483780,
-          "direct": 74059
+          "libertadores": 427452,
+          "direct": 0
         }
       ],
       "pointsStats": {
         "samples": 500000,
-        "mean": 54.903166,
-        "median": 55,
-        "stdDev": 1.8161434900476552,
+        "mean": 53.169858,
+        "median": 53,
+        "stdDev": 1.2618265569538276,
         "min": 52,
-        "max": 58,
+        "max": 55,
         "p10": 52,
-        "p25": 53,
-        "p75": 56,
-        "p90": 58
+        "p25": 52,
+        "p75": 55,
+        "p90": 55
       }
     },
     {
       "id": "bragantino",
       "club": "Red Bull Bragantino",
-      "currentPosition": 8,
-      "currentPoints": 50,
-      "positionCounts": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        108834,
-        189049,
-        158633,
-        38007,
-        5387,
-        90,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "scenarioCounts": [
-        {
-          "scenarioKey": 0,
-          "libertadoresTo": 5,
-          "directTo": 4,
-          "libertadores": 0,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 1,
-          "libertadoresTo": 6,
-          "directTo": 4,
-          "libertadores": 0,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 2,
-          "libertadoresTo": 6,
-          "directTo": 4,
-          "libertadores": 0,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 3,
-          "libertadoresTo": 7,
-          "directTo": 4,
-          "libertadores": 108834,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 4,
-          "libertadoresTo": 6,
-          "directTo": 5,
-          "libertadores": 0,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 5,
-          "libertadoresTo": 7,
-          "directTo": 5,
-          "libertadores": 108834,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 6,
-          "libertadoresTo": 7,
-          "directTo": 5,
-          "libertadores": 108834,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 7,
-          "libertadoresTo": 8,
-          "directTo": 5,
-          "libertadores": 297883,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 8,
-          "libertadoresTo": 6,
-          "directTo": 5,
-          "libertadores": 0,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 9,
-          "libertadoresTo": 7,
-          "directTo": 5,
-          "libertadores": 108834,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 10,
-          "libertadoresTo": 7,
-          "directTo": 5,
-          "libertadores": 108834,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 11,
-          "libertadoresTo": 8,
-          "directTo": 5,
-          "libertadores": 297883,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 12,
-          "libertadoresTo": 7,
-          "directTo": 6,
-          "libertadores": 108834,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 13,
-          "libertadoresTo": 8,
-          "directTo": 6,
-          "libertadores": 297883,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 14,
-          "libertadoresTo": 8,
-          "directTo": 6,
-          "libertadores": 297883,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 15,
-          "libertadoresTo": 9,
-          "directTo": 6,
-          "libertadores": 456516,
-          "direct": 0
-        }
-      ],
-      "pointsStats": {
-        "samples": 500000,
-        "mean": 52.68584,
-        "median": 53,
-        "stdDev": 1.8152232629649494,
-        "min": 50,
-        "max": 56,
-        "p10": 50,
-        "p25": 51,
-        "p75": 54,
-        "p90": 56
-      }
-    },
-    {
-      "id": "santos",
-      "club": "Santos FC",
       "currentPosition": 9,
       "currentPoints": 50,
       "positionCounts": [
@@ -1270,13 +1270,13 @@
         0,
         0,
         0,
-        65987,
-        155065,
-        175075,
-        81311,
-        21214,
-        1332,
-        16,
+        47978,
+        128394,
+        133869,
+        163275,
+        26484,
+        0,
+        0,
         0,
         0,
         0,
@@ -1311,7 +1311,7 @@
           "scenarioKey": 3,
           "libertadoresTo": 7,
           "directTo": 4,
-          "libertadores": 65987,
+          "libertadores": 47978,
           "direct": 0
         },
         {
@@ -1325,21 +1325,21 @@
           "scenarioKey": 5,
           "libertadoresTo": 7,
           "directTo": 5,
-          "libertadores": 65987,
+          "libertadores": 47978,
           "direct": 0
         },
         {
           "scenarioKey": 6,
           "libertadoresTo": 7,
           "directTo": 5,
-          "libertadores": 65987,
+          "libertadores": 47978,
           "direct": 0
         },
         {
           "scenarioKey": 7,
           "libertadoresTo": 8,
           "directTo": 5,
-          "libertadores": 221052,
+          "libertadores": 176372,
           "direct": 0
         },
         {
@@ -1353,69 +1353,224 @@
           "scenarioKey": 9,
           "libertadoresTo": 7,
           "directTo": 5,
-          "libertadores": 65987,
+          "libertadores": 47978,
           "direct": 0
         },
         {
           "scenarioKey": 10,
           "libertadoresTo": 7,
           "directTo": 5,
-          "libertadores": 65987,
+          "libertadores": 47978,
           "direct": 0
         },
         {
           "scenarioKey": 11,
           "libertadoresTo": 8,
           "directTo": 5,
-          "libertadores": 221052,
+          "libertadores": 176372,
           "direct": 0
         },
         {
           "scenarioKey": 12,
           "libertadoresTo": 7,
           "directTo": 6,
-          "libertadores": 65987,
+          "libertadores": 47978,
           "direct": 0
         },
         {
           "scenarioKey": 13,
           "libertadoresTo": 8,
           "directTo": 6,
-          "libertadores": 221052,
+          "libertadores": 176372,
           "direct": 0
         },
         {
           "scenarioKey": 14,
           "libertadoresTo": 8,
           "directTo": 6,
-          "libertadores": 221052,
+          "libertadores": 176372,
           "direct": 0
         },
         {
           "scenarioKey": 15,
           "libertadoresTo": 9,
           "directTo": 6,
-          "libertadores": 396127,
+          "libertadores": 310241,
           "direct": 0
         }
       ],
       "pointsStats": {
         "samples": 500000,
-        "mean": 52.825916,
-        "median": 53,
-        "stdDev": 1.843884692954817,
+        "mean": 51.5873,
+        "median": 51,
+        "stdDev": 1.3171008731319682,
         "min": 50,
-        "max": 56,
+        "max": 53,
+        "p10": 50,
+        "p25": 50,
+        "p75": 53,
+        "p90": 53
+      }
+    },
+    {
+      "id": "vasco",
+      "club": "Vasco da Gama SAF",
+      "currentPosition": 10,
+      "currentPoints": 50,
+      "positionCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        31675,
+        109573,
+        125169,
+        188040,
+        45543,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scenarioCounts": [
+        {
+          "scenarioKey": 0,
+          "libertadoresTo": 5,
+          "directTo": 4,
+          "libertadores": 0,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 1,
+          "libertadoresTo": 6,
+          "directTo": 4,
+          "libertadores": 0,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 2,
+          "libertadoresTo": 6,
+          "directTo": 4,
+          "libertadores": 0,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 3,
+          "libertadoresTo": 7,
+          "directTo": 4,
+          "libertadores": 31675,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 4,
+          "libertadoresTo": 6,
+          "directTo": 5,
+          "libertadores": 0,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 5,
+          "libertadoresTo": 7,
+          "directTo": 5,
+          "libertadores": 31675,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 6,
+          "libertadoresTo": 7,
+          "directTo": 5,
+          "libertadores": 31675,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 7,
+          "libertadoresTo": 8,
+          "directTo": 5,
+          "libertadores": 141248,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 8,
+          "libertadoresTo": 6,
+          "directTo": 5,
+          "libertadores": 0,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 9,
+          "libertadoresTo": 7,
+          "directTo": 5,
+          "libertadores": 31675,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 10,
+          "libertadoresTo": 7,
+          "directTo": 5,
+          "libertadores": 31675,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 11,
+          "libertadoresTo": 8,
+          "directTo": 5,
+          "libertadores": 141248,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 12,
+          "libertadoresTo": 7,
+          "directTo": 6,
+          "libertadores": 31675,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 13,
+          "libertadoresTo": 8,
+          "directTo": 6,
+          "libertadores": 141248,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 14,
+          "libertadoresTo": 8,
+          "directTo": 6,
+          "libertadores": 141248,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 15,
+          "libertadoresTo": 9,
+          "directTo": 6,
+          "libertadores": 266417,
+          "direct": 0
+        }
+      ],
+      "pointsStats": {
+        "samples": 500000,
+        "mean": 51.812312,
+        "median": 53,
+        "stdDev": 1.3043424453078984,
+        "min": 50,
+        "max": 53,
         "p10": 50,
         "p25": 51,
-        "p75": 54,
-        "p90": 56
+        "p75": 53,
+        "p90": 53
       }
     },
     {
       "id": "sao-paulo",
       "club": "São Paulo",
-      "currentPosition": 10,
+      "currentPosition": 11,
       "currentPoints": 48,
       "positionCounts": [
         0,
@@ -1426,12 +1581,12 @@
         0,
         0,
         0,
-        5145,
-        37259,
-        148263,
-        280401,
-        28214,
-        718,
+        0,
+        16782,
+        55245,
+        395778,
+        32195,
+        0,
         0,
         0,
         0,
@@ -1494,7 +1649,7 @@
           "scenarioKey": 7,
           "libertadoresTo": 8,
           "directTo": 5,
-          "libertadores": 5145,
+          "libertadores": 0,
           "direct": 0
         },
         {
@@ -1522,7 +1677,7 @@
           "scenarioKey": 11,
           "libertadoresTo": 8,
           "directTo": 5,
-          "libertadores": 5145,
+          "libertadores": 0,
           "direct": 0
         },
         {
@@ -1536,29 +1691,29 @@
           "scenarioKey": 13,
           "libertadoresTo": 8,
           "directTo": 6,
-          "libertadores": 5145,
+          "libertadores": 0,
           "direct": 0
         },
         {
           "scenarioKey": 14,
           "libertadoresTo": 8,
           "directTo": 6,
-          "libertadores": 5145,
+          "libertadores": 0,
           "direct": 0
         },
         {
           "scenarioKey": 15,
           "libertadoresTo": 9,
           "directTo": 6,
-          "libertadores": 42404,
+          "libertadores": 16782,
           "direct": 0
         }
       ],
       "pointsStats": {
         "samples": 500000,
-        "mean": 48.932054,
+        "mean": 48.92892,
         "median": 48,
-        "stdDev": 1.1948612225187054,
+        "stdDev": 1.1935642561659827,
         "min": 48,
         "max": 51,
         "p10": 48,
@@ -1568,165 +1723,10 @@
       }
     },
     {
-      "id": "vasco",
-      "club": "Vasco da Gama SAF",
-      "currentPosition": 11,
-      "currentPoints": 47,
-      "positionCounts": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        12739,
-        33842,
-        63212,
-        181979,
-        141086,
-        54056,
-        13086,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "scenarioCounts": [
-        {
-          "scenarioKey": 0,
-          "libertadoresTo": 5,
-          "directTo": 4,
-          "libertadores": 0,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 1,
-          "libertadoresTo": 6,
-          "directTo": 4,
-          "libertadores": 0,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 2,
-          "libertadoresTo": 6,
-          "directTo": 4,
-          "libertadores": 0,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 3,
-          "libertadoresTo": 7,
-          "directTo": 4,
-          "libertadores": 12739,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 4,
-          "libertadoresTo": 6,
-          "directTo": 5,
-          "libertadores": 0,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 5,
-          "libertadoresTo": 7,
-          "directTo": 5,
-          "libertadores": 12739,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 6,
-          "libertadoresTo": 7,
-          "directTo": 5,
-          "libertadores": 12739,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 7,
-          "libertadoresTo": 8,
-          "directTo": 5,
-          "libertadores": 46581,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 8,
-          "libertadoresTo": 6,
-          "directTo": 5,
-          "libertadores": 0,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 9,
-          "libertadoresTo": 7,
-          "directTo": 5,
-          "libertadores": 12739,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 10,
-          "libertadoresTo": 7,
-          "directTo": 5,
-          "libertadores": 12739,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 11,
-          "libertadoresTo": 8,
-          "directTo": 5,
-          "libertadores": 46581,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 12,
-          "libertadoresTo": 7,
-          "directTo": 6,
-          "libertadores": 12739,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 13,
-          "libertadoresTo": 8,
-          "directTo": 6,
-          "libertadores": 46581,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 14,
-          "libertadoresTo": 8,
-          "directTo": 6,
-          "libertadores": 46581,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 15,
-          "libertadoresTo": 9,
-          "directTo": 6,
-          "libertadores": 109793,
-          "direct": 0
-        }
-      ],
-      "pointsStats": {
-        "samples": 500000,
-        "mean": 49.837384,
-        "median": 50,
-        "stdDev": 1.796571188829726,
-        "min": 47,
-        "max": 53,
-        "p10": 47,
-        "p25": 48,
-        "p75": 51,
-        "p90": 53
-      }
-    },
-    {
       "id": "coritiba",
       "club": "Coritiba SAF",
       "currentPosition": 12,
-      "currentPoints": 45,
+      "currentPoints": 46,
       "positionCounts": [
         0,
         0,
@@ -1736,15 +1736,15 @@
         0,
         0,
         0,
-        265,
-        2422,
-        8861,
-        22927,
-        139815,
-        174291,
-        120264,
-        29797,
-        1358,
+        0,
+        0,
+        0,
+        32195,
+        154515,
+        184358,
+        101838,
+        24803,
+        2291,
         0,
         0,
         0,
@@ -1804,7 +1804,7 @@
           "scenarioKey": 7,
           "libertadoresTo": 8,
           "directTo": 5,
-          "libertadores": 265,
+          "libertadores": 0,
           "direct": 0
         },
         {
@@ -1832,7 +1832,7 @@
           "scenarioKey": 11,
           "libertadoresTo": 8,
           "directTo": 5,
-          "libertadores": 265,
+          "libertadores": 0,
           "direct": 0
         },
         {
@@ -1846,35 +1846,35 @@
           "scenarioKey": 13,
           "libertadoresTo": 8,
           "directTo": 6,
-          "libertadores": 265,
+          "libertadores": 0,
           "direct": 0
         },
         {
           "scenarioKey": 14,
           "libertadoresTo": 8,
           "directTo": 6,
-          "libertadores": 265,
+          "libertadores": 0,
           "direct": 0
         },
         {
           "scenarioKey": 15,
           "libertadoresTo": 9,
           "directTo": 6,
-          "libertadores": 2687,
+          "libertadores": 0,
           "direct": 0
         }
       ],
       "pointsStats": {
         "samples": 500000,
-        "mean": 46.334492,
+        "mean": 46.551696,
         "median": 46,
-        "stdDev": 1.5134500658862111,
-        "min": 45,
-        "max": 51,
-        "p10": 45,
-        "p25": 45,
-        "p75": 48,
-        "p90": 48
+        "stdDev": 0.992890489220971,
+        "min": 46,
+        "max": 49,
+        "p10": 46,
+        "p25": 46,
+        "p75": 47,
+        "p90": 49
       }
     },
     {
@@ -1892,14 +1892,14 @@
         0,
         0,
         0,
-        8693,
-        25359,
-        28985,
-        188581,
-        121104,
-        84551,
-        37321,
-        5406,
+        0,
+        0,
+        0,
+        107584,
+        89889,
+        155730,
+        118469,
+        28328,
         0,
         0,
         0,
@@ -2015,27 +2015,337 @@
           "scenarioKey": 15,
           "libertadoresTo": 9,
           "directTo": 6,
-          "libertadores": 8693,
+          "libertadores": 0,
           "direct": 0
         }
       ],
       "pointsStats": {
         "samples": 500000,
-        "mean": 46.443288,
-        "median": 47,
-        "stdDev": 1.800564286289358,
+        "mean": 44.962112,
+        "median": 44,
+        "stdDev": 1.2286270790830907,
         "min": 44,
-        "max": 50,
+        "max": 47,
         "p10": 44,
-        "p25": 45,
-        "p75": 48,
-        "p90": 50
+        "p25": 44,
+        "p75": 45,
+        "p90": 47
+      }
+    },
+    {
+      "id": "corinthians",
+      "club": "Corinthians",
+      "currentPosition": 14,
+      "currentPoints": 44,
+      "positionCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        102503,
+        83941,
+        133657,
+        139549,
+        40269,
+        81,
+        0,
+        0,
+        0
+      ],
+      "scenarioCounts": [
+        {
+          "scenarioKey": 0,
+          "libertadoresTo": 5,
+          "directTo": 4,
+          "libertadores": 0,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 1,
+          "libertadoresTo": 6,
+          "directTo": 4,
+          "libertadores": 0,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 2,
+          "libertadoresTo": 6,
+          "directTo": 4,
+          "libertadores": 0,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 3,
+          "libertadoresTo": 7,
+          "directTo": 4,
+          "libertadores": 0,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 4,
+          "libertadoresTo": 6,
+          "directTo": 5,
+          "libertadores": 0,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 5,
+          "libertadoresTo": 7,
+          "directTo": 5,
+          "libertadores": 0,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 6,
+          "libertadoresTo": 7,
+          "directTo": 5,
+          "libertadores": 0,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 7,
+          "libertadoresTo": 8,
+          "directTo": 5,
+          "libertadores": 0,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 8,
+          "libertadoresTo": 6,
+          "directTo": 5,
+          "libertadores": 0,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 9,
+          "libertadoresTo": 7,
+          "directTo": 5,
+          "libertadores": 0,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 10,
+          "libertadoresTo": 7,
+          "directTo": 5,
+          "libertadores": 0,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 11,
+          "libertadoresTo": 8,
+          "directTo": 5,
+          "libertadores": 0,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 12,
+          "libertadoresTo": 7,
+          "directTo": 6,
+          "libertadores": 0,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 13,
+          "libertadoresTo": 8,
+          "directTo": 6,
+          "libertadores": 0,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 14,
+          "libertadoresTo": 8,
+          "directTo": 6,
+          "libertadores": 0,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 15,
+          "libertadoresTo": 9,
+          "directTo": 6,
+          "libertadores": 0,
+          "direct": 0
+        }
+      ],
+      "pointsStats": {
+        "samples": 500000,
+        "mean": 45.202276,
+        "median": 45,
+        "stdDev": 1.27312231141258,
+        "min": 44,
+        "max": 47,
+        "p10": 44,
+        "p25": 44,
+        "p75": 47,
+        "p90": 47
+      }
+    },
+    {
+      "id": "mirassol",
+      "club": "Mirassol",
+      "currentPosition": 15,
+      "currentPoints": 44,
+      "positionCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        63162,
+        77447,
+        70206,
+        77007,
+        126658,
+        73269,
+        12251,
+        0,
+        0
+      ],
+      "scenarioCounts": [
+        {
+          "scenarioKey": 0,
+          "libertadoresTo": 5,
+          "directTo": 4,
+          "libertadores": 0,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 1,
+          "libertadoresTo": 6,
+          "directTo": 4,
+          "libertadores": 0,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 2,
+          "libertadoresTo": 6,
+          "directTo": 4,
+          "libertadores": 0,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 3,
+          "libertadoresTo": 7,
+          "directTo": 4,
+          "libertadores": 0,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 4,
+          "libertadoresTo": 6,
+          "directTo": 5,
+          "libertadores": 0,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 5,
+          "libertadoresTo": 7,
+          "directTo": 5,
+          "libertadores": 0,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 6,
+          "libertadoresTo": 7,
+          "directTo": 5,
+          "libertadores": 0,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 7,
+          "libertadoresTo": 8,
+          "directTo": 5,
+          "libertadores": 0,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 8,
+          "libertadoresTo": 6,
+          "directTo": 5,
+          "libertadores": 0,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 9,
+          "libertadoresTo": 7,
+          "directTo": 5,
+          "libertadores": 0,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 10,
+          "libertadoresTo": 7,
+          "directTo": 5,
+          "libertadores": 0,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 11,
+          "libertadoresTo": 8,
+          "directTo": 5,
+          "libertadores": 0,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 12,
+          "libertadoresTo": 7,
+          "directTo": 6,
+          "libertadores": 0,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 13,
+          "libertadoresTo": 8,
+          "directTo": 6,
+          "libertadores": 0,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 14,
+          "libertadoresTo": 8,
+          "directTo": 6,
+          "libertadores": 0,
+          "direct": 0
+        },
+        {
+          "scenarioKey": 15,
+          "libertadoresTo": 9,
+          "directTo": 6,
+          "libertadores": 0,
+          "direct": 0
+        }
+      ],
+      "pointsStats": {
+        "samples": 500000,
+        "mean": 45.087026,
+        "median": 45,
+        "stdDev": 1.2494208559639983,
+        "min": 44,
+        "max": 47,
+        "p10": 44,
+        "p25": 44,
+        "p75": 47,
+        "p90": 47
       }
     },
     {
       "id": "botafogo",
       "club": "Botafogo",
-      "currentPosition": 14,
+      "currentPosition": 16,
       "currentPoints": 43,
       "positionCounts": [
         0,
@@ -2050,13 +2360,13 @@
         0,
         0,
         0,
-        29446,
-        66022,
-        54398,
-        96593,
-        179069,
-        68761,
-        5711,
+        40041,
+        64365,
+        38259,
+        9996,
+        144705,
+        166164,
+        36470,
         0,
         0
       ],
@@ -2176,9 +2486,9 @@
       ],
       "pointsStats": {
         "samples": 500000,
-        "mean": 44.174648,
+        "mean": 44.177416,
         "median": 44,
-        "stdDev": 1.277639258989226,
+        "stdDev": 1.278672578472522,
         "min": 43,
         "max": 46,
         "p10": 43,
@@ -2188,318 +2498,8 @@
       }
     },
     {
-      "id": "corinthians",
-      "club": "Corinthians",
-      "currentPosition": 15,
-      "currentPoints": 41,
-      "positionCounts": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        24182,
-        51385,
-        124582,
-        103492,
-        92115,
-        85475,
-        18769,
-        0,
-        0
-      ],
-      "scenarioCounts": [
-        {
-          "scenarioKey": 0,
-          "libertadoresTo": 5,
-          "directTo": 4,
-          "libertadores": 0,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 1,
-          "libertadoresTo": 6,
-          "directTo": 4,
-          "libertadores": 0,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 2,
-          "libertadoresTo": 6,
-          "directTo": 4,
-          "libertadores": 0,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 3,
-          "libertadoresTo": 7,
-          "directTo": 4,
-          "libertadores": 0,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 4,
-          "libertadoresTo": 6,
-          "directTo": 5,
-          "libertadores": 0,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 5,
-          "libertadoresTo": 7,
-          "directTo": 5,
-          "libertadores": 0,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 6,
-          "libertadoresTo": 7,
-          "directTo": 5,
-          "libertadores": 0,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 7,
-          "libertadoresTo": 8,
-          "directTo": 5,
-          "libertadores": 0,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 8,
-          "libertadoresTo": 6,
-          "directTo": 5,
-          "libertadores": 0,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 9,
-          "libertadoresTo": 7,
-          "directTo": 5,
-          "libertadores": 0,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 10,
-          "libertadoresTo": 7,
-          "directTo": 5,
-          "libertadores": 0,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 11,
-          "libertadoresTo": 8,
-          "directTo": 5,
-          "libertadores": 0,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 12,
-          "libertadoresTo": 7,
-          "directTo": 6,
-          "libertadores": 0,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 13,
-          "libertadoresTo": 8,
-          "directTo": 6,
-          "libertadores": 0,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 14,
-          "libertadoresTo": 8,
-          "directTo": 6,
-          "libertadores": 0,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 15,
-          "libertadoresTo": 9,
-          "directTo": 6,
-          "libertadores": 0,
-          "direct": 0
-        }
-      ],
-      "pointsStats": {
-        "samples": 500000,
-        "mean": 43.9571,
-        "median": 44,
-        "stdDev": 1.80267345629956,
-        "min": 41,
-        "max": 47,
-        "p10": 42,
-        "p25": 42,
-        "p75": 45,
-        "p90": 47
-      }
-    },
-    {
-      "id": "gremio",
-      "club": "Grêmio",
-      "currentPosition": 16,
-      "currentPoints": 41,
-      "positionCounts": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        17508,
-        37336,
-        61230,
-        120444,
-        87496,
-        113080,
-        62906,
-        0,
-        0
-      ],
-      "scenarioCounts": [
-        {
-          "scenarioKey": 0,
-          "libertadoresTo": 5,
-          "directTo": 4,
-          "libertadores": 0,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 1,
-          "libertadoresTo": 6,
-          "directTo": 4,
-          "libertadores": 0,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 2,
-          "libertadoresTo": 6,
-          "directTo": 4,
-          "libertadores": 0,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 3,
-          "libertadoresTo": 7,
-          "directTo": 4,
-          "libertadores": 0,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 4,
-          "libertadoresTo": 6,
-          "directTo": 5,
-          "libertadores": 0,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 5,
-          "libertadoresTo": 7,
-          "directTo": 5,
-          "libertadores": 0,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 6,
-          "libertadoresTo": 7,
-          "directTo": 5,
-          "libertadores": 0,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 7,
-          "libertadoresTo": 8,
-          "directTo": 5,
-          "libertadores": 0,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 8,
-          "libertadoresTo": 6,
-          "directTo": 5,
-          "libertadores": 0,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 9,
-          "libertadoresTo": 7,
-          "directTo": 5,
-          "libertadores": 0,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 10,
-          "libertadoresTo": 7,
-          "directTo": 5,
-          "libertadores": 0,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 11,
-          "libertadoresTo": 8,
-          "directTo": 5,
-          "libertadores": 0,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 12,
-          "libertadoresTo": 7,
-          "directTo": 6,
-          "libertadores": 0,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 13,
-          "libertadoresTo": 8,
-          "directTo": 6,
-          "libertadores": 0,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 14,
-          "libertadoresTo": 8,
-          "directTo": 6,
-          "libertadores": 0,
-          "direct": 0
-        },
-        {
-          "scenarioKey": 15,
-          "libertadoresTo": 9,
-          "directTo": 6,
-          "libertadores": 0,
-          "direct": 0
-        }
-      ],
-      "pointsStats": {
-        "samples": 500000,
-        "mean": 43.627634,
-        "median": 44,
-        "stdDev": 1.7725364769281864,
-        "min": 41,
-        "max": 47,
-        "p10": 41,
-        "p25": 42,
-        "p75": 45,
-        "p90": 47
-      }
-    },
-    {
-      "id": "mirassol",
-      "club": "Mirassol",
+      "id": "internacional",
+      "club": "Internacional",
       "currentPosition": 17,
       "currentPoints": 41,
       "positionCounts": [
@@ -2515,13 +2515,13 @@
         0,
         0,
         0,
-        16776,
-        36042,
-        52491,
-        88767,
-        106777,
-        130891,
-        68256,
+        0,
+        0,
+        180,
+        32179,
+        60586,
+        154459,
+        252596,
         0,
         0
       ],
@@ -2641,22 +2641,22 @@
       ],
       "pointsStats": {
         "samples": 500000,
-        "mean": 43.686264,
-        "median": 44,
-        "stdDev": 1.8163440539468458,
+        "mean": 41.933944,
+        "median": 41,
+        "stdDev": 1.194125874796356,
         "min": 41,
-        "max": 47,
+        "max": 44,
         "p10": 41,
-        "p25": 42,
-        "p75": 45,
-        "p90": 47
+        "p25": 41,
+        "p75": 42,
+        "p90": 44
       }
     },
     {
-      "id": "internacional",
-      "club": "Internacional",
+      "id": "gremio",
+      "club": "Grêmio",
       "currentPosition": 18,
-      "currentPoints": 38,
+      "currentPoints": 41,
       "positionCounts": [
         0,
         0,
@@ -2672,11 +2672,11 @@
         0,
         0,
         0,
-        2484,
-        23586,
-        27779,
-        101793,
-        344358,
+        130,
+        97997,
+        97163,
+        106027,
+        198683,
         0,
         0
       ],
@@ -2796,14 +2796,14 @@
       ],
       "pointsStats": {
         "samples": 500000,
-        "mean": 40.574236,
-        "median": 41,
-        "stdDev": 1.7711230946190797,
-        "min": 38,
+        "mean": 42.653774,
+        "median": 42,
+        "stdDev": 1.3068869717574507,
+        "min": 41,
         "max": 44,
-        "p10": 38,
-        "p25": 39,
-        "p75": 42,
+        "p10": 41,
+        "p25": 41,
+        "p75": 44,
         "p90": 44
       }
     },
@@ -2951,9 +2951,9 @@
       ],
       "pointsStats": {
         "samples": 500000,
-        "mean": 33.526398,
+        "mean": 33.527464,
         "median": 33,
-        "stdDev": 1.3067299436389885,
+        "stdDev": 1.3071823624449763,
         "min": 32,
         "max": 35,
         "p10": 32,
@@ -3106,9 +3106,9 @@
       ],
       "pointsStats": {
         "samples": 500000,
-        "mean": 24.453492,
+        "mean": 24.455848,
         "median": 24,
-        "stdDev": 0.9003871422523719,
+        "stdDev": 0.9036119747416462,
         "min": 24,
         "max": 27,
         "p10": 24,
@@ -3142,7 +3142,7 @@
         0,
         0,
         0,
-        367064
+        366820
       ]
     },
     {
@@ -3168,7 +3168,7 @@
         0,
         0,
         0,
-        86031
+        85808
       ]
     },
     {
@@ -3194,7 +3194,7 @@
         0,
         0,
         0,
-        46905
+        47372
       ]
     },
     {
@@ -3219,7 +3219,7 @@
         0,
         0,
         0,
-        155307,
+        155336,
         0
       ]
     },
@@ -3245,7 +3245,7 @@
         0,
         0,
         0,
-        135440,
+        135130,
         0
       ]
     },
@@ -3271,85 +3271,7 @@
         0,
         0,
         0,
-        209253,
-        0
-      ]
-    },
-    {
-      "points": 38,
-      "positionCounts": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        72904,
-        0,
-        0
-      ]
-    },
-    {
-      "points": 39,
-      "positionCounts": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        102886,
-        0,
-        0
-      ]
-    },
-    {
-      "points": 40,
-      "positionCounts": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        33009,
-        0,
+        209534,
         0
       ]
     },
@@ -3372,9 +3294,9 @@
         0,
         0,
         0,
-        4912,
-        131327,
-        201552,
+        0,
+        71616,
+        326757,
         0,
         0
       ]
@@ -3398,9 +3320,9 @@
         0,
         0,
         0,
-        67385,
-        229283,
-        78424,
+        0,
+        135092,
+        120419,
         0,
         0
       ]
@@ -3422,11 +3344,11 @@
         0,
         0,
         0,
-        5201,
-        64913,
-        173280,
-        73288,
-        6252,
+        0,
+        0,
+        90056,
+        105412,
+        23140,
         0,
         0
       ]
@@ -3447,12 +3369,12 @@
         0,
         0,
         0,
-        12440,
-        108829,
-        278142,
-        231600,
-        66102,
-        4973,
+        35716,
+        173900,
+        365885,
+        387204,
+        187880,
+        29684,
         0,
         0
       ]
@@ -3472,11 +3394,11 @@
         0,
         0,
         0,
-        35283,
-        163332,
-        254727,
-        133024,
-        21762,
+        0,
+        94845,
+        165191,
+        98030,
+        19452,
         0,
         0,
         0,
@@ -3498,11 +3420,11 @@
         0,
         0,
         0,
-        59987,
-        135961,
-        93042,
-        22212,
-        1061,
+        130759,
+        208916,
+        125024,
+        32907,
+        3288,
         0,
         0,
         0,
@@ -3523,11 +3445,11 @@
         0,
         0,
         0,
-        14371,
-        203871,
-        163243,
-        38201,
-        1709,
+        0,
+        307699,
+        160523,
+        35885,
+        3178,
         0,
         0,
         0,
@@ -3548,10 +3470,10 @@
         0,
         0,
         0,
-        52599,
-        271060,
-        178937,
-        24511,
+        0,
+        229773,
+        32195,
+        0,
         0,
         0,
         0,
@@ -3574,10 +3496,10 @@
         0,
         0,
         0,
-        50911,
-        114739,
-        16971,
-        449,
+        0,
+        157013,
+        29347,
+        0,
         0,
         0,
         0,
@@ -3598,12 +3520,12 @@
         0,
         0,
         0,
-        4440,
-        66073,
-        201443,
-        68249,
-        4323,
-        64,
+        0,
+        28760,
+        191316,
+        53526,
+        0,
+        0,
         0,
         0,
         0,
@@ -3624,11 +3546,11 @@
         0,
         0,
         0,
-        40101,
-        173642,
-        163418,
-        31581,
-        628,
+        0,
+        102419,
+        190801,
+        59688,
+        0,
         0,
         0,
         0,
@@ -3649,10 +3571,10 @@
         0,
         0,
         0,
-        3932,
-        37034,
-        63991,
-        16752,
+        0,
+        56020,
+        107467,
+        50070,
         0,
         0,
         0,
@@ -3675,10 +3597,10 @@
         0,
         0,
         0,
-        61050,
-        207753,
-        157990,
-        14877,
+        107898,
+        340497,
+        261354,
+        67813,
         0,
         0,
         0,
@@ -3701,9 +3623,9 @@
         0,
         0,
         0,
-        67774,
-        126211,
-        32402,
+        89513,
+        38221,
+        0,
         0,
         0,
         0,
@@ -3727,9 +3649,9 @@
         0,
         0,
         0,
-        108027,
-        33646,
-        2668,
+        83981,
+        65262,
+        0,
         0,
         0,
         0,
@@ -3753,9 +3675,9 @@
         0,
         0,
         0,
-        185158,
-        50815,
-        3234,
+        218608,
+        0,
+        0,
         0,
         0,
         0,
@@ -3777,9 +3699,9 @@
         0,
         0,
         0,
-        7707,
-        119003,
-        74059,
+        33777,
+        228680,
+        0,
         0,
         0,
         0,
@@ -3803,34 +3725,8 @@
         0,
         0,
         0,
-        70004,
-        225694,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ]
-    },
-    {
-      "points": 59,
-      "positionCounts": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        17917,
-        13201,
+        102472,
+        159546,
         0,
         0,
         0,
@@ -3855,34 +3751,8 @@
         0,
         0,
         0,
-        222748,
-        142102,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ]
-    },
-    {
-      "points": 61,
-      "positionCounts": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        103288,
-        0,
+        363751,
+        111774,
         0,
         0,
         0,
@@ -3906,8 +3776,8 @@
         0,
         0,
         0,
-        222808,
-        78336,
+        222248,
+        0,
         0,
         0,
         0,
@@ -3932,7 +3802,7 @@
         0,
         0,
         0,
-        126267,
+        126906,
         0,
         0,
         0,
@@ -3958,7 +3828,7 @@
         0,
         0,
         0,
-        150925,
+        150846,
         0,
         0,
         0,
@@ -3983,7 +3853,7 @@
         0,
         0,
         0,
-        113428,
+        113687,
         0,
         0,
         0,
@@ -4009,7 +3879,7 @@
         0,
         0,
         0,
-        125845,
+        125911,
         0,
         0,
         0,
@@ -4035,7 +3905,7 @@
         0,
         0,
         0,
-        260727,
+        260402,
         0,
         0,
         0,
@@ -4060,7 +3930,7 @@
       "positionCounts": [
         0,
         0,
-        62065,
+        61542,
         0,
         0,
         0,
@@ -4086,7 +3956,7 @@
       "positionCounts": [
         0,
         0,
-        90744,
+        91222,
         0,
         0,
         0,
@@ -4112,33 +3982,7 @@
       "positionCounts": [
         0,
         0,
-        347191,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ]
-    },
-    {
-      "points": 80,
-      "positionCounts": [
-        0,
-        8725,
-        0,
+        347236,
         0,
         0,
         0,
@@ -4163,7 +4007,7 @@
       "points": 81,
       "positionCounts": [
         0,
-        26383,
+        47372,
         0,
         0,
         0,
@@ -4189,33 +4033,7 @@
       "points": 82,
       "positionCounts": [
         0,
-        18665,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ]
-    },
-    {
-      "points": 83,
-      "positionCounts": [
-        0,
-        96803,
+        85808,
         0,
         0,
         0,
@@ -4241,33 +4059,7 @@
       "points": 84,
       "positionCounts": [
         0,
-        131432,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ]
-    },
-    {
-      "points": 86,
-      "positionCounts": [
-        0,
-        217992,
+        366820,
         0,
         0,
         0,
@@ -4299,9 +4091,6 @@
       32,
       33,
       35,
-      38,
-      39,
-      40,
       41,
       42,
       43,
@@ -4320,9 +4109,7 @@
       56,
       57,
       58,
-      59,
       60,
-      61,
       63,
       64,
       66,
@@ -4332,12 +4119,9 @@
       74,
       75,
       77,
-      80,
       81,
       82,
-      83,
-      84,
-      86
+      84
     ],
     "masks": [
       [
@@ -4359,245 +4143,140 @@
         262144
       ],
       [
-        131072
-      ],
-      [
-        131072
-      ],
-      [
-        131072
-      ],
-      [
         131072,
-        196608,
-        65536,
-        98304,
-        229376
+        196608
       ],
       [
         65536,
-        32768,
-        131072,
         196608,
-        98304,
-        229376
+        131072
       ],
       [
         32768,
         65536,
-        98304,
-        16384,
+        131072
+      ],
+      [
         49152,
-        122880,
-        196608,
-        131072,
-        114688,
-        57344,
-        229376,
+        32768,
         24576,
-        245760
-      ],
-      [
-        32768,
-        16384,
-        49152,
         122880,
         98304,
-        24576,
-        57344,
-        28672,
         114688,
-        61440,
-        8192,
-        65536,
-        126976,
         245760,
-        4096,
-        253952,
-        12288,
-        196608,
-        258048,
-        229376
-      ],
-      [
-        8192,
-        12288,
         16384,
-        4096,
-        28672,
-        24576,
-        6144,
-        30720,
-        2048,
-        14336,
-        49152,
         57344,
+        126976,
         61440,
-        32768
+        253952,
+        229376,
+        258048,
+        65536
       ],
       [
-        24576,
-        6144,
-        4096,
         8192,
-        2048,
-        12288,
-        14336,
-        32768,
         16384,
-        28672,
         49152,
+        4096,
+        28672,
+        12288,
+        24576,
+        32768,
         57344
       ],
       [
-        6144,
-        2048,
-        7168,
         4096,
-        3072,
-        15360,
-        28672,
-        14336,
         8192,
         12288,
+        2048,
+        6144,
         24576,
+        16384,
+        49152,
+        32768
+      ],
+      [
+        2048,
+        4096,
+        6144,
+        14336,
+        12288,
         30720,
-        31744
-      ],
-      [
-        2048,
-        1024,
-        1536,
-        3072,
-        7168,
-        512,
-        3584,
-        4096,
-        6144,
-        7680
+        28672
       ],
       [
         1024,
-        512,
-        2048,
-        1536,
+        2048
+      ],
+      [
         3072,
-        3584,
-        4096,
-        6144
+        1024,
+        2048
+      ],
+      [
+        512,
+        1024,
+        768,
+        1536
       ],
       [
         512,
         256,
-        768,
-        1024,
         1536,
-        3584,
-        3072,
+        768,
         1792,
-        6144,
-        2048,
-        896,
-        384,
-        1920,
-        3840,
-        7168,
-        7680
+        1024
       ],
       [
         512,
         256,
+        128
+      ],
+      [
         384,
-        128,
+        448,
+        192,
+        256,
         768,
         896,
-        1024,
-        1536,
-        1792,
-        1920,
-        3072,
-        3584,
-        3840,
-        3968
-      ],
-      [
-        256,
-        384,
-        128,
-        512,
-        64,
-        192,
-        768,
-        448,
-        896
-      ],
-      [
-        128,
-        256,
-        384,
-        192,
-        64,
-        768,
-        896,
-        448,
-        960,
-        512
-      ],
-      [
         128,
         64,
-        256,
-        192,
-        384,
-        448
+        960
       ],
       [
         64,
-        128,
-        256
+        128
       ],
       [
         64,
-        128,
-        384,
-        192,
-        448
+        128
       ],
       [
-        48,
-        32,
-        96,
         64
       ],
       [
         32,
-        16,
         48
       ],
       [
-        16,
-        32
-      ],
-      [
-        16,
         32,
+        16,
         48
       ],
       [
+        48,
         16
       ],
       [
-        8,
-        16,
-        24
-      ],
-      [
         8
       ],
       [
         8
       ],
       [
+        8
+      ],
+      [
         4
       ],
       [
@@ -4614,15 +4293,6 @@
       ],
       [
         2
-      ],
-      [
-        1
-      ],
-      [
-        1
-      ],
-      [
-        1
       ],
       [
         1
@@ -4636,297 +4306,183 @@
     ],
     "counts": [
       [
-        367064
+        366820
       ],
       [
-        86031
+        85808
       ],
       [
-        46905
+        47372
       ],
       [
-        155307
+        155336
       ],
       [
-        135440
+        135130
       ],
       [
-        209253
+        209534
       ],
       [
-        72904
+        255141,
+        71616
       ],
       [
-        102886
+        102556,
+        32536,
+        87883
       ],
       [
-        33009
+        90056,
+        105412,
+        23140
       ],
       [
-        145229,
-        54285,
-        72130,
-        2874,
-        2038
+        75750,
+        53758,
+        20083,
+        50084,
+        28631,
+        58869,
+        11974,
+        45392,
+        57716,
+        15383,
+        17329,
+        10301,
+        4405,
+        3004,
+        5229
       ],
       [
-        145048,
-        16874,
-        35592,
-        33724,
-        41403,
-        9108
+        94510,
+        50234,
+        8134,
+        58377,
+        5449,
+        31019,
+        31807,
+        8912,
+        2406
       ],
       [
-        129575,
-        54205,
-        12137,
-        32082,
-        23171,
-        929,
-        1089,
-        4570,
-        4335,
-        2540,
-        469,
-        1732,
-        124
+        122182,
+        60483,
+        46693,
+        90718,
+        40041,
+        17848,
+        12768,
+        2291,
+        997
       ],
       [
-        62339,
-        90116,
-        73773,
-        10725,
-        19675,
-        36006,
-        30847,
-        4032,
-        24393,
-        3892,
-        18738,
-        4989,
-        1347,
-        1940,
-        903,
-        976,
-        2171,
-        364,
-        95,
-        1598
+        185653,
+        26911,
+        97727,
+        22427,
+        10280,
+        1892,
+        1286
       ],
       [
-        100895,
-        62709,
-        45168,
-        47904,
-        21172,
-        45719,
-        14283,
-        3281,
-        5201,
-        12518,
-        9251,
-        6968,
-        1465,
-        4078
+        229773,
+        32195
       ],
       [
-        9172,
-        15603,
-        93781,
-        57252,
-        42867,
-        24237,
-        1517,
-        546,
-        11702,
-        823,
-        474,
-        41
+        15310,
+        141703,
+        14037
       ],
       [
-        53015,
-        129653,
-        5170,
-        76057,
-        8642,
-        543,
-        1002,
-        6623,
-        8718,
-        20608,
-        482,
-        209,
-        16
+        154211,
+        45181,
+        28760,
+        8345
       ],
       [
-        69703,
-        146674,
-        24045,
-        70400,
-        8840,
-        7453,
-        17856,
-        3533,
-        8893,
-        3245
+        120824,
+        58916,
+        26474,
+        37075,
+        6428,
+        26786
       ],
       [
-        99613,
-        41692,
-        10464,
-        8798,
-        5907,
-        421,
-        270,
-        179
+        50070,
+        107467,
+        56020
       ],
       [
-        137797,
-        20113,
-        36867,
-        42289,
-        17625,
-        1145,
-        2112,
-        4536,
-        41,
-        885,
-        2950,
-        1088,
-        402,
-        117,
-        19,
-        4
+        104825,
+        36724,
+        44056,
+        51992,
+        24443,
+        33447,
+        111522,
+        17195,
+        9923
       ],
       [
-        86550,
-        95588,
-        17070,
-        15327,
-        46212,
-        6791,
-        7556,
-        15573,
-        6929,
-        895,
-        160,
-        311,
-        139,
-        18
+        89513,
+        38221
       ],
       [
-        55959,
-        5206,
-        30424,
-        14047,
-        2665,
-        1146,
-        2568,
-        121,
-        137
+        83981,
+        65262
       ],
       [
-        106833,
-        78008,
-        55195,
-        26838,
-        20499,
-        5900,
-        5174,
-        12190,
-        1523,
-        2280
+        218608
       ],
       [
-        97092,
-        52362,
-        17384,
-        14101,
-        13707,
-        1311
+        194903,
+        33777
       ],
       [
-        108027,
-        33646,
-        2668
+        125237,
+        68163,
+        34309
       ],
       [
-        153126,
-        17423,
-        1360,
-        30158,
-        1874
+        111774,
+        251977
       ],
       [
-        7707,
-        103823,
-        7473,
-        66586
+        222248
       ],
       [
-        190147,
-        34457,
-        35547
+        126906
       ],
       [
-        17917,
-        13201
+        150846
       ],
       [
-        157882,
-        77236,
-        64866
+        113687
       ],
       [
-        103288
+        125911
       ],
       [
-        187888,
-        43416,
-        34920
+        260402
       ],
       [
-        126267
+        61542
       ],
       [
-        150925
+        91222
       ],
       [
-        113428
+        347236
       ],
       [
-        125845
+        47372
       ],
       [
-        260727
+        85808
       ],
       [
-        62065
-      ],
-      [
-        90744
-      ],
-      [
-        347191
-      ],
-      [
-        8725
-      ],
-      [
-        26383
-      ],
-      [
-        18665
-      ],
-      [
-        96803
-      ],
-      [
-        131432
-      ],
-      [
-        217992
+        366820
       ]
     ]
   },

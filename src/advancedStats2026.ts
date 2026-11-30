@@ -28,12 +28,12 @@ export interface AdvancedMatchRecord {
 export const ADVANCED_STATS_SOURCE = {
   name: '365scores',
   seasonNum: 76,
-  fetchedAt: '2026-11-29T15:44:33.812Z',
-  sha256: '7aaac5ba133fde403ba0b9cc460246588d57dc570ad969c5c3837c3c5c49e38c',
+  fetchedAt: '2026-11-30T00:36:46.559Z',
+  sha256: '61daaf44ee5652c6eaed246477488c510e41348a77ee3cd318d94b2526f71286',
   coverage: {
-    matches: 364,
-    expected: 364,
-    missing: [],
+    matches: 369,
+    expected: 370,
+    missing: ['atletico-mg|vasco'],
   },
 } as const
 
@@ -69,6 +69,11 @@ export const advancedMatches: readonly AdvancedMatchRecord[] = [
   { gameId: 4632540, round: 1, home: 'vitoria', away: 'remo', homeScore: 2, awayScore: 0, xgHome: 3.15, xgAway: 1.20, yellowHome: 2, yellowAway: 4, redHome: 0, redAway: 0 },
   { gameId: 4632541, round: 1, home: 'chapecoense', away: 'santos', homeScore: 4, awayScore: 2, xgHome: 1.83, xgAway: 1.32, yellowHome: 3, yellowAway: 3, redHome: 0, redAway: 0 },
   { gameId: 4632577, round: 37, home: 'chapecoense', away: 'palmeiras', homeScore: 3, awayScore: 0, xgHome: 1.53, xgAway: 1.37, yellowHome: 3, yellowAway: 1, redHome: 0, redAway: 0 },
+  { gameId: 4632578, round: 37, home: 'vitoria', away: 'santos', homeScore: 2, awayScore: 3, xgHome: 1.85, xgAway: 1.90, yellowHome: 2, yellowAway: 3, redHome: 0, redAway: 0 },
+  { gameId: 4632579, round: 37, home: 'coritiba', away: 'flamengo', homeScore: 2, awayScore: 2, xgHome: 0.85, xgAway: 2.72, yellowHome: 3, yellowAway: 1, redHome: 0, redAway: 0 },
+  { gameId: 4632580, round: 37, home: 'internacional', away: 'bragantino', homeScore: 1, awayScore: 0, xgHome: 0.78, xgAway: 0.57, yellowHome: 2, yellowAway: 3, redHome: 0, redAway: 1 },
+  { gameId: 4632582, round: 37, home: 'mirassol', away: 'athletico-pr', homeScore: 3, awayScore: 0, xgHome: 1.36, xgAway: 0.86, yellowHome: 3, yellowAway: 1, redHome: 0, redAway: 0 },
+  { gameId: 4632583, round: 37, home: 'corinthians', away: 'gremio', homeScore: 3, awayScore: 1, xgHome: 0.76, xgAway: 0.21, yellowHome: 3, yellowAway: 3, redHome: 0, redAway: 1 },
   { gameId: 4632584, round: 37, home: 'sao-paulo', away: 'remo', homeScore: 3, awayScore: 1, xgHome: 1.35, xgAway: 0.94, yellowHome: 1, yellowAway: 4, redHome: 0, redAway: 0 },
   { gameId: 4632585, round: 37, home: 'botafogo', away: 'bahia', homeScore: 1, awayScore: 2, xgHome: 3.56, xgAway: 0.83, yellowHome: 1, yellowAway: 1, redHome: 0, redAway: 0 },
   { gameId: 4632586, round: 37, home: 'fluminense', away: 'cruzeiro', homeScore: 0, awayScore: 1, xgHome: 2.00, xgAway: 1.12, yellowHome: 4, yellowAway: 3, redHome: 1, redAway: 1 },

@@ -1,0 +1,84 @@
+{
+ "source": "ESPN",
+ "endpoint": "site.api.espn.com/apis/site/v2/sports/soccer/bra.1/summary",
+ "eventId": "401841334",
+ "fetchedAt": "2026-11-30T00:36:46.872Z",
+ "date": "2026-11-29T21:30Z",
+ "status": "post",
+ "home": "corinthians",
+ "away": "gremio",
+ "homeGoals": 3,
+ "awayGoals": 1,
+ "goals": [
+  {
+   "athlete": "Yuri Alberto",
+   "club": "corinthians",
+   "minute": "9'",
+   "penalty": false
+  },
+  {
+   "athlete": "Kaio",
+   "club": "corinthians",
+   "minute": "14'",
+   "penalty": false
+  },
+  {
+   "athlete": "Francis Amuzu",
+   "club": "gremio",
+   "minute": "45'+2'",
+   "penalty": false
+  }
+ ],
+ "ownGoals": [
+  {
+   "athlete": "Fabián Balbuena",
+   "club": "corinthians",
+   "minute": "17'"
+  }
+ ],
+ "cards": [
+  {
+   "athlete": "Mathías Villasanti",
+   "club": "gremio",
+   "type": "yellow",
+   "minute": "8'"
+  },
+  {
+   "athlete": "Wallace",
+   "club": "gremio",
+   "type": "yellow",
+   "minute": "13'"
+  },
+  {
+   "athlete": "Memphis Depay",
+   "club": "corinthians",
+   "type": "yellow",
+   "minute": "28'"
+  },
+  {
+   "athlete": "André Carrillo",
+   "club": "corinthians",
+   "type": "yellow",
+   "minute": "45'+1'"
+  },
+  {
+   "athlete": "Danilo Barbosa",
+   "club": "gremio",
+   "type": "yellow",
+   "minute": "48'"
+  },
+  {
+   "athlete": "Wallace",
+   "club": "gremio",
+   "type": "red",
+   "minute": "53'"
+  },
+  {
+   "athlete": "Kaio",
+   "club": "corinthians",
+   "type": "yellow",
+   "minute": "71'"
+  }
+ ],
+ "unresolved": []
+}

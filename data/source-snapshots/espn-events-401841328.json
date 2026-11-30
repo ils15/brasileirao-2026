@@ -1,0 +1,54 @@
+{
+ "source": "ESPN",
+ "endpoint": "site.api.espn.com/apis/site/v2/sports/soccer/bra.1/summary",
+ "eventId": "401841328",
+ "fetchedAt": "2026-11-30T00:36:46.904Z",
+ "date": "2026-11-29T22:30Z",
+ "status": "post",
+ "home": "atletico-mg",
+ "away": "vasco",
+ "homeGoals": 0,
+ "awayGoals": 2,
+ "goals": [
+  {
+   "athlete": "Bruno Duarte",
+   "club": "vasco",
+   "minute": "28'",
+   "penalty": false
+  },
+  {
+   "athlete": "Alan Lescano",
+   "club": "vasco",
+   "minute": "80'",
+   "penalty": false
+  }
+ ],
+ "ownGoals": [],
+ "cards": [
+  {
+   "athlete": "Lucas Freitas",
+   "club": "vasco",
+   "type": "yellow",
+   "minute": "39'"
+  },
+  {
+   "athlete": "Brenner",
+   "club": "vasco",
+   "type": "yellow",
+   "minute": "44'"
+  },
+  {
+   "athlete": "Renan Lodi",
+   "club": "atletico-mg",
+   "type": "yellow",
+   "minute": "59'"
+  },
+  {
+   "athlete": "Alan Franco",
+   "club": "atletico-mg",
+   "type": "yellow",
+   "minute": "82'"
+  }
+ ],
+ "unresolved": []
+}

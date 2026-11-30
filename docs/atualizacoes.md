@@ -1,6 +1,6 @@
 # Log de atualizações automáticas
 
-Cada entrada é uma execução pós-rodada do updater (`scripts/update-data.mjs`); resultados só entram se conciliarem com o calendário CBF de 380 jogos (par ordenado único, disputados + pendentes = 380) e a suíte completa passar. Execuções sem dados novos conciliáveis são no-op e não aparecem aqui. A data do título é o dia UTC de processamento (`today` no updater), não a data local do kickoff, da captura ou da publicação. O pacote atual foi gerado em `2026-11-29T15:44:34.622Z` (`2026-11-29T12:44:34-03:00`); captura individual das fontes e horário de publicação não são registrados.
+Cada entrada é uma execução pós-rodada do updater (`scripts/update-data.mjs`); resultados só entram se conciliarem com o calendário CBF de 380 jogos (par ordenado único, disputados + pendentes = 380) e a suíte completa passar. Execuções sem dados novos conciliáveis são no-op e não aparecem aqui. A data do título é o dia UTC de processamento (`today` no updater), não a data local do kickoff, da captura ou da publicação. O pacote atual foi gerado em `2026-11-30T00:36:47.053Z` (`2026-11-29T21:36:47-03:00`); captura individual das fontes e horário de publicação não são registrados.
 
 ## 2026-11-05 — 4 novo(s) resultado(s)
 
@@ -105,3 +105,15 @@ Resultados de 2026: 362 → 363; pendentes: 18 → 17 (363 disputados + 17 pende
 
 Corte do pacote: `2026-11-29T15:44:34Z` (`2026-11-29T12:44:34-03:00`); gerado em `2026-11-29T15:44:34.622Z`.
 Resultados de 2026: 363 → 364; pendentes: 17 → 16 (364 disputados + 16 pendentes = 380 do calendário CBF; 0 adiado(s)).
+
+## 2026-11-30 — 6 novo(s) resultado(s)
+
+- coritiba 2–2 flamengo (espn, 401841333)
+- vitoria 2–3 santos (espn, 401841332)
+- corinthians 3–1 gremio (espn, 401841334)
+- internacional 1–0 bragantino (espn, 401841331)
+- mirassol 3–0 athletico-pr (espn, 401841330)
+- atletico-mg 0–2 vasco (espn, 401841328)
+
+Corte do pacote: `2026-11-30T00:36:47Z` (`2026-11-29T21:36:47-03:00`); gerado em `2026-11-30T00:36:47.053Z`.
+Resultados de 2026: 364 → 370; pendentes: 16 → 10 (370 disputados + 10 pendentes = 380 do calendário CBF; 0 adiado(s)).

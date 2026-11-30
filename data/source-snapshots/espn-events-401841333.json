@@ -1,0 +1,66 @@
+{
+ "source": "ESPN",
+ "endpoint": "site.api.espn.com/apis/site/v2/sports/soccer/bra.1/summary",
+ "eventId": "401841333",
+ "fetchedAt": "2026-11-30T00:36:46.928Z",
+ "date": "2026-11-29T19:00Z",
+ "status": "post",
+ "home": "coritiba",
+ "away": "flamengo",
+ "homeGoals": 2,
+ "awayGoals": 2,
+ "goals": [
+  {
+   "athlete": "Josué Pesqueira",
+   "club": "coritiba",
+   "minute": "19'",
+   "penalty": false
+  },
+  {
+   "athlete": "Pedro",
+   "club": "flamengo",
+   "minute": "45'+3'",
+   "penalty": true
+  },
+  {
+   "athlete": "Samuel Lino",
+   "club": "flamengo",
+   "minute": "63'",
+   "penalty": false
+  },
+  {
+   "athlete": "Tinga",
+   "club": "coritiba",
+   "minute": "65'",
+   "penalty": false
+  }
+ ],
+ "ownGoals": [],
+ "cards": [
+  {
+   "athlete": "Sebastián Gómez",
+   "club": "coritiba",
+   "type": "yellow",
+   "minute": "31'"
+  },
+  {
+   "athlete": "Bruno Melo",
+   "club": "coritiba",
+   "type": "yellow",
+   "minute": "45'+1'"
+  },
+  {
+   "athlete": "Thiago Santos",
+   "club": "coritiba",
+   "type": "yellow",
+   "minute": "74'"
+  },
+  {
+   "athlete": "Jorginho",
+   "club": "flamengo",
+   "type": "yellow",
+   "minute": "78'"
+  }
+ ],
+ "unresolved": []
+}

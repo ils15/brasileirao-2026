@@ -1,7 +1,7 @@
 // Corte analítico do pacote gerado; não é kickoff, captura individual nem horário de publicação.
 // Football-Data não informa fuso; o dia-limite inteiro permanece de fora (política conservadora).
-export const ANALYTICAL_CUTOFF_LOCAL = '2026-11-29T12:44:34-03:00'
-export const ANALYTICAL_CUTOFF_UTC = '2026-11-29T15:44:34Z'
+export const ANALYTICAL_CUTOFF_LOCAL = '2026-11-29T21:36:47-03:00'
+export const ANALYTICAL_CUTOFF_UTC = '2026-11-30T00:36:47Z'
 
 export interface CutoffDatedMatch {
   kickoff: string

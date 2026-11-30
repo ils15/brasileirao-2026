@@ -1,0 +1,60 @@
+{
+ "source": "ESPN",
+ "endpoint": "site.api.espn.com/apis/site/v2/sports/soccer/bra.1/summary",
+ "eventId": "401841331",
+ "fetchedAt": "2026-11-30T00:36:46.890Z",
+ "date": "2026-11-29T21:30Z",
+ "status": "post",
+ "home": "internacional",
+ "away": "bragantino",
+ "homeGoals": 1,
+ "awayGoals": 0,
+ "goals": [
+  {
+   "athlete": "Matheus Bahia",
+   "club": "internacional",
+   "minute": "9'",
+   "penalty": false
+  }
+ ],
+ "ownGoals": [],
+ "cards": [
+  {
+   "athlete": "Gustavinho",
+   "club": "bragantino",
+   "type": "yellow",
+   "minute": "41'"
+  },
+  {
+   "athlete": "Lucas Barbosa",
+   "club": "bragantino",
+   "type": "yellow",
+   "minute": "73'"
+  },
+  {
+   "athlete": "Gabriel Mercado",
+   "club": "internacional",
+   "type": "yellow",
+   "minute": "83'"
+  },
+  {
+   "athlete": "Bruno Gomes",
+   "club": "internacional",
+   "type": "yellow",
+   "minute": "90'+1'"
+  },
+  {
+   "athlete": "Alix Vinicius",
+   "club": "bragantino",
+   "type": "yellow",
+   "minute": "90'+4'"
+  },
+  {
+   "athlete": "Vanderlan",
+   "club": "bragantino",
+   "type": "red",
+   "minute": "90'+8'"
+  }
+ ],
+ "unresolved": []
+}
