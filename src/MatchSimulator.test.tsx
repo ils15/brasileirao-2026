@@ -3,12 +3,15 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { MatchSimulator } from './MatchSimulator'
 import { matchProbabilities } from './matchProbabilities'
-import { remainingFixtures } from './projectionData'
 import { groupPendingRounds } from './roundGroups'
+import { twoRoundPendingFixtures } from './fixtureSamples'
+import { seasonFacts } from './seasonFacts'
+
+const fixtures = twoRoundPendingFixtures
 
 describe('simulador de confrontos (MatchSimulator)', () => {
   it('renderiza os cards da rodada com xG, escudos e botões semânticos com placares prováveis', () => {
-    render(<MatchSimulator />)
+    render(<MatchSimulator fixtures={fixtures} />)
 
     expect(screen.getByRole('heading', { level: 2, name: /Simulador Interativo do Brasileirão/i })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /Mais Prováveis/i })).toBeInTheDocument()
@@ -17,7 +20,7 @@ describe('simulador de confrontos (MatchSimulator)', () => {
     // A rodada exibida é a primeira do agrupamento — o componente e o teste
     // usam a mesma função, então nenhum dos dois depende de qual rodada está
     // pendente no pacote de dados de hoje.
-    const [firstGroup] = groupPendingRounds(remainingFixtures)
+    const [firstGroup] = groupPendingRounds(fixtures)
     const select = screen.getByRole('combobox', { name: /Selecionar rodada para simular/i })
     expect(select).toHaveValue(firstGroup!.round)
 
@@ -46,11 +49,11 @@ describe('simulador de confrontos (MatchSimulator)', () => {
 
   it('preenche cenários com placares coerentes baseados em xG e não em constantes 2x1', async () => {
     const user = userEvent.setup()
-    render(<MatchSimulator />)
+    render(<MatchSimulator fixtures={fixtures} />)
 
     // Seleciona uma rodada completa com jogos pendentes — derivada do
     // agrupamento, nunca de um número de rodada cravado no teste.
-    const targetGroup = groupPendingRounds(remainingFixtures).at(-1)!
+    const targetGroup = groupPendingRounds(fixtures).at(-1)!
     const select = screen.getByRole('combobox', { name: /Selecionar rodada para simular/i })
     await user.selectOptions(select, targetGroup.round)
 
@@ -69,7 +72,7 @@ describe('simulador de confrontos (MatchSimulator)', () => {
 
   it('permite alternar entre tabela simulada e probabilidades atualizadas', async () => {
     const user = userEvent.setup()
-    render(<MatchSimulator />)
+    render(<MatchSimulator fixtures={fixtures} />)
 
     // Clica no botão de favoritos
     await user.click(screen.getByRole('button', { name: /Favoritos/i }))
@@ -85,7 +88,7 @@ describe('simulador de confrontos (MatchSimulator)', () => {
 
   it('permite ajustar perfil no modulador de gols e sortear rodada estocasticamente', async () => {
     const user = userEvent.setup()
-    render(<MatchSimulator />)
+    render(<MatchSimulator fixtures={fixtures} />)
 
     // O Modulador exibe os 4 perfis
     expect(screen.getByRole('radio', { name: /Truncado/i })).toBeInTheDocument()
@@ -104,7 +107,7 @@ describe('simulador de confrontos (MatchSimulator)', () => {
     expect(elasticRadio).toHaveAttribute('aria-checked', 'false')
 
     // Seleciona a última rodada pendente do agrupamento e sorteia
-    const targetGroup = groupPendingRounds(remainingFixtures).at(-1)!
+    const targetGroup = groupPendingRounds(fixtures).at(-1)!
     const select = screen.getByRole('combobox', { name: /Selecionar rodada para simular/i })
     await user.selectOptions(select, targetGroup.round)
 
@@ -122,7 +125,7 @@ describe('simulador de confrontos (MatchSimulator)', () => {
 
   it('permite aplicar placar com um clique através dos chips rápidos', async () => {
     const user = userEvent.setup()
-    render(<MatchSimulator />)
+    render(<MatchSimulator fixtures={fixtures} />)
 
     // Procura por chips de placares rápidos
     const chips = screen.getAllByRole('button', { name: /Placar rápido/i })
@@ -134,5 +137,20 @@ describe('simulador de confrontos (MatchSimulator)', () => {
     // Verifica que a tabela simulada foi recalculada
     expect(screen.getByRole('heading', { level: 3, name: /Impacto na Classificação & Probabilidades/i })).toBeInTheDocument()
     expect(screen.getByRole('columnheader', { name: 'Pts Sim.' })).toBeInTheDocument()
+  })
+
+  it('declara a temporada encerrada sem rodada, modulador ou cenários inúteis', () => {
+    render(<MatchSimulator fixtures={[]} />)
+
+    expect(screen.getByRole('heading', { level: 2, name: /Simulador Interativo do Brasileirão/i })).toBeInTheDocument()
+    const status = screen.getByRole('status')
+    expect(status).toHaveTextContent('Temporada encerrada')
+    expect(status).toHaveTextContent(
+      `Todos os ${seasonFacts.scheduledCount} jogos do calendário foram disputados — não há rodada pendente para simular.`,
+    )
+    expect(screen.queryByRole('combobox', { name: /Selecionar rodada para simular/i })).not.toBeInTheDocument()
+    expect(screen.queryByRole('radiogroup', { name: /Perfil de intensidade de gols/i })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Sortear Rodada/i })).not.toBeInTheDocument()
+    expect(screen.queryAllByRole('article')).toHaveLength(0)
   })
 })

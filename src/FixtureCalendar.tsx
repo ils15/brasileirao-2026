@@ -1,11 +1,12 @@
 import { useMemo, useState, type JSX } from 'react'
 import { HomeIcon, AwayIcon, BallIcon } from './icons'
 import { ScoreLine } from './ScoreLine'
-import { currentClubs, remainingFixtures } from './projectionData'
+import { currentClubs, remainingFixtures, type RemainingFixture } from './projectionData'
 import { advancedStatsCaptureLabel, advancedStatsCaptureRelation } from './advancedStatsFacts'
 import { getCurrentVenueStats, getHeadToHeadSummary, getHistoricalVenueStats, type HeadToHeadSummary, type VenueStats } from './seasonStats'
 import { matchProbabilities } from './matchProbabilities'
 import { EmptyState } from './EmptyState'
+import { seasonFacts } from './seasonFacts'
 
 const pointsPerMatchFormat = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 
@@ -35,7 +36,12 @@ export function VenueStatsCard({ title, stats, venue = 'ball' }: VenueStatsCardP
   )
 }
 
-export function FixtureCalendar(): JSX.Element {
+interface FixtureCalendarProps {
+  /** Partidas pendentes; default: pacote vigente (vazio com a temporada encerrada). */
+  fixtures?: readonly RemainingFixture[]
+}
+
+export function FixtureCalendar({ fixtures: pendingFixtures = remainingFixtures }: FixtureCalendarProps = {}): JSX.Element {
   const [selectedClubId, setSelectedClubId] = useState('flamengo')
   const selectedClub = currentClubs.find((club) => club.id === selectedClubId) ?? currentClubs[0]!
   const { currentStats, historicalStats } = useMemo(() => ({
@@ -44,8 +50,8 @@ export function FixtureCalendar(): JSX.Element {
   }), [selectedClub.id])
   const clubNames = useMemo(() => new Map(currentClubs.map(({ id, club }) => [id, club])), [])
   const fixtures = useMemo(
-    () => remainingFixtures.filter((fixture) => fixture.home === selectedClub.id || fixture.away === selectedClub.id),
-    [selectedClub.id],
+    () => pendingFixtures.filter((fixture) => fixture.home === selectedClub.id || fixture.away === selectedClub.id),
+    [pendingFixtures, selectedClub.id],
   )
   const h2hByRef = useMemo(() => {
     const summaries = new Map<string, HeadToHeadSummary>()
@@ -61,7 +67,9 @@ export function FixtureCalendar(): JSX.Element {
         <div>
           <p className="eyebrow eyebrow-dark">MANDO E ADVERSÁRIO</p>
           <h2 id="fixture-calendar-title">Calendário restante por clube</h2>
-          <p>Os confrontos abaixo são os mesmos 48 usados, um a um, na simulação.</p>
+          {pendingFixtures.length > 0 && (
+            <p>Os confrontos abaixo fazem parte dos {pendingFixtures.length} jogos pendentes usados, um a um, na simulação.</p>
+          )}
           <details className="clean-disclosure">
             <summary>Como a rodada e a referência são lidas</summary>
             <p>A rodada e a referência seguem a tabela básica CBF; datas e horários detalhados não são inferidos.</p>
@@ -93,7 +101,11 @@ export function FixtureCalendar(): JSX.Element {
 
       <div className="fixture-list-heading">
         <h3>Jogos de {selectedClub.club}</h3>
-        <span>{fixtures.length} pendentes · {fixtures.filter(({ home }) => home === selectedClub.id).length} em casa · {fixtures.filter(({ away }) => away === selectedClub.id).length} fora</span>
+        {fixtures.length > 0 ? (
+          <span>{fixtures.length} pendentes · {fixtures.filter(({ home }) => home === selectedClub.id).length} em casa · {fixtures.filter(({ away }) => away === selectedClub.id).length} fora</span>
+        ) : (
+          <span>Temporada encerrada · {seasonFacts.scheduledCount} jogos disputados</span>
+        )}
       </div>
       {fixtures.length > 0 ? (
       <ol className="remaining-fixture-list">
@@ -167,8 +179,8 @@ export function FixtureCalendar(): JSX.Element {
       </ol>
       ) : (
         <EmptyState
-          title={`Sem jogos pendentes para ${selectedClub.club}`}
-          description="O calendário empacotado não tem confronto restante deste clube no corte analítico."
+          title="Temporada encerrada"
+          description={`Calendário concluído — nenhum jogo restante para este clube. Os ${seasonFacts.scheduledCount} jogos do calendário já foram disputados.`}
         />
       )}
       <details className="clean-disclosure">

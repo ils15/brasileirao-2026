@@ -148,6 +148,12 @@ describe('isSecondaryStale', () => {
     expect(isSecondaryStale({ fetchedAt: at(0), now: at(720), finishedMatches: 1 })).toBe(true)
   })
 
+  it('temporada encerrada (380 jogos) não tem secundária vencida', () => {
+    const thirtyDays = at(-720)
+    expect(isSecondaryStale({ fetchedAt: thirtyDays, now: at(1), finishedMatches: 380, seasonComplete: true })).toBe(false)
+    expect(isSecondaryStale({ fetchedAt: thirtyDays, now: at(1), finishedMatches: 380, seasonComplete: false })).toBe(true)
+  })
+
   it('captura inválida lança — nunca vira "fresca"', () => {
     expect(() => isSecondaryStale({ fetchedAt: 'ontem', now: at(1), finishedMatches: 1 }))
       .toThrow(/corte analítico inválido/)
@@ -331,7 +337,7 @@ describe('check-data-freshness (CLI)', () => {
     // Agora derivado da captura do módulo; o limite primário é alargado para
     // isolar a regra das secundárias do frescor do pacote de resultados.
     const nowHours = (Date.parse(advancedFetchedAt) - CUTOFF_MS) / HOUR_MS + 169
-    const result = runCli({ nowHours, dir: join(tmpdir(), 'br2026-freshness-inexistente'), maxAgeHours: 1_000_000 })
+    const result = runCli({ nowHours, dir: join(tmpdir(), 'br2026-freshness-inexistente'), maxAgeHours: 1_000_000, extra: ['--season-complete=false'] })
     expect(result.status).toBe(1)
     expect(result.stdout).toContain('::error::SECONDARY_STALE')
     expect(result.stdout).toContain('Rode npm run update:data com rede')
@@ -339,7 +345,7 @@ describe('check-data-freshness (CLI)', () => {
 
   it('secundária dentro do limite não bloqueia o pacote', () => {
     const nowHours = (Date.parse(advancedFetchedAt) - CUTOFF_MS) / HOUR_MS + 1
-    const result = runCli({ nowHours, dir: join(tmpdir(), 'br2026-freshness-inexistente'), maxAgeHours: 1_000_000 })
+    const result = runCli({ nowHours, dir: join(tmpdir(), 'br2026-freshness-inexistente'), maxAgeHours: 1_000_000, extra: ['--season-complete=false'] })
     expect(result.status).toBe(0)
     expect(result.stdout).toContain('Fontes secundárias em dia')
   })
@@ -350,11 +356,19 @@ describe('check-data-freshness (CLI)', () => {
       nowHours,
       dir: join(tmpdir(), 'br2026-freshness-inexistente'),
       maxAgeHours: 1_000_000,
-      extra: ['--ignore-secondary'],
+      extra: ['--ignore-secondary', '--season-complete=false'],
     })
     expect(result.status).toBe(0)
     expect(result.stdout).toContain('::notice::')
     expect(result.stdout).toContain('--ignore-secondary')
+  })
+
+  it('temporada encerrada suspende a regra de 168h e anuncia com notice', () => {
+    const nowHours = (Date.parse(advancedFetchedAt) - CUTOFF_MS) / HOUR_MS + 169
+    const result = runCli({ nowHours, dir: join(tmpdir(), 'br2026-freshness-inexistente'), maxAgeHours: 1_000_000, extra: ['--season-complete'] })
+    expect(result.status).toBe(0)
+    expect(result.stdout).toContain('TEMPORADA_ENCERRADA')
+    expect(result.stdout).not.toContain('SECONDARY_STALE')
   })
 
   it('erro de parsing continua saindo 2', () => {

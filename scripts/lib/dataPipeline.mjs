@@ -555,6 +555,9 @@ export function renderProjectionData({ standings, remaining, displayNameFor, esp
   })
   const fixtureLines = remaining.map((fixture) =>
     `  { round: '${fixture.round}', home: '${fixture.home}', away: '${fixture.away}', cbfRef: '${fixture.cbfRef}' },`)
+  // Temporada encerrada gera um array vazio compacto, estável a partir do estado
+  // 380+0 (sem bloco com linha em branco entre colchetes).
+  const fixtureBlock = fixtureLines.length > 0 ? `[\n${fixtureLines.join('\n')}\n]` : '[]'
   return `// Empacotado automaticamente por scripts/update-data.mjs; agregado reconciliado com os resultados.
 export interface ProjectionClub {
   id: string
@@ -581,9 +584,7 @@ export const currentClubs: ProjectionClub[] = [
 ${clubLines.join('\n')}
 ]
 
-export const remainingFixtures: RemainingFixture[] = [
-${fixtureLines.join('\n')}
-]
+export const remainingFixtures: RemainingFixture[] = ${fixtureBlock}
 
 export { historicalSeasons } from './historicalSeasons'
 

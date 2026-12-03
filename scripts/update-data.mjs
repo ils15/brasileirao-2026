@@ -98,6 +98,16 @@ const runContext = {
 
 /** Último comando externo: o recibo precisa saber qual falhou e com qual saída. */
 let lastCommand = { command: null, exitCode: null, stdout: '', stderr: '' }
+
+/**
+ * Falha de fonte secundária continua branda (snapshot anterior preservado),
+ * mas vira anotação no run: antes só o console.warn ficava no log, invisível
+ * no resumo do Actions.
+ */
+function reportSecondaryUnavailable(source, error) {
+  const reason = String(error?.message ?? error).split('\n')[0]
+  console.log(`::warning::SECONDARY_UNAVAILABLE ${source}: ${reason}`)
+}
 const BR_CSV_URL = 'https://www.football-data.co.uk/new/BR.csv'
 const ESPN_URL_TEMPLATE = 'https://site.api.espn.com/apis/site/v2/sports/soccer/bra.1/scoreboard?dates='
 const DISPLAY_NAMES = {
@@ -228,9 +238,17 @@ function readLocalSnapshotOrFail(path) {
 
 async function main() {
   const schedule = loadCbfSchedule(srcDir)
-  const currentMetadataSource = readFileSync(join(srcDir, 'currentSeasonResults.ts'), 'utf8')
   const currentResultsSource = readFileSync(join(srcDir, 'currentSeasonResults.ts'), 'utf8')
   const existingResults = parsePackagedResults(currentResultsSource)
+  // pacote final: nada a coletar
+  // 380/380 sem pendentes é estado terminal (D03=A): o cron de 2h continua,
+  // mas o updater sai aqui, antes de qualquer fetch, para não reescrever
+  // metadados/log nem competir com correções deliberadas (--force).
+  if (!options.force && existingResults.length === schedule.length && computeRemaining(existingResults, schedule).length === 0) {
+    console.log(`::notice::TEMPORADA_ENCERRADA pacote final ${existingResults.length}/${schedule.length} já publicado; nada a coletar.`)
+    process.exit(0)
+  }
+  const currentMetadataSource = readFileSync(join(srcDir, 'currentSeasonResults.ts'), 'utf8')
   // Captura secundária publicada: o guard do early-return e o passo 4b precisam
   // do mesmo instante. Lido como texto (o módulo tem ~350 registros): só o campo.
   const advancedStatsSource = readFileSync(join(srcDir, 'advancedStats2026.ts'), 'utf8')
@@ -363,6 +381,7 @@ async function main() {
       } catch (error) {
         // xG/cartões são um bem de segunda ordem: se a fonte falhar HOJE, os
         // dados já empacotados continuam válidos — não bloquear o run.
+        reportSecondaryUnavailable('365scores', error)
         console.warn(`  Dados avançados indisponíveis nesta coleta (${error.message.split('\n')[0]}); mantendo snapshot anterior.`)
       }
     }
@@ -370,6 +389,7 @@ async function main() {
       try {
         await refreshEspnScorers({ results: merged, log: (line) => console.log(`  ${line}`), write: !dryRun })
       } catch (error) {
+        reportSecondaryUnavailable('espn-scorers', error)
         console.warn(`  Artilharia ESPN indisponível nesta coleta (${error.message.split('\n')[0]}); mantendo snapshot anterior.`)
       }
     }
@@ -454,6 +474,7 @@ async function main() {
     } catch (error) {
       // xG/cartões são um bem de segunda ordem: se a fonte falhar HOJE, os
       // dados já empacotados continuam válidos — não bloquear o resultado.
+      reportSecondaryUnavailable('365scores', error)
       console.warn(`  Dados avançados indisponíveis nesta coleta (${error.message.split('\n')[0]}); mantendo snapshot anterior.`)
     }
   }
@@ -467,6 +488,7 @@ async function main() {
         write: !dryRun,
       })
     } catch (error) {
+      reportSecondaryUnavailable('espn-scorers', error)
       console.warn(`  Artilharia ESPN indisponível nesta coleta (${error.message.split('\n')[0]}); mantendo snapshot anterior.`)
     }
   }

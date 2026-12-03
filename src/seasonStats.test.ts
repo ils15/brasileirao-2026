@@ -291,6 +291,22 @@ describe('índice H2H e memoização das estatísticas', () => {
       }
     }
 
+    // O loop acima pode não consultar H2H (estado terminal: 380 disputados,
+    // 0 pendentes). Um par fixo consultado três vezes prova a memoização nos
+    // dois estados: a primeira consulta constrói o índice uma única vez e as
+    // seguintes, ao mesmo par (inclusive com mando invertido), não reconstroem.
+    const firstClub = currentClubs[0]!.id
+    const secondClub = currentClubs[1]!.id
+    const first = getHeadToHeadSummary(firstClub, secondClub)
     expect(__h2hIndexBuilds()).toBe(1)
+
+    const second = getHeadToHeadSummary(firstClub, secondClub)
+    const reversed = getHeadToHeadSummary(secondClub, firstClub)
+    expect(__h2hIndexBuilds()).toBe(1)
+
+    // O índice memoizado precisa devolver o mesmo resumo da varredura anterior.
+    expect(first).toEqual(legacyGetHeadToHeadSummary(firstClub, secondClub))
+    expect(second).toEqual(first)
+    expect(reversed).toEqual(legacyGetHeadToHeadSummary(secondClub, firstClub))
   })
 })

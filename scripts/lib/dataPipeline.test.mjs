@@ -15,6 +15,7 @@ import {
   planCollectionRun,
   planSecondarySources,
   renderCurrentSeasonResults,
+  renderProjectionData,
   shouldRefreshSecondary,
   summarizeEspnFootballDataCoverage,
   validateIntegrity,
@@ -464,5 +465,45 @@ describe('classifyMergeOutcome', () => {
 
   it('recusa contrato incompleto em vez de adivinhar a classificação', () => {
     expect(() => classifyMergeOutcome({ incoming: [], added: [] })).toThrow(/rejected/)
+  })
+})
+
+describe('pacote final da temporada (380 disputados + 0 pendentes)', () => {
+  // Todos os pares ordenados de 20 clubes = 380 jogos, sem repetição.
+  const teams = Array.from({ length: 20 }, (_, index) => `clube-${index}`)
+  const fullSchedule = teams.flatMap((home) =>
+    teams
+      .filter((away) => away !== home)
+      .map((away) => ({ ref: `${home}:${away}`, round: 38, home, away })),
+  )
+  const fullResults = fullSchedule.map(({ home, away }) => ({
+    home,
+    away,
+    homeGoals: 1,
+    awayGoals: 0,
+    kickoff: '2026-12-02T00:30:00Z',
+    source: 'espn',
+    sourceRef: `${home}:${away}`,
+  }))
+
+  it('validateIntegrity aceita calendário completo com 380 resultados e nenhum pendente', () => {
+    expect(fullSchedule).toHaveLength(380)
+    expect(validateIntegrity({ schedule: fullSchedule, results: fullResults, remaining: [] })).toBe(true)
+  })
+
+  it('classifyMergeOutcome trata 380 duplicados como pacote final sem publicação', () => {
+    const { merged, added, rejected } = mergeResults({
+      schedule: fullSchedule,
+      existing: fullResults,
+      incoming: fullResults,
+    })
+    expect(merged).toHaveLength(380)
+    expect(added).toHaveLength(0)
+    expect(classifyMergeOutcome({ incoming: fullResults, added, rejected })).toBe('duplicates-only')
+  })
+
+  it('renderProjectionData com remaining: [] gera array vazio estável', () => {
+    const rendered = renderProjectionData({ standings: [], remaining: [], displayNameFor: {} })
+    expect(rendered).toContain('export const remainingFixtures: RemainingFixture[] = []')
   })
 })

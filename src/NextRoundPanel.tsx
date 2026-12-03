@@ -1,9 +1,10 @@
 import { useMemo, useState, type JSX } from 'react'
-import { currentClubs, remainingFixtures } from './projectionData'
+import { currentClubs, remainingFixtures, type RemainingFixture } from './projectionData'
 import { Crest } from './Crest'
 import { matchProbabilities } from './matchProbabilities'
 import { seasonFacts } from './seasonFacts'
 import { EmptyState } from './EmptyState'
+import { groupPendingRounds, type RoundGroup } from './roundGroups'
 
 /**
  * Painel da próxima rodada: jogos pendentes da rodada selecionada com os λ
@@ -11,27 +12,9 @@ import { EmptyState } from './EmptyState'
  * (vitória/empate/derrota), não previsão de placar.
  */
 
-interface RoundGroup {
-  round: string
-  roundNumber: number
-  suffix: string
-  fixtures: typeof remainingFixtures
-}
-
-/** Rodadas pendentes ordenadas; adiados mantêm o número nominal da rodada. */
-function pendingRounds(): RoundGroup[] {
-  const groups = new Map<string, typeof remainingFixtures>()
-  for (const fixture of remainingFixtures) {
-    const list = groups.get(fixture.round) ?? []
-    list.push(fixture)
-    groups.set(fixture.round, list)
-  }
-  return [...groups.entries()]
-    .map(([round, fixtures]) => {
-      const [numberPart, ...suffixParts] = round.split(' ')
-      return { round, roundNumber: Number.parseInt(numberPart!, 10), suffix: suffixParts.join(' '), fixtures }
-    })
-    .sort((left, right) => left.roundNumber - right.roundNumber || left.suffix.localeCompare(right.suffix))
+interface NextRoundPanelProps {
+  /** Partidas pendentes; default: pacote vigente (vazio com a temporada encerrada). */
+  fixtures?: readonly RemainingFixture[]
 }
 
 const percent = new Intl.NumberFormat('pt-BR', { style: 'percent', minimumFractionDigits: 2, maximumFractionDigits: 2 })
@@ -55,10 +38,10 @@ function ResultBar({ probabilities, home, away }: { probabilities: readonly [num
   )
 }
 
-export function NextRoundPanel(): JSX.Element {
-  const rounds = useMemo(pendingRounds, [])
+export function NextRoundPanel({ fixtures = remainingFixtures }: NextRoundPanelProps = {}): JSX.Element {
+  const rounds = useMemo(() => groupPendingRounds(fixtures), [fixtures])
   const [selectedRound, setSelectedRound] = useState(rounds[0]?.round ?? '')
-  const group = rounds.find((entry) => entry.round === selectedRound) ?? rounds[0]
+  const group: RoundGroup<RemainingFixture> | undefined = rounds.find((entry) => entry.round === selectedRound) ?? rounds[0]
   const clubNames = useMemo(() => new Map(currentClubs.map(({ id, club }) => [id, club])), [])
   const latestPlayedRound = seasonFacts.lastPlayedRound
 
@@ -114,8 +97,8 @@ export function NextRoundPanel(): JSX.Element {
         </div>
       ) : (
         <EmptyState
-          title="Sem rodadas pendentes"
-          description="Todas as partidas do calendário empacotado já estão no corte analítico, então não há confronto pendente para projetar."
+          title="Temporada encerrada"
+          description={`Todos os ${seasonFacts.scheduledCount} jogos do calendário foram disputados — não há confronto pendente.`}
         />
       )}
       <details className="clean-disclosure">

@@ -5,19 +5,22 @@ import { NextRoundPanel } from './NextRoundPanel'
 import { HeadToHeadPanel } from './HeadToHeadPanel'
 import { TeamAnalysisPanel } from './TeamAnalysisPanel'
 import { ProjectionProvider } from './ProjectionContext'
-import { currentClubs, remainingFixtures } from './projectionData'
+import { currentClubs } from './projectionData'
 import { matchProbabilities } from './matchProbabilities'
 import { getHeadToHeadSummary } from './seasonStats'
+import { twoRoundPendingFixtures } from './fixtureSamples'
+import { seasonFacts } from './seasonFacts'
 
 describe('painel da próxima rodada', () => {
   it('abre na menor rodada pendente com λ e probabilidades por jogo', () => {
-    render(<NextRoundPanel />)
-    // Menor rodada pendente do snapshot vigente, derivada dos dados (hoje: 35).
-    const pendingRounds = [...new Set(remainingFixtures.map(({ round }) => round))].sort(
+    render(<NextRoundPanel fixtures={twoRoundPendingFixtures} />)
+    // Rodadas derivadas da amostra injetada: nenhum teste depende do que
+    // ainda falta no pacote (a temporada pode estar encerrada).
+    const pendingRounds = [...new Set(twoRoundPendingFixtures.map(({ round }) => round))].sort(
       (left, right) => Number.parseInt(left, 10) - Number.parseInt(right, 10),
     )
     const firstRound = pendingRounds[0]!
-    const firstRoundFixtures = remainingFixtures.filter(({ round }) => round === firstRound)
+    const firstRoundFixtures = twoRoundPendingFixtures.filter(({ round }) => round === firstRound)
     const select = screen.getByRole('combobox', { name: 'Selecionar rodada pendente' })
     expect(select).toHaveValue(firstRound)
     expect(within(select).getByRole('option', { name: new RegExp(`Rodada ${firstRound} · ${firstRoundFixtures.length} jogos?`) })).toBeInTheDocument()
@@ -36,17 +39,16 @@ describe('painel da próxima rodada', () => {
 
   it('troca de rodada e mostra os jogos da rodada pendente escolhida', async () => {
     const user = userEvent.setup()
-    render(<NextRoundPanel />)
-    // Rodada-alvo derivada do pacote: a última pendente, diferente da inicial
-    // que o painel abre sozinho.
-    const rounds = [...new Set(remainingFixtures.map(({ round }) => round))].sort(
+    render(<NextRoundPanel fixtures={twoRoundPendingFixtures} />)
+    // Rodada-alvo derivada da amostra: a última, diferente da inicial.
+    const rounds = [...new Set(twoRoundPendingFixtures.map(({ round }) => round))].sort(
       (left, right) => Number.parseInt(left, 10) - Number.parseInt(right, 10) || left.localeCompare(right),
     )
     const targetRound = rounds[rounds.length - 1]!
     const select = screen.getByRole('combobox', { name: 'Selecionar rodada pendente' })
     await user.selectOptions(select, targetRound)
     expect(select).toHaveValue(targetRound)
-    const targetFixtures = remainingFixtures.filter(({ round }) => round === targetRound)
+    const targetFixtures = twoRoundPendingFixtures.filter(({ round }) => round === targetRound)
     expect(screen.getAllByRole('article')).toHaveLength(targetFixtures.length)
     expect(screen.getAllByRole('img')).toHaveLength(targetFixtures.length)
     // Cada artigo tem os dois λ e a nota de metodologia segue no painel
@@ -57,12 +59,24 @@ describe('painel da próxima rodada', () => {
   })
 
   it('soma das probabilidades de resultado fecha em 1 em todos os jogos da rodada aberta', () => {
-    render(<NextRoundPanel />)
-    for (const fixture of remainingFixtures) {
+    render(<NextRoundPanel fixtures={twoRoundPendingFixtures} />)
+    for (const fixture of twoRoundPendingFixtures) {
       const { probabilities } = matchProbabilities(fixture.home, fixture.away)
       const sum = probabilities.reduce((total, value) => total + value, 0)
       expect(sum).toBeCloseTo(1, 12)
     }
+  })
+
+  it('declara a temporada encerrada sem combobox fantasma nem confrontos', () => {
+    render(<NextRoundPanel fixtures={[]} />)
+
+    const status = screen.getByRole('status')
+    expect(status).toHaveTextContent('Temporada encerrada')
+    expect(status).toHaveTextContent(
+      `Todos os ${seasonFacts.scheduledCount} jogos do calendário foram disputados — não há confronto pendente.`,
+    )
+    expect(screen.queryByRole('combobox', { name: 'Selecionar rodada pendente' })).not.toBeInTheDocument()
+    expect(screen.queryAllByRole('article')).toHaveLength(0)
   })
 })
 
@@ -127,14 +141,9 @@ describe('painel de confronto direto', () => {
     expect(document.querySelector('.h2h-summary')!.textContent).toContain(periodText(2012, 2026))
     expect(within(timeline).getAllByRole('listitem')).toHaveLength(from2012.length)
 
-    // Próximo confronto: seleciona o par do primeiro jogo pendente do
-    // calendário e o painel precisa anunciar a rodada desse jogo.
-    const nextFixture = remainingFixtures[0]!
-    await user.selectOptions(screen.getByRole('combobox', { name: 'Clube A do confronto' }), nextFixture.home)
-    await user.selectOptions(screen.getByRole('combobox', { name: 'Clube B do confronto' }), nextFixture.away)
-    const nextMeeting = screen.getByText(/Próximo confronto no calendário/).closest('.h2h-next-meeting')
-    expect(nextMeeting).not.toBeNull()
-    expect(nextMeeting!.textContent).toContain(`Rodada ${nextFixture.round}`)
+    // Com o calendário completo não existe "próximo confronto": anunciar uma
+    // rodada que já foi disputada seria uma promessa falsa.
+    expect(screen.queryByText(/Próximo confronto no calendário/)).not.toBeInTheDocument()
   })
 
   it('exibe estado vazio quando os dois selects têm o mesmo clube', async () => {
@@ -158,7 +167,7 @@ describe('painel de confronto direto', () => {
 
 describe('análise por clube', () => {
   it('abre no Grêmio com forma, sequência, mando e próximos jogos', async () => {
-    render(<ProjectionProvider><TeamAnalysisPanel /></ProjectionProvider>)
+    render(<ProjectionProvider><TeamAnalysisPanel fixtures={twoRoundPendingFixtures} /></ProjectionProvider>)
     expect(screen.getByRole('heading', { name: 'Como está e para onde vai' })).toBeInTheDocument()
     // KPI de posição/pontos do snapshot
     expect(screen.getByText(/Posição e pontos no corte/)).toBeInTheDocument()
@@ -180,11 +189,26 @@ describe('análise por clube', () => {
 
   it('troca o clube e atualiza forma, projeção e calendário', async () => {
     const user = userEvent.setup()
-    render(<ProjectionProvider><TeamAnalysisPanel /></ProjectionProvider>)
+    render(<ProjectionProvider><TeamAnalysisPanel fixtures={twoRoundPendingFixtures} /></ProjectionProvider>)
     await user.selectOptions(screen.getByRole('combobox', { name: 'Clube para análise individual' }), 'flamengo')
     expect(screen.getByText(/Últimos 5 jogos de Flamengo/)).toBeInTheDocument()
     expect(screen.getByText(/Calendário de Flamengo/)).toBeInTheDocument()
     const flamengo = currentClubs.find(({ id }) => id === 'flamengo')!
     expect(screen.getByText(`${flamengo.position}º · ${flamengo.points} pts`)).toBeInTheDocument()
+  })
+
+  it('com o calendário completo troca o KPI de jogos restantes por temporada encerrada', async () => {
+    render(<ProjectionProvider><TeamAnalysisPanel fixtures={[]} /></ProjectionProvider>)
+
+    // Sem Worker no jsdom a projeção falha depois do fetch: espera o alerta
+    // para que o único `role="status"` restante seja o estado vazio.
+    await screen.findByRole('alert')
+    const status = screen.getByRole('status')
+    expect(status).toHaveTextContent('Temporada encerrada')
+    expect(status).toHaveTextContent(
+      `Todos os ${seasonFacts.scheduledCount} jogos do calendário foram disputados — não há jogo restante para Grêmio.`,
+    )
+    expect(screen.queryByText(/Calendário de Grêmio/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/\d+ jogos? restantes?/)).not.toBeInTheDocument()
   })
 })

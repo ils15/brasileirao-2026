@@ -42,6 +42,12 @@ interface ProjectionPanelProps {
   source?: ProjectionSource | null
   /** Carimbo do pacote publicado, exibido quando `source === 'snapshot'`. */
   snapshotGeneratedAt?: string | null
+  /**
+   * Temporada completa (0 jogos pendentes). Default: derivado de
+   * `seasonFacts.seasonState`; a UI troca a promessa "o que ainda pode
+   * acontecer" pelo aviso de que as probabilidades são o resultado final.
+   */
+  seasonFinished?: boolean
 }
 
 const percent = new Intl.NumberFormat('pt-BR', { style: 'percent', minimumFractionDigits: 2, maximumFractionDigits: 2 })
@@ -922,6 +928,7 @@ function ProjectionPanel({
   availableLines = LIBERTADORES_LINES,
   source = null,
   snapshotGeneratedAt = null,
+  seasonFinished = seasonFacts.seasonState === 'complete',
 }: ProjectionPanelProps): JSX.Element {
   const scenario = scenarioProp ?? LEGACY_LIBERTADORES_SCENARIO
   const zones = result?.libertadoresZones ?? resolveLibertadoresZones(scenario)
@@ -980,14 +987,27 @@ function ProjectionPanel({
         <div>
           <p className="eyebrow eyebrow-dark">CENÁRIOS ESTATÍSTICOS</p>
           <h2 id="projection-title">O que ainda pode acontecer</h2>
-          <p className="projection-lead">Estimativas para o encerramento da Série A, condicionadas à tabela reconstruída para o corte analítico e aos jogos restantes da tabela básica CBF.</p>
+          <p className="projection-lead">{seasonFinished
+            ? 'A temporada terminou: as probabilidades abaixo refletem o resultado final das 38 rodadas, não cenários futuros.'
+            : 'Estimativas para o encerramento da Série A, condicionadas à tabela reconstruída para o corte analítico e aos jogos restantes da tabela básica CBF.'}</p>
         </div>
         <span className="section-index">03 <span>/ PROJEÇÕES</span></span>
       </div>
 
+      {seasonFinished && (
+        <div className="empty-state-card">
+          <p className="empty-state-title">Temporada encerrada</p>
+          <p className="empty-state-description">{`Temporada encerrada — as probabilidades refletem o resultado final. ${seasonFacts.scheduledCount} jogos disputados; não há confronto pendente a simular.`}</p>
+        </div>
+      )}
+
       <div className="projection-meta" aria-label="Parâmetros da projeção">
         <span><strong>{integer.format(result?.simulations ?? EXPECTED_SIMULATION_COUNT)}</strong> simulações</span>
-        <span><strong>{seasonFacts.remainingCount}</strong> jogos restantes</span>
+        {seasonFinished ? (
+          <span><strong>{seasonFacts.scheduledCount}</strong> jogos disputados</span>
+        ) : (
+          <span><strong>{seasonFacts.remainingCount}</strong> jogos restantes</span>
+        )}
         <span><strong>{cutoffLabel}</strong> corte analítico</span>
         <span><strong>{result?.seed ?? SIMULATION_SEED}</strong> semente fixa</span>
         {source === 'snapshot' && (

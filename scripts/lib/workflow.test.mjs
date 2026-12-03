@@ -52,10 +52,28 @@ describe('update-data.yml — gate e push', () => {
   })
 
   it('push tenta rebase sobre origin/main em vez de forçar', () => {
-    expect(updateData).toContain('git rebase origin/main')
-    expect(updateData).toContain('git rebase --abort')
-    expect(updateData).not.toContain('--force')
-    expect(updateData).not.toContain('--force-with-lease')
+    const job = jobBlock(updateData, 'update')
+    const push = stepBlock(job, 'Push data commit')
+    expect(push).toContain('git push origin HEAD:main')
+    expect(push).toContain('git rebase origin/main')
+    expect(push).toContain('git rebase --abort')
+    // Force-push nunca é aceitável, nem com lease: o passo de push aborta e
+    // pede intervenção humana quando o rebase conflita.
+    expect(push).not.toContain('--force')
+    expect(updateData).not.toMatch(/git push[^\n]*--force/)
+
+    // Permissão deliberada: o input `force` do workflow_dispatch só pode
+    // alimentar o updater (`force_args+=(--force)`), nunca o push. A flag
+    // existe para reprocessar correções pós-temporada, não para sobrescrever
+    // `main`.
+    const collect = stepBlock(job, 'Collect, validate and package post-round data')
+    expect(collect).toContain('"${{ github.event_name }}" = "workflow_dispatch"')
+    expect(collect).toContain('"${{ inputs.force }}" = "true"')
+    expect(collect).toMatch(/then\n\s+force_args\+=\(--force\)/)
+    expect(collect).toContain('node scripts/update-data.mjs "${force_args[@]}"')
+    for (const line of updateData.split('\n').filter((entry) => entry.includes('--force'))) {
+      expect(collect).toContain(line)
+    }
   })
 
   it('roda a suíte completa antes do push do commit de dados', () => {

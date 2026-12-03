@@ -6,7 +6,7 @@ import { currentClubs, remainingFixtures } from './projectionData'
 import { validateHistoricalSeason } from './projection'
 import { validateCurrentSeason } from './seasonStats'
 import { filterAtOrBeforeAnalyticalCutoff, ANALYTICAL_CUTOFF_UTC } from './sourceMetadata'
-import { cutoffLabel, scorersCaptureLabel, scorersCaptureRelation, scorersCoverageNote, cbfArchiveProvenance } from './seasonFacts'
+import { cutoffLabel, scorersCaptureLabel, scorersCaptureRelation, scorersCoverageNote, cbfArchiveProvenance, seasonFacts } from './seasonFacts'
 import { advancedCoverage, advancedCoverageSummary, advancedStatsCaptureRelation } from './advancedStatsFacts'
 import { SCORERS_SOURCE } from './data'
 import { buildXlsx, downloadFile, toCSV, toJson, type ExportSheet } from './exporters'
@@ -18,6 +18,28 @@ interface DatasetDefinition {
   filename: string
   build: () => ExportSheet
 }
+
+/**
+ * Cópia do conjunto "calendário" derivada do estado do pacote.
+ *
+ * A temporada encerrada não pode anunciar "calendário restante" nem citar um
+ * número fixo de adiados: com 0 pendentes, o título e a descrição descrevem o
+ * calendário completo; com jogos pendentes, a contagem vem da lista.
+ */
+export function calendarExportCopy(pendingCount: number, scheduledCount: number): { title: string; description: string } {
+  if (pendingCount === 0) {
+    return {
+      title: 'Calendário CBF (temporada completa)',
+      description: `Nenhum jogo pendente no calendário CBF — os ${scheduledCount} jogos já foram disputados.`,
+    }
+  }
+  return {
+    title: `Calendário restante (${pendingCount} jogos)`,
+    description: 'Jogos pendentes da tabela básica CBF.',
+  }
+}
+
+const calendarCopy = calendarExportCopy(remainingFixtures.length, seasonFacts.scheduledCount)
 
 const datasets: DatasetDefinition[] = [
   {
@@ -49,8 +71,8 @@ const datasets: DatasetDefinition[] = [
   },
   {
     id: 'calendario',
-    title: `Calendário restante (${remainingFixtures.length} jogos)`,
-    description: 'Jogos pendentes da tabela básica CBF, incluindo os oito adiados.',
+    title: calendarCopy.title,
+    description: calendarCopy.description,
     filename: 'brasileirao-2026-calendario-restante',
     build: () => ({
       name: 'Calendário restante',

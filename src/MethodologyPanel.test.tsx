@@ -3,13 +3,13 @@ import { describe, expect, it, vi } from 'vitest'
 import { MethodologyPanel } from './MethodologyPanel'
 import { estimateExpectedGoals, runProjection } from './projection'
 import { HISTORICAL_SOURCE } from './historicalSeasons'
-import { currentClubs, remainingFixtures } from './projectionData'
+import { currentClubs } from './projectionData'
+import { twoRoundPendingFixtures } from './fixtureSamples'
 import { expectedGoalsBreakdown } from './matchModel'
 import { productionTrainingMatches } from './modelBacktest'
 import { advancedCoverage, advancedCoverageSummary, advancedStatsCaptureLabel, advancedStatsCaptureRelation } from './advancedStatsFacts'
-import { cutoffLabel } from './seasonFacts'
+import { cutoffLabel, seasonFacts } from './seasonFacts'
 import { ANALYTICAL_CUTOFF_UTC } from './sourceMetadata'
-
 /** Escapa um literal derivado dos módulos para uso em RegExp. */
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
@@ -48,7 +48,8 @@ describe('aba metodologia & validação', () => {
     // O exemplo de simulação é ilustrativo do corte: o rótulo vem do módulo de
     // dados (nenhuma data cravada) e nada ali afirma resultado atual de clube.
     const illustrative = screen.getByText(/Ilustração de leitura/).closest('p')!
-    expect(illustrative).toHaveTextContent(new RegExp(`registrados até ${escapeRegExp(cutoffLabel)} e dos confrontos ainda pendentes`))
+    const cutoffSuffix = seasonFacts.remainingCount > 0 ? ' e dos confrontos ainda pendentes' : ', sem confronto pendente a partir daí'
+    expect(illustrative).toHaveTextContent(new RegExp(`registrados até ${escapeRegExp(cutoffLabel)}${escapeRegExp(cutoffSuffix)}`))
     expect(illustrative).toHaveTextContent(/aproximada, de um corte anterior, não derivada deste pacote e não referente a nenhum clube deste corte/i)
     expect(illustrative).not.toHaveTextContent(/rodada \d+|pts e \d+ jogos|3–1 sobre/)
     expect(cutoffLabel).not.toMatch(/\d{4}-\d{2}-\d{2}T/) // rótulo legível do corte, não literal ISO
@@ -96,9 +97,9 @@ describe('aba metodologia & validação', () => {
 
   it('o exemplo numérico do λ é rastreável e bate com o λ de produção (blend incluído)', () => {
     const result = runProjection({ simulations: 8, seed: 123 })
-    render(<MethodologyPanel result={result} status="ready" onRetry={vi.fn()} />)
+    render(<MethodologyPanel result={result} status="ready" onRetry={vi.fn()} fixtures={twoRoundPendingFixtures} />)
 
-    const fixture = remainingFixtures[0]!
+    const fixture = twoRoundPendingFixtures[0]!
     const homeName = currentClubs.find(({ id }) => id === fixture.home)!.club
     const awayName = currentClubs.find(({ id }) => id === fixture.away)!.club
     expect(screen.getByRole('heading', { name: new RegExp(`De onde vem o λ de ${homeName} × ${awayName}`) })).toBeInTheDocument()
@@ -111,6 +112,30 @@ describe('aba metodologia & validação', () => {
     // Blend ativo: o exemplo mostra o λ final de produção (gols + xG)
     const blendStep = screen.getByText(/Blend com xG:/).closest('li')!
     expect(blendStep).toHaveTextContent(`= ${decimal.format(estimateExpectedGoals(fixture.home, fixture.away).home)}`)
+  })
+
+  it('sem confronto pendente, o exemplo do λ vira aviso de temporada encerrada sem quebrar a aba', () => {
+    const result = runProjection({ simulations: 8, seed: 123 })
+    render(<MethodologyPanel result={result} status="ready" onRetry={vi.fn()} fixtures={[]} />)
+
+    expect(screen.getByRole('heading', { name: 'Metodologia & Validação' })).toBeInTheDocument()
+    // O restante da aba continua: backtest, ablação e forças não dependem de jogos pendentes.
+    expect(screen.getByRole('heading', { name: 'Backtest walk-forward 2012–2025' })).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'Forças de ataque e defesa por clube e mando' })).toBeInTheDocument()
+
+    const status = screen.getByRole('status')
+    expect(status).toHaveTextContent('Temporada encerrada')
+    expect(status).toHaveTextContent(
+      `Todos os ${seasonFacts.scheduledCount} jogos do calendário foram disputados — não há confronto pendente para exemplificar o cálculo de λ.`,
+    )
+    expect(screen.queryAllByText(/^De onde vem o λ de /)).toHaveLength(0)
+
+    // A prosa de método acompanha o estado: sem confronto pendente não se fala
+    // em adiados nem em jogos "que permanecem".
+    expect(screen.getByText(/como não há confronto pendente, cada um devolve a tabela final do snapshot/)).toBeInTheDocument()
+    expect(screen.getByText(/todos disputados, sem confronto pendente/)).toBeInTheDocument()
+    expect(screen.queryByText(/confrontos informados \(incluindo os adiados\)/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/dos quais \d+ permanecem/)).not.toBeInTheDocument()
   })
 
   it('mantém o destino #estatisticas disponível nos estados loading e error', () => {

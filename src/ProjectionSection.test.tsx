@@ -6,9 +6,11 @@ import type { ReactElement } from 'react'
 import snapshotJson from '../public/projecoes.json?raw'
 import { ProjectionPanel } from './ProjectionSection'
 import { deriveProjectionResult, runProjection, runProjectionRaw } from './projection'
+import { densePendingFixtures } from './fixtureSamples'
 import { resolveLibertadoresZones, scenarioFromKey } from './projectionConfig'
 import { EXPECTED_SIMULATION_COUNT } from './ProjectionContext'
 import { parseProjectionsSnapshot } from './projectionsSnapshot'
+import { seasonFacts } from './seasonFacts'
 
 const percentFormat = new Intl.NumberFormat('pt-BR', { style: 'percent', minimumFractionDigits: 2, maximumFractionDigits: 2 })
 
@@ -109,11 +111,42 @@ describe('painel de projeções', () => {
     expect(within(magicTable).queryByRole('columnheader', { name: /^Título/ })).not.toBeInTheDocument()
   })
 
-  it('colapsa pontuações consecutivas de mesmo valor exibido em uma faixa com uma barra', { timeout: 30_000 }, async () => {
+  it('com zero jogos pendentes anuncia a temporada encerrada e mantém a curva finita', { timeout: 30_000 }, async () => {
     const user = userEvent.setup()
+    // Estado terminal injetado explicitamente: este teste não depende de o
+    // pacote estar 370/10 ou 380/0. O que se prova é a leitura da UI com
+    // `seasonFinished` e uma curva sem NaN/lista vazia.
     const result = runProjection({ simulations: 8, seed: 123 })
     renderWithRouter(
-      <ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
+      <ProjectionPanel result={result} status="ready" onRetry={vi.fn()} seasonFinished />)
+
+    expect(screen.getByText(/Temporada encerrada — as probabilidades refletem o resultado final\./)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'O que ainda pode acontecer' })).toBeInTheDocument()
+    // A meta não destaca "0 jogos restantes": no estado terminal ela lê o
+    // calendário completo.
+    const meta = screen.getByLabelText('Parâmetros da projeção')
+    expect(meta).toHaveTextContent(`${seasonFacts.scheduledCount} jogos disputados`)
+    expect(meta).not.toHaveTextContent('0 jogos restantes')
+
+    await user.click(screen.getByRole('tab', { name: 'Por pontuação' }))
+    const table = screen.getByRole('region', { name: /Chance de ser rebaixado para a Série B por pontuação exata/ })
+    const rows = within(table).getAllByRole('row').slice(1)
+    expect(rows.length).toBeGreaterThan(0)
+    for (const row of rows) {
+      const bar = row.querySelector('[role="img"]')
+      expect(bar).not.toBeNull()
+      expect(bar!.getAttribute('aria-label')).not.toContain('NaN')
+    }
+    expect(document.body.textContent).not.toContain('NaN')
+  })
+
+  it('colapsa pontuações consecutivas de mesmo valor exibido em uma faixa com uma barra', { timeout: 30_000 }, async () => {
+    const user = userEvent.setup()
+    // A curva precisa de jogos pendentes para ter faixas parciais: a amostra
+    // injetada isola o comportamento de renderização do estado do pacote.
+    const result = runProjection({ simulations: 8, seed: 123, fixtures: densePendingFixtures })
+    renderWithRouter(
+      <ProjectionPanel result={result} status="ready" onRetry={vi.fn()} seasonFinished={false} />)
 
     await user.click(screen.getByRole('tab', { name: 'Por pontuação' }))
 
@@ -223,9 +256,9 @@ describe('painel de projeções', () => {
 
   it('expõe o resumo completo só no nome acessível da barra, sem duplicar o texto visível', { timeout: 30_000 }, async () => {
     const user = userEvent.setup()
-    const result = runProjection({ simulations: 8, seed: 123 })
+    const result = runProjection({ simulations: 8, seed: 123, fixtures: densePendingFixtures })
     renderWithRouter(
-      <ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
+      <ProjectionPanel result={result} status="ready" onRetry={vi.fn()} seasonFinished={false} />)
 
     await user.click(screen.getByRole('tab', { name: 'Por pontuação' }))
 
@@ -276,9 +309,9 @@ describe('painel de projeções', () => {
     Object.defineProperty(URL, 'revokeObjectURL', { value: vi.fn(), configurable: true })
     const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
 
-    const result = runProjection({ simulations: 8, seed: 123 })
+    const result = runProjection({ simulations: 8, seed: 123, fixtures: densePendingFixtures })
     renderWithRouter(
-      <ProjectionPanel result={result} status="ready" onRetry={vi.fn()} />)
+      <ProjectionPanel result={result} status="ready" onRetry={vi.fn()} seasonFinished={false} />)
 
     const zones = screen.getByRole('region', { name: /Zonas possíveis por clube/ })
     const points = screen.getByRole('region', { name: /Pontos finais projetados por clube/ })

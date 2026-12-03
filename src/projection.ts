@@ -1,4 +1,4 @@
-import { currentClubs, remainingFixtures } from './projectionData'
+import { currentClubs, remainingFixtures, type RemainingFixture } from './projectionData'
 import { historicalSeasons, modelableHistoricalSeasons } from './historicalSeasons'
 import { currentSeasonResults, type CurrentSeasonMatch } from './currentSeasonResults'
 import type { HistoricalMatch } from './historicalSeasons'
@@ -533,10 +533,13 @@ function simulateSeason(
   }
 }
 
-export function simulateOneSeason(seed: number): SingleSeasonResult {
+export function simulateOneSeason(
+  seed: number,
+  fixtures: readonly RemainingFixture[] = remainingFixtures,
+): SingleSeasonResult {
   const random = createRandom(seed)
-  const expectedGoals = remainingFixtures.map((fixture) => estimateExpectedGoals(fixture.home, fixture.away))
-  return simulateSeason(random, currentClubs, remainingFixtures, expectedGoals, buildCurrentSeasonHeadToHead())
+  const expectedGoals = fixtures.map((fixture) => estimateExpectedGoals(fixture.home, fixture.away))
+  return simulateSeason(random, currentClubs, fixtures, expectedGoals, buildCurrentSeasonHeadToHead())
 }
 
 export interface ScenarioClubProbability {
@@ -561,9 +564,10 @@ export function runScenarioProjection(
   fixedScores: ReadonlyMap<string, UserScore>,
   simulations: number = 2000,
   seed: number = SIMULATION_SEED,
+  fixtures: readonly RemainingFixture[] = remainingFixtures,
 ): ScenarioClubProbability[] {
   const random = createRandom(seed)
-  const expectedGoals = remainingFixtures.map((fixture) => estimateExpectedGoals(fixture.home, fixture.away))
+  const expectedGoals = fixtures.map((fixture) => estimateExpectedGoals(fixture.home, fixture.away))
   const initialHeadToHead = buildCurrentSeasonHeadToHead()
 
   const counts = new Map(currentClubs.map((club) => [
@@ -572,7 +576,7 @@ export function runScenarioProjection(
   ]))
 
   for (let s = 0; s < simulations; s += 1) {
-    const season = simulateSeason(random, currentClubs, remainingFixtures, expectedGoals, initialHeadToHead, fixedScores)
+    const season = simulateSeason(random, currentClubs, fixtures, expectedGoals, initialHeadToHead, fixedScores)
     for (const club of season.table) {
       const c = counts.get(club.id)!
       if (club.position === 1) c.title += 1
@@ -596,7 +600,7 @@ export function runScenarioProjection(
   }))
   const partialMap = new Map(partialTable.map((c) => [c.id, c]))
 
-  for (const fixture of remainingFixtures) {
+  for (const fixture of fixtures) {
     const fixed = fixedScores.get(fixture.cbfRef) ?? fixedScores.get(`${fixture.home}|${fixture.away}`)
     if (!fixed) continue
     const home = partialMap.get(fixture.home)
@@ -954,8 +958,8 @@ export function validateHistoricalSeason(season: (typeof historicalSeasons)[numb
   }
 }
 
-function createExpectedGoals(): ExpectedGoals[] {
-  return remainingFixtures.map((fixture) => estimateExpectedGoals(fixture.home, fixture.away))
+function createExpectedGoals(fixtures: readonly RemainingFixture[]): ExpectedGoals[] {
+  return fixtures.map((fixture) => estimateExpectedGoals(fixture.home, fixture.away))
 }
 
 export interface ProjectionRunOptions {
@@ -963,6 +967,12 @@ export interface ProjectionRunOptions {
   seed?: number
   /** Simulações por temporada no backtest de tabela; default `BACKTEST_SIMULATIONS`. */
   backtestSimulations?: number
+  /**
+   * Partidas pendentes a simular; default `remainingFixtures` do pacote.
+   * Temporada encerrada chega aqui com lista vazia e a simulação é
+   * determinística (resultado final), nunca `NaN` nem zeros inventados.
+   */
+  fixtures?: readonly RemainingFixture[]
 }
 
 export function runProjectionRaw(
@@ -970,10 +980,11 @@ export function runProjectionRaw(
 ): RawProjectionResult {
   const simulations = options.simulations ?? SIMULATION_COUNT
   const seed = options.seed ?? SIMULATION_SEED
+  const fixtures = options.fixtures ?? remainingFixtures
   if (!Number.isInteger(simulations) || simulations < 1) throw new Error('O número de simulações deve ser um inteiro positivo.')
 
   const random = createRandom(seed)
-  const expectedGoals = createExpectedGoals()
+  const expectedGoals = createExpectedGoals(fixtures)
   const initialHeadToHead = buildCurrentSeasonHeadToHead()
   // Um histograma de posições por clube basta para derivar as 16 combinações
   // e as zonas de qualquer cenário: a posição de cada temporada simulada é
@@ -985,7 +996,7 @@ export function runProjectionRaw(
   const featureBacktest = runFeatureBacktest()
 
   for (let simulation = 0; simulation < simulations; simulation += 1) {
-    const season = simulateSeason(random, currentClubs, remainingFixtures, expectedGoals, initialHeadToHead)
+    const season = simulateSeason(random, currentClubs, fixtures, expectedGoals, initialHeadToHead)
     for (const club of season.table) {
       const positions = positionCounts.get(club.id)!
       positions[club.position] = positions[club.position]! + 1

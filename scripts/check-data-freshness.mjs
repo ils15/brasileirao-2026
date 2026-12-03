@@ -17,7 +17,13 @@
  *   node scripts/check-data-freshness.mjs --ignore-calendar
  *   node scripts/check-data-freshness.mjs --secondary-max-age-hours=168
  *   node scripts/check-data-freshness.mjs --ignore-secondary
+ *   node scripts/check-data-freshness.mjs --season-complete
  *   node scripts/check-data-freshness.mjs --snapshots-dir=/tmp/fixture
+ *
+ * Temporada encerrada: `src/projectionData.ts` com `remainingFixtures` vazio e
+ * `src/currentSeasonResults.ts` com 380 resultados é estado terminal — a regra
+ * de 168h das secundárias não se aplica e o run explicita isso com `::notice::`.
+ * `--season-complete` (ou `--season-complete=false`) força a decisão em teste.
  *
  * Idade sozinha não distingue "não houve jogo" de "o resultado se perdeu". Em
  * idade acima do limite, o alarme consulta os snapshots `espn-scoreboard-*.json`
@@ -56,9 +62,12 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const METADATA_PATH = join(ROOT, 'src/sourceMetadata.ts')
 const ADVANCED_STATS_PATH = join(ROOT, 'src/advancedStats2026.ts')
 const RESULTS_PATH = join(ROOT, 'src/currentSeasonResults.ts')
+const PROJECTION_PATH = join(ROOT, 'src/projectionData.ts')
 const SNAPSHOTS_DIR = join(ROOT, 'data/source-snapshots')
 const SCOREBOARD_FILE_RE = /^espn-scoreboard-\d{4}-\d{2}-\d{2}\.json$/
 const DEFAULT_MAX_AGE_HOURS = 24
+/** Pacote final: 380 jogos disputados e nenhum pendente no calendário CBF. */
+const SEASON_COMPLETE_RESULTS = 380
 
 const EXIT_FRESH = 0
 const EXIT_STALE = 1
@@ -132,6 +141,40 @@ function resolveFinishedMatches() {
     throw new Error(`não foi possível ler src/currentSeasonResults.ts: ${error.message}`)
   }
   return source.match(/kickoff:\s*['"]/g)?.length ?? 0
+}
+
+/**
+ * Estado terminal do pacote: `remainingFixtures` vazio em
+ * `src/projectionData.ts` **e** 380 resultados em `src/currentSeasonResults.ts`.
+ * `--season-complete` força a decisão para teste determinístico; a forma
+ * `--season-complete=false` força o contrário (prova a regra de 168h).
+ */
+function resolveSeasonComplete() {
+  const args = process.argv.slice(2)
+  if (args.includes('--season-complete') || args.includes('--season-complete=true')) {
+    return { complete: true, finished: resolveFinishedMatches(), total: SEASON_COMPLETE_RESULTS, source: '--season-complete' }
+  }
+  if (args.includes('--season-complete=false')) {
+    return { complete: false, finished: resolveFinishedMatches(), total: SEASON_COMPLETE_RESULTS, source: '--season-complete=false' }
+  }
+
+  let projectionSource
+  try {
+    projectionSource = readFileSync(PROJECTION_PATH, 'utf8')
+  } catch (error) {
+    throw new Error(`não foi possível ler src/projectionData.ts: ${error.message}`)
+  }
+  const match = projectionSource.match(/export const remainingFixtures:\s*RemainingFixture\[\]\s*=\s*\[([\s\S]*?)\]/)
+  if (!match) throw new Error('remainingFixtures não encontrado em src/projectionData.ts')
+  const remaining = (match[1].match(/\bround:/g) ?? []).length
+  const finished = resolveFinishedMatches()
+  return {
+    complete: remaining === 0 && finished === SEASON_COMPLETE_RESULTS,
+    remaining,
+    finished,
+    total: SEASON_COMPLETE_RESULTS,
+    source: 'pacote',
+  }
 }
 
 function resolveMaxAgeHours() {
@@ -211,7 +254,15 @@ const formatHours = (hours) => (hours >= 0 ? `${hours.toFixed(1)}h` : `${hours.t
  * Emite `::error::SECONDARY_STALE` (e devolve `stale: true`) ou um `::notice::`
  * explicando por que a regra não se aplicou. Nunca faz rede.
  */
-function evaluateSecondary({ now, maxAgeHours }) {
+function evaluateSecondary({ now, maxAgeHours, season }) {
+  if (season.complete) {
+    annotate(
+      'notice',
+      `TEMPORADA_ENCERRADA: pacote final ${season.finished}/${season.total}; fontes secundárias não são cobradas por idade após o fim da temporada (regra de ${maxAgeHours}h suspensa).`,
+    )
+    return { stale: false }
+  }
+
   if (hasFlag('ignore-secondary')) {
     annotate(
       'notice',
@@ -235,7 +286,7 @@ function evaluateSecondary({ now, maxAgeHours }) {
     throw new Error(`captura de xG/cartões inválida em src/advancedStats2026.ts: ${JSON.stringify(capture.fetchedAt)}`)
   }
 
-  if (isSecondaryStale({ fetchedAt: capture.fetchedAt, now, maxAgeHours, finishedMatches })) {
+  if (isSecondaryStale({ fetchedAt: capture.fetchedAt, now, maxAgeHours, finishedMatches, seasonComplete: season.complete })) {
     annotate(
       'error',
       `SECONDARY_STALE: xG/cartões capturados em ${capture.fetchedAt} (${formatHours(hours)}, limite ${maxAgeHours}h) com ${finishedMatches} jogo(s) encerrado(s) no pacote. Rode npm run update:data com rede para renovar a fonte secundária.`,
@@ -256,6 +307,7 @@ function main() {
   let secondaryMaxAgeHours
   let now
   let snapshotsDir
+  let season
   let secondary
   try {
     cutoff = resolveCutoff()
@@ -263,7 +315,8 @@ function main() {
     secondaryMaxAgeHours = resolveSecondaryMaxAgeHours()
     now = resolveNow()
     snapshotsDir = resolveSnapshotsDir()
-    secondary = evaluateSecondary({ now: now.instant, maxAgeHours: secondaryMaxAgeHours })
+    season = resolveSeasonComplete()
+    secondary = evaluateSecondary({ now: now.instant, maxAgeHours: secondaryMaxAgeHours, season })
   } catch (error) {
     annotate('error', `Alarme de frescor não pôde avaliar o pacote: ${error.message}`)
     return EXIT_PARSE_ERROR

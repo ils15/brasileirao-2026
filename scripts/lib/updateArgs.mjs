@@ -22,6 +22,9 @@
  *                   reprodução (`repro:gate`, `fixture:gate`), que roda o updater
  *                   várias vezes: a simulação de 500 mil custa ~18 s e é
  *                   irrelevante para provar o gate de dados.
+ * - `--force`       reprocessa mesmo com pacote final; usar para correções
+ *                   pós-temporada. Sem a flag, pacote 380/380 sem pendentes é
+ *                   no-op antes da rede.
  */
 
 export const DEFAULT_TEST_COMMAND = 'npm run test:data'
@@ -60,7 +63,7 @@ export function assertCutoffNotAfterToday({ cutoffUtc, today }) {
 
 /**
  * @param {string[]} argv argumentos após o nome do script
- * @returns {{dryRun: boolean, offline: boolean, today: string | null, cutoff: string | null, testCommand: string, noCommit: boolean, noProjections: boolean}}
+ * @returns {{dryRun: boolean, offline: boolean, today: string | null, cutoff: string | null, testCommand: string, noCommit: boolean, noProjections: boolean, force: boolean}}
  */
 export function parseUpdateArgs(argv = []) {
   const options = {
@@ -71,6 +74,7 @@ export function parseUpdateArgs(argv = []) {
     testCommand: DEFAULT_TEST_COMMAND,
     noCommit: false,
     noProjections: false,
+    force: false,
   }
 
   for (const arg of argv) {
@@ -95,6 +99,11 @@ export function parseUpdateArgs(argv = []) {
 
     if (arg === '--no-projections') {
       options.noProjections = true
+      continue
+    }
+
+    if (arg === '--force') {
+      options.force = true
       continue
     }
 

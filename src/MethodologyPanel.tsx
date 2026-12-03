@@ -6,7 +6,7 @@ import { CURRENT_SEASON_PACK_GENERATED_AT, CURRENT_SEASON_SOURCE } from './curre
 import { ANALYTICAL_CUTOFF_UTC } from './sourceMetadata'
 import { productionTrainingMatches, productionXgMatches, runXgBlendAblation } from './modelBacktest'
 import { expectedGoalsBreakdown, expectedGoalsFromXg, teamStrengthTable, historicalGoalAverages } from './matchModel'
-import { currentClubs, remainingFixtures } from './projectionData'
+import { currentClubs, remainingFixtures, type RemainingFixture } from './projectionData'
 import { seasonFacts, cutoffLabel } from './seasonFacts'
 import { historicalFacts } from './historicalFacts'
 import { advancedCaptureLabel, advancedCoverage, advancedCoverageSummary, advancedStatsCaptureRelation } from './advancedStatsFacts'
@@ -14,6 +14,7 @@ import { ADVANCED_STATS_SOURCE, advancedMatches } from './advancedStats2026'
 import type { ProjectionStatus } from './ProjectionContext'
 import { zoneLabelsFor } from './data'
 import { AsyncStatus, SIMULATIONS_LOADING, SIMULATIONS_UNAVAILABLE } from './AsyncStatus'
+import { EmptyState } from './EmptyState'
 
 const CBF_URL = 'https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-a/2026'
 const FIXTURES_URL = 'https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/Tabela_BA_sica_Brasileiro_SA_rie_A_2026_d64996b4d8.pdf'
@@ -29,6 +30,8 @@ interface MethodologyPanelProps {
   result: ProjectionResult | null
   status: ProjectionStatus
   onRetry: () => void
+  /** Partidas pendentes; default: pacote vigente (vazio com a temporada encerrada). */
+  fixtures?: readonly RemainingFixture[]
 }
 
 function StrengthTable({ result }: { result: ProjectionResult }): JSX.Element {
@@ -134,9 +137,10 @@ function XgBlendBlock(): JSX.Element | null {
   )
 }
 
-function NumericExample({ result }: { result: ProjectionResult }): JSX.Element {
+function NumericExample({ result, fixtures }: { result: ProjectionResult; fixtures: readonly RemainingFixture[] }): JSX.Element {
   const example = useMemo(() => {
-    const fixture = remainingFixtures[0]!
+    const fixture = fixtures[0]
+    if (!fixture) return null
     const k = result.featureBacktest.productionShrinkageMatches
     const breakdown = expectedGoalsBreakdown(fixture.home, fixture.away, productionTrainingMatches, 2026, k)
     const xgAblation = runXgBlendAblation()
@@ -144,7 +148,23 @@ function NumericExample({ result }: { result: ProjectionResult }): JSX.Element {
     const weight = xgAblation.eligible ? XG_BLEND_WEIGHT : 0
     const production = estimateExpectedGoals(fixture.home, fixture.away)
     return { fixture, k, breakdown, xgExpected, weight, production }
-  }, [result])
+  }, [result, fixtures])
+
+  if (!example) {
+    return (
+      <section className="projection-block" aria-labelledby="numeric-example-title">
+        <div className="projection-block-heading">
+          <div><p className="eyebrow eyebrow-dark">EXEMPLO NUMÉRICO</p><h3 id="numeric-example-title">Exemplo numérico do λ</h3></div>
+          <span>Sem confronto pendente para exemplificar</span>
+        </div>
+        <EmptyState
+          title="Temporada encerrada"
+          description={`Todos os ${seasonFacts.scheduledCount} jogos do calendário foram disputados — não há confronto pendente para exemplificar o cálculo de λ. As fórmulas abaixo descrevem o modelo que produziu o resultado final.`}
+        />
+      </section>
+    )
+  }
+
   const nameFor = new Map(currentClubs.map(({ id, club }) => [id, club]))
   const home = nameFor.get(example.fixture.home) ?? example.fixture.home
   const away = nameFor.get(example.fixture.away) ?? example.fixture.away
@@ -177,8 +197,14 @@ function NumericExample({ result }: { result: ProjectionResult }): JSX.Element {
  * numérico do λ e as fórmulas/limitações — separada das probabilidades para
  * dar rastreabilidade completa aos números publicados.
  */
-export function MethodologyPanel({ result, status, onRetry }: MethodologyPanelProps): JSX.Element {
+export function MethodologyPanel({ result, status, onRetry, fixtures = remainingFixtures }: MethodologyPanelProps): JSX.Element {
   const coverage = advancedCoverage()
+  /**
+   * Temporada completa derivada da MESMA fonte que o exemplo numérico: o prop
+   * `fixtures` (default = pacote). Assim a prosa e o exemplo nunca divergem
+   * quando o chamador injeta uma lista — e o default preserva 370/10 e 380/0.
+   */
+  const seasonFinished = fixtures.length === 0
   const zones = result?.libertadoresZones ?? resolveLibertadoresZones(LEGACY_LIBERTADORES_SCENARIO)
   const labels = zoneLabelsFor(zones)
   const clubName = new Map(currentClubs.map(({ id, club }) => [id, club]))
@@ -246,14 +272,16 @@ export function MethodologyPanel({ result, status, onRetry }: MethodologyPanelPr
 
           <XgBlendBlock />
           <StrengthTable result={result} />
-          <NumericExample result={result} />
+          <NumericExample result={result} fixtures={fixtures} />
 
           <details className="projection-method">
             <summary>Fórmula, regras, dados e limitações</summary>
             <div className="method-copy">
               <h3>Método de gols esperados</h3>
                <p>Na base de treino efetiva ({integer.format(historicalFacts.modelableMatches)} placares de {historicalFacts.modelableFirstYear}–{historicalFacts.modelableLastYear} mais os {seasonFacts.playedCount} resultados de 2026 até o corte), μ<sub>casa</sub> = {decimal.format(result.trainingGoalAverages.home)} e μ<sub>fora</sub> = {decimal.format(result.trainingGoalAverages.away)} são as médias por mando usadas pelo modelo; no histórico puro modelável de {historicalFacts.modelableFirstYear}–{historicalFacts.modelableLastYear}, μ<sub>casa</sub> = {decimal.format(result.leagueAverageGoals.home)} e μ<sub>fora</sub> = {decimal.format(result.leagueAverageGoals.away)}. Para cada clube e mando v, as taxas de ataque e gols sofridos usam (gols 2026<sub>c,v</sub> + k × taxa histórica<sub>c,v</sub>)/(jogos 2026<sub>c,v</sub> + k), com k = {result.featureBacktest.productionShrinkageMatches}. As taxas históricas específicas por clube/mando são ponderadas por recência (meia-vida de 2,5 temporadas) e regularizadas para a média da liga com 20 jogos ponderados prévios. λ<sub>casa</sub> = μ<sub>casa</sub> × ataque<sub>mandante,casa</sub>/μ<sub>casa</sub> × defesa<sub>visitante,fora</sub>/μ<sub>casa</sub>; λ<sub>fora</sub> = μ<sub>fora</sub> × ataque<sub>visitante,fora</sub>/μ<sub>fora</sub> × defesa<sub>mandante,casa</sub>/μ<sub>fora</sub>. Placares são amostrados de Poisson independentes.</p>
-              <p>Foram simulados {integer.format(result.simulations)} campeonatos com semente fixa {SIMULATION_SEED}; cada um incorpora os {seasonFacts.remainingCount} confrontos informados (incluindo os adiados) e os pontos, vitórias e gols do snapshot.</p>
+              <p>Foram simulados {integer.format(result.simulations)} campeonatos com semente fixa {SIMULATION_SEED}; {seasonFinished
+                ? 'como não há confronto pendente, cada um devolve a tabela final do snapshot (pontos, vitórias e gols) sem sortear placares.'
+                : `cada um incorpora os ${fixtures.length} confrontos informados (incluindo os adiados) e os pontos, vitórias e gols do snapshot.`}</p>
               <p><strong>Norma oficial:</strong> o Art. 15 do REC 2026 prevê pontos, vitórias, saldo de gols, gols pró, confronto direto, menos cartões vermelhos, menos cartões amarelos e sorteio, nessa ordem. No confronto direto entre dois clubes, somam-se os pontos dos jogos de ida e volta e, depois, compara-se o saldo; para três ou mais clubes, o confronto direto não se aplica.</p>
               <p><strong>Comparador analítico implementado:</strong> após pontos, vitórias, saldo e gols pró, o empate entre dois clubes é comparado pelo H2H disponível em pontos, saldo e gols pró (jogos reais e simulados); se persistir, há sorteio antes dos cartões. Para três ou mais clubes, usa disciplina estimada — cartões reais disponíveis no snapshot 365scores e cartões projetados pela taxa por jogo, não simulados partida a partida. Portanto, o comparador não reproduz integralmente o Art. 15 nem certifica uma classificação oficial. Placares individuais não foram conferidos contra a CBF.</p>
               <p><strong>Limite temporal:</strong> o snapshot 365scores que contém os cartões foi capturado em {advancedCaptureLabel()}, {advancedStatsCaptureRelation} ({ANALYTICAL_CUTOFF_UTC}), e não tem cobertura temporal por partida suficiente para confirmar o estado dos cartões naquele corte. Esses valores não certificam o desempate oficial no corte. {advancedCoverageSummary()}.</p>
@@ -267,9 +295,9 @@ export function MethodologyPanel({ result, status, onRetry }: MethodologyPanelPr
               ) : null}
               <p>O backtest usa o limite dos primeiros 300 jogos em ordem cronológica como corte e as partidas seguintes como teste; kickoffs idênticos não são separados, portanto o tamanho do conjunto de teste pode variar. Médias, forças e frequências são estimadas sem jogos posteriores ao corte; a política anual de k usa somente os anos anteriores (2021 usa k=12 pré-fixado). Para 2026, k = {result.featureBacktest.productionShrinkageMatches} foi herdado da seleção walk-forward da temporada 2025 (escolhido apenas com os anos anteriores, entre {SHRINKAGE_CANDIDATES.join(', ')}); não há validação independente adicional. As ablações de casa/fora e H2H estão expostas acima; H2H não entra na previsão de 2026 porque não melhorou de modo consistente.</p>
               <p>A distribuição P(pontuação exata | resultado) conta clubes×simulação em cada total inteiro observado dentro de categorias finais exclusivas; cada valor exibe K/N, em que N é o total de clubes-simulações da categoria, e pontos com K=0 são omitidos. A curva separada P(resultado | pontuação exata) usa Libertadores {labels.libertadores.range} e Sul-Americana {labels.sudamericana.range}. Nela, cada simulação é um cluster no IC de 95%, para não tratar os 20 clubes da mesma tabela como independentes; para Libertadores inclusiva, os sucessos de 1º e 2º–{zones.libertadoresTo}º são agregados por simulação antes do cálculo do intervalo. “Amostra baixa” significa intervalo com largura de ao menos {percent.format(POINT_CURVE_LOW_SAMPLE_WIDTH)}; resultados com K=0 não são estimados.</p>
-              <p>Por que nossos números podem diferir de outros sites: (1) o núcleo do modelo é Poisson com forças casa/fora de 2012–2026 <strong>em gols</strong> — quando o blend de xG está ativo (bloco acima), ele corrige a leitura da temporada sem substituir a base longa, mas sites com xG de outras provedoras ou odds de mercado ainda podem divergir; (2) cartões no desempate são <strong>projetados pela taxa média do clube</strong> (não simulados jogo a jogo), então empates de três ou mais clubes que os cartões não resolvem caem no sorteio reprodutível; (3) com 500.000 simulações, o ruído de Monte Carlo é de ±0,14 p.p. em probabilidades próximas de 50%. A leitura é sempre por corte: cada coluna é recalculada dos pontos, vitórias e gols registrados até {cutoffLabel} e dos confrontos ainda pendentes, então um resultado que deixa de ser simulado e passa a placar real pode deslocar bastante o rebaixamento de um clube da parte de baixo da tabela em um único corte. Ilustração de leitura — aproximada, de um corte anterior, não derivada deste pacote e não referente a nenhum clube deste corte: um time que vinha com ~7% de risco de rebaixamento pode aparecer com ~2,5% depois de incorporar uma única vitória. O exemplo serve para comparar cortes e ler a coluna, não para afirmar tendência do modelo.</p>
+              <p>Por que nossos números podem diferir de outros sites: (1) o núcleo do modelo é Poisson com forças casa/fora de 2012–2026 <strong>em gols</strong> — quando o blend de xG está ativo (bloco acima), ele corrige a leitura da temporada sem substituir a base longa, mas sites com xG de outras provedoras ou odds de mercado ainda podem divergir; (2) cartões no desempate são <strong>projetados pela taxa média do clube</strong> (não simulados jogo a jogo), então empates de três ou mais clubes que os cartões não resolvem caem no sorteio reprodutível; (3) com 500.000 simulações, o ruído de Monte Carlo é de ±0,14 p.p. em probabilidades próximas de 50%. A leitura é sempre por corte: cada coluna é recalculada dos pontos, vitórias e gols registrados até {cutoffLabel}{seasonFinished ? ', sem confronto pendente a partir daí' : ' e dos confrontos ainda pendentes'}, então um resultado que deixa de ser simulado e passa a placar real pode deslocar bastante o rebaixamento de um clube da parte de baixo da tabela em um único corte. Ilustração de leitura — aproximada, de um corte anterior, não derivada deste pacote e não referente a nenhum clube deste corte: um time que vinha com ~7% de risco de rebaixamento pode aparecer com ~2,5% depois de incorporar uma única vitória. O exemplo serve para comparar cortes e ler a coluna, não para afirmar tendência do modelo.</p>
                <p>As regras históricas eram: 1º campeão; 2º–6º Libertadores; 7º–12º Sul-Americana; 13º–16º meio; 17º–20º rebaixamento. Para 2026, o cenário ativo aplica as devoluções de vaga à tabela: Libertadores {labels.libertadores.detail} e Sul-Americana {labels.sudamericana.range}. O <a href={REC_URL} target="_blank" rel="noreferrer">REC CBF 2026</a> (Art. 7) aloca à Sul-Americana os seis clubes seguintes que não estejam na Libertadores, portanto {labels.sudamericana.range} neste cenário. A redistribuição depende das regras aplicáveis e da sobreposição de classificados; as vagas das copas não são simuladas, apenas deslocam a linha pelo cenário selecionado. H2H de {historicalFacts.firstYear}–{historicalFacts.lastYear} é exibido apenas como contexto e nunca altera as probabilidades.</p>
-              <p>O corte analítico de resultados e projeções é {cutoffLabel} ({ANALYTICAL_CUTOFF_UTC}); o pacote foi gerado em {CURRENT_SEASON_PACK_GENERATED_AT}. A captura individual de Football-Data, ESPN e página CBF não foi registrada. O HTML CBF arquivado imprime “{CURRENT_SEASON_SOURCE.cbfStandings.displayedTimestamp}”; fuso e semântica de publicação/atualização não são indicados. Sua tabela não valida o pacote atual nem confere placares individuais. O CSV Football-Data contém {CURRENT_SEASON_SOURCE.footballData.rows2026} linhas de 2026; aplicando o corte conservador e complementando com placares ESPN elegíveis pelo kickoff, o pacote contém {seasonFacts.playedCount} resultados. Os snapshots e hashes estão em <code>data/source-snapshots/</code>. O calendário contém {seasonFacts.scheduledCount} jogos da tabela básica CBF, dos quais {seasonFacts.remainingCount} permanecem. Football-Data não informa fuso horário no campo Time e alerta para erros de compilação; é fonte secundária.</p>
+              <p>O corte analítico de resultados e projeções é {cutoffLabel} ({ANALYTICAL_CUTOFF_UTC}); o pacote foi gerado em {CURRENT_SEASON_PACK_GENERATED_AT}. A captura individual de Football-Data, ESPN e página CBF não foi registrada. O HTML CBF arquivado imprime “{CURRENT_SEASON_SOURCE.cbfStandings.displayedTimestamp}”; fuso e semântica de publicação/atualização não são indicados. Sua tabela não valida o pacote atual nem confere placares individuais. O CSV Football-Data contém {CURRENT_SEASON_SOURCE.footballData.rows2026} linhas de 2026; aplicando o corte conservador e complementando com placares ESPN elegíveis pelo kickoff, o pacote contém {seasonFacts.playedCount} resultados. Os snapshots e hashes estão em <code>data/source-snapshots/</code>. O calendário contém {seasonFacts.scheduledCount} jogos da tabela básica CBF{seasonFinished ? ', todos disputados, sem confronto pendente' : `, dos quais ${fixtures.length} permanecem`}. Football-Data não informa fuso horário no campo Time e alerta para erros de compilação; é fonte secundária.</p>
                <p>Os {integer.format(historicalFacts.totalMatches)} placares históricos ({historicalFacts.seasons} temporadas, {historicalFacts.firstYear}–{historicalFacts.lastYear}) incluem 2003–2011 do OpenFootball e 2012–2025 do Football-Data. Os jogos OpenFootball de 2003–2011 ficam apenas para retrospecto H2H e nunca entram em treino, projeção, calibração ou backtest. Somente os {integer.format(historicalFacts.modelableMatches)} jogos de {historicalFacts.modelableFirstYear}–{historicalFacts.modelableLastYear} entram na base histórica do modelo. As tabelas finais independentes CBF cobrem {historicalFacts.verifiedRange}; de 2003–2011, uma partida datada por temporada foi confrontada com RSSSF, sem validar tabelas completas. Figueirense: tabela final RSSSF 2004 indica 45 jogos, mas a lista de resultados e OpenFootball registram 46. Brasiliense–Vasco de 24/04/2005: OpenFootball preserva 2–2 jogado, enquanto a tabela RSSSF registra 0–1 por decisão administrativa. RSSSF também registra dedução de 24 pontos do São Caetano em 2004; o app não apresenta essa classificação como tabela oficial. Diferenças são documentadas sem sobrescrever os registros do snapshot. O pacote Football-Data informa mtime local {HISTORICAL_SOURCE.localFileMtime} (metadado de arquivo, não timestamp de publicação) e SHA-256 <code className="source-hash">{HISTORICAL_SOURCE.sha256}</code>; a cópia bruta está preservada em <code>data/source-snapshots/football-data-BR.csv</code>, fora dos ativos de runtime.</p>
               <p>Fontes: <a href={CBF_URL} target="_blank" rel="noreferrer">tabela CBF 2026</a> · <a href={FIXTURES_URL} target="_blank" rel="noreferrer">tabela básica CBF de jogos 2026</a> · <a href={REC_URL} target="_blank" rel="noreferrer">REC CBF 2026, arts. 6º–8º e 15</a> · <a href={HISTORICAL_URL} target="_blank" rel="noreferrer">Football-Data — placares históricos</a> · <a href="/brasileirao-2026/" className="text-link">auditoria de cálculos e dicionário de dados em docs/</a>.</p>
             </div>

@@ -11,6 +11,7 @@ describe('parseUpdateArgs — default da camada de contrato', () => {
       testCommand: DEFAULT_TEST_COMMAND,
       noCommit: false,
       noProjections: false,
+      force: false,
     })
     expect(DEFAULT_TEST_COMMAND).toBe('npm run test:data')
   })
@@ -95,6 +96,28 @@ describe('parseUpdateArgs — --no-projections', () => {
       offline: true,
       noCommit: true,
       noProjections: true,
+    })
+  })
+})
+
+describe('parseUpdateArgs — --force', () => {
+  it('default false: pacote final continua no-op', () => {
+    expect(parseUpdateArgs([]).force).toBe(false)
+  })
+
+  it('aceita --force isolado', () => {
+    expect(parseUpdateArgs(['--force']).force).toBe(true)
+  })
+
+  it('aceita --force combinado sem regredir as demais flags', () => {
+    const options = parseUpdateArgs(['--force', '--offline', '--no-commit', '--no-projections', '--today=2026-12-03'])
+    expect(options).toMatchObject({
+      force: true,
+      offline: true,
+      noCommit: true,
+      noProjections: true,
+      today: '2026-12-03',
+      dryRun: false,
     })
   })
 })

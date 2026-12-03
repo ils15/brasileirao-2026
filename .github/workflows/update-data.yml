@@ -7,6 +7,11 @@ on:
     # novos a execução é um no-op rápido (~1 min).
     - cron: '0 */2 * * *'
   workflow_dispatch:
+    inputs:
+      force:
+        description: 'Reprocessa mesmo com pacote final (correção pós-temporada)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -52,7 +57,11 @@ jobs:
           # commitado nem publicado sem o gate completo do step seguinte.
           data_paths='src/currentSeasonResults.ts src/projectionData.ts src/sourceMetadata.ts src/advancedStats2026.ts src/scorers2026.ts data/source-snapshots docs/atualizacoes.md public/projecoes.json'
           before=$(git rev-parse HEAD)
-          if ! node scripts/update-data.mjs; then
+          force_args=()
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force }}" = "true" ]; then
+            force_args+=(--force)
+          fi
+          if ! node scripts/update-data.mjs "${force_args[@]}"; then
             dirty=$(git status --porcelain -- $data_paths)
             echo "::error::updater falhou; alterações pendentes nos caminhos de dados:%0A${dirty}"
             exit 1

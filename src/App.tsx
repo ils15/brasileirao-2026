@@ -9,7 +9,7 @@ import { ProjectionProvider, useProjection } from './ProjectionContext'
 import { AsyncStatus } from './AsyncStatus'
 import { useTableSort, type SortableColumn } from './useTableSort'
 import { ZONES, resolveLibertadoresZones, type LibertadoresZones } from './projectionConfig'
-import { seasonFacts, cutoffLabel, cutoffSummaryLine, scorersCaptureLabel, scorersCaptureRelation, scorersCoverageNote, updateClock, cbfArchiveProvenance, formatUtcIso } from './seasonFacts'
+import { seasonFacts, cutoffLabel, scorersCaptureLabel, scorersCaptureRelation, scorersCoverageNote, updateClock, cbfArchiveProvenance, formatUtcIso, deriveFreshnessState, sourceStripCopy } from './seasonFacts'
 import { buildInfo } from './buildInfo'
 import { routeFromPathname, type RouteId } from './navigation'
 import { AppHeader, BrandMark } from './AppHeader'
@@ -213,6 +213,16 @@ function App(): JSX.Element {
     setReadyRoutes((current) => (current.has(route) ? current : new Set(current).add(route)))
   }, [])
   const projectionRoutesActive = activeRoute === 'projecoes' || activeRoute === 'metodologia'
+  // A borda lê o relógio uma vez; a copy é pura e recebe o valor pronto.
+  const daysSinceCutoff = updateClock.daysSinceCutoff
+  const sourceCopy = sourceStripCopy({
+    freshness: deriveFreshnessState({ seasonState: seasonFacts.seasonState, daysSinceCutoff }),
+    cutoffLabel,
+    lastMatchLabel: seasonFacts.lastMatchLabel,
+    playedCount: seasonFacts.playedCount,
+    scheduledCount: seasonFacts.scheduledCount,
+    daysSinceCutoff,
+  })
 
   return (
     <>
@@ -226,16 +236,16 @@ function App(): JSX.Element {
 
         <section className="source-strip" aria-label="Fonte e horário dos dados">
           <div className="snapshot-summary">
-            <span className="snapshot-badge">Snapshot automático</span>
+            <span className="snapshot-badge">{sourceCopy.badge}</span>
             <div className="snapshot-copy">
-              <p className="snapshot-state">Sem placares ao vivo — atualização automática a cada 2 horas.</p>
-              <p>{cutoffSummaryLine}</p>
+              <p className="snapshot-state">{sourceCopy.headline}</p>
+              <p>{sourceCopy.cutoffLine}</p>
             </div>
           </div>
           <div className="source-strip-right">
             <div className="update-clock" aria-label="Relógio de atualização dos dados">
-              <div><strong>Frescor</strong><span>{updateClock.daysSinceCutoff === 0 ? 'hoje' : updateClock.daysSinceCutoff === 1 ? 'ontem' : `${updateClock.daysSinceCutoff} dias atrás`}</span></div>
-              <div><strong>Próxima verificação</strong><span>a cada 2 horas</span></div>
+              <div><strong>{sourceCopy.freshnessLabel}</strong><span>{sourceCopy.freshnessValue}</span></div>
+              <div><strong>{sourceCopy.nextLabel}</strong><span>{sourceCopy.nextValue}</span></div>
             </div>
             <a className="cbf-source" href={CBF_URL} target="_blank" rel="noreferrer">
               <img className="cbf-logo" src="https://www.cbf.com.br/logo/logo-verde.svg" alt="" aria-hidden="true" loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
@@ -250,7 +260,14 @@ function App(): JSX.Element {
               <div className="kpi-card"><strong className="kpi-value">{leader.points}</strong><span className="kpi-label">Pontos do líder · {leader.club}</span></div>
               <div className="kpi-card"><strong className="kpi-value">{seasonFacts.playedCount}<span className="kpi-divider">/{seasonFacts.scheduledCount}</span></strong><span className="kpi-label">Jogos disputados no corte</span></div>
               <LibertadoresSlotsKpi />
-              <div className="kpi-card"><strong className="kpi-value">{seasonFacts.remainingCount}</strong><span className="kpi-label">Jogos restantes · rodadas + adiados</span></div>
+              <div className="kpi-card">
+                <strong className="kpi-value">
+                  {seasonFacts.seasonState === 'complete'
+                    ? <>{seasonFacts.playedCount}<span className="kpi-divider">/{seasonFacts.scheduledCount}</span></>
+                    : seasonFacts.remainingCount}
+                </strong>
+                <span className="kpi-label">{seasonFacts.seasonState === 'complete' ? 'Temporada encerrada' : 'Jogos restantes · rodadas + adiados'}</span>
+              </div>
             </section>
 
             <section className="dashboard-grid" id="classificacao" aria-labelledby="standings-title">

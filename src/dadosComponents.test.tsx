@@ -2,12 +2,12 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { PAGE_SIZE, ResultsTable } from './ResultsTable'
-import { AuditPanel } from './AuditPanel'
+import { AuditPanel, calendarExportCopy } from './AuditPanel'
 import { CURRENT_SEASON_PACK_GENERATED_AT, CURRENT_SEASON_SOURCE, currentSeasonResults, type CurrentSeasonMatch } from './currentSeasonResults'
 import { ADVANCED_STATS_SOURCE, advancedMatches } from './advancedStats2026'
 import { currentClubs, remainingFixtures } from './projectionData'
 import { filterAtOrBeforeAnalyticalCutoff } from './sourceMetadata'
-import { cutoffLabel, scorersCaptureLabel, scorersCaptureRelation, scorersCoverageNote } from './seasonFacts'
+import { cutoffLabel, scorersCaptureLabel, scorersCaptureRelation, scorersCoverageNote, seasonFacts } from './seasonFacts'
 import { advancedCoverage, advancedCoverageSummary } from './advancedStatsFacts'
 import { SCORERS_SOURCE } from './data'
 
@@ -241,9 +241,27 @@ describe('painel de dados & auditoria', () => {
   it('oferece os três conjuntos com contagem de linhas', () => {
     render(<AuditPanel />)
     expect(screen.getByText('Classificação derivada do pacote (20 clubes)')).toBeInTheDocument()
-    expect(screen.getByText(`Calendário restante (${remainingFixtures.length} jogos)`)).toBeInTheDocument()
+    // A cópia do calendário vem do estado real do pacote: em 370/10 anuncia os
+    // 10 pendentes; em 380/0, a temporada completa. Nada cravado no teste.
+    const copy = calendarExportCopy(remainingFixtures.length, seasonFacts.scheduledCount)
+    const calendarItem = screen.getByText(copy.title).closest('li')!
+    expect(calendarItem).toHaveTextContent(copy.description)
+    expect(calendarItem).not.toHaveTextContent(/oito adiados/i)
     expect(screen.getAllByText(`${playedCount} linhas`).length).toBeGreaterThan(0)
     expect(screen.getByText(`${remainingFixtures.length} linhas`)).toBeInTheDocument()
     expect(screen.getByText(`${currentClubs.length} linhas`)).toBeInTheDocument()
+  })
+
+  it('deriva a cópia do calendário do estado, sem cravar adiados', () => {
+    // Temporada encerrada: título de calendário completo e contagem derivada.
+    expect(calendarExportCopy(0, seasonFacts.scheduledCount)).toEqual({
+      title: 'Calendário CBF (temporada completa)',
+      description: `Nenhum jogo pendente no calendário CBF — os ${seasonFacts.scheduledCount} jogos já foram disputados.`,
+    })
+    // Ainda em disputa: a contagem vem da lista, e nenhum número de adiados é afirmado.
+    expect(calendarExportCopy(3, seasonFacts.scheduledCount)).toEqual({
+      title: 'Calendário restante (3 jogos)',
+      description: 'Jogos pendentes da tabela básica CBF.',
+    })
   })
 })

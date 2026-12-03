@@ -5,6 +5,8 @@ import { currentSeasonResults } from './currentSeasonResults'
 import { HISTORICAL_SOURCE, modelableHistoricalSeasons } from './historicalSeasons'
 import historicalSourceCode from './historicalSeasons?raw'
 import { historicalSeasons, remainingFixtures, currentClubs } from './projectionData'
+import { pendingFixturesFromSchedule } from './fixtureSamples'
+import { seasonFacts } from './seasonFacts'
 import {
   buildCurrentSeasonHeadToHead,
   buildPointsAnalysis,
@@ -100,7 +102,10 @@ describe('projeção estática do Brasileirão 2026', () => {
     expect(historicalSourceCode).toContain(`localFileMtime: '${HISTORICAL_SOURCE.localFileMtime}'`)
     expect(HISTORICAL_SOURCE.sha256).toMatch(/^[a-f0-9]{64}$/)
     expect(remainingFixtures.length).toBeLessThanOrEqual(48)
-    expect(remainingFixtures.length).toBeGreaterThan(0)
+    // A temporada pode estar encerrada (0 pendentes): o invariante é a conta
+    // fechar com o calendário, não a lista ser não vazia.
+    expect(remainingFixtures.length).toBe(seasonFacts.scheduledCount - seasonFacts.playedCount)
+    expect(seasonFacts.seasonState).toBe(remainingFixtures.length === 0 ? 'complete' : 'in-progress')
     // Cada pendente é um par único do calendário não disputado
     const remainingPairs = remainingFixtures.map(({ home, away }) => `${home}:${away}`)
     expect(new Set(remainingPairs).size).toBe(remainingFixtures.length)
@@ -333,14 +338,14 @@ describe('projeção estática do Brasileirão 2026', () => {
 
   it('projeta cenários personalizados com placares fixos e semente determinística', () => {
     const fixedScores = new Map<string, { homeGoals: number; awayGoals: number }>()
-    const firstFixture = remainingFixtures[0]!
-    fixedScores.set(firstFixture.cbfRef, { homeGoals: 3, awayGoals: 0 })
+    const [firstFixture] = pendingFixturesFromSchedule(1)
+    fixedScores.set(firstFixture!.cbfRef, { homeGoals: 3, awayGoals: 0 })
 
-    const scenario = runScenarioProjection(fixedScores, 500, 20_261_104)
+    const scenario = runScenarioProjection(fixedScores, 500, 20_261_104, [firstFixture!])
     expect(scenario).toHaveLength(20)
 
-    const homeClub = scenario.find((c) => c.id === firstFixture.home)!
-    const awayClub = scenario.find((c) => c.id === firstFixture.away)!
+    const homeClub = scenario.find((c) => c.id === firstFixture!.home)!
+    const awayClub = scenario.find((c) => c.id === firstFixture!.away)!
 
     // O mandante ganha 3 pontos e +3 de saldo
     expect(homeClub.pointsDiff).toBe(3)
@@ -350,9 +355,48 @@ describe('projeção estática do Brasileirão 2026', () => {
     expect(awayClub.simulatedPoints).toBe(awayClub.currentPoints)
 
     // Reprodutibilidade com a mesma semente
-    const repeat = runScenarioProjection(fixedScores, 500, 20_261_104)
+    const repeat = runScenarioProjection(fixedScores, 500, 20_261_104, [firstFixture!])
     expect(repeat.map((c) => c.title)).toEqual(scenario.map((c) => c.title))
     expect(repeat.map((c) => c.relegation)).toEqual(scenario.map((c) => c.relegation))
+  })
+
+  it('com zero jogos pendentes devolve o resultado final sem NaN nem curva vazia', () => {
+    const simulations = 8
+    const result = runProjection({ simulations, seed: 123, fixtures: [] })
+
+    for (const club of result.clubProbabilities) {
+      expect(club.positionCounts.reduce((total, count) => total + count, 0)).toBe(simulations)
+      for (const probability of [club.title, club.libertadores, club.sudamericana, club.relegation]) {
+        expect(Number.isFinite(probability)).toBe(true)
+        expect(probability).toBeGreaterThanOrEqual(0)
+        expect(probability).toBeLessThanOrEqual(1)
+      }
+      for (const interval of [club.titleInterval, club.libertadoresInterval, club.sudamericanaInterval, club.relegationInterval]) {
+        expect(Number.isFinite(interval.probability)).toBe(true)
+        expect(Number.isFinite(interval.lower95)).toBe(true)
+        expect(Number.isFinite(interval.upper95)).toBe(true)
+        expect(interval.lower95).toBeLessThanOrEqual(interval.upper95)
+      }
+      // Sem jogos a distribuir, o total final é o total do corte.
+      expect(club.pointsStats.median).toBe(club.currentPoints)
+    }
+
+    // A curva continua existindo: cada pontuação final distinta gera linha(s)
+    // com probabilidade finita — a UI não recebe lista vazia para desenhar.
+    expect(result.pointCurve.rows.length).toBeGreaterThan(0)
+    expect(result.pointCurve.inclusiveLibertadores.length).toBeGreaterThan(0)
+    for (const row of result.pointCurve.rows) {
+      expect(Number.isFinite(row.probability)).toBe(true)
+      expect(row.probability).toBeGreaterThanOrEqual(0)
+      expect(row.probability).toBeLessThanOrEqual(1)
+      expect(Number.isFinite(row.lower95)).toBe(true)
+      expect(Number.isFinite(row.upper95)).toBe(true)
+    }
+    for (const outcome of result.pointsAnalysis.distributionByOutcome) {
+      for (const point of outcome.points) {
+        expect(Number.isFinite(point.probability)).toBe(true)
+      }
+    }
   })
 
   it('deriva todas as probabilidades do histograma de posições, sem assar o cenário', () => {

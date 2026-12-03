@@ -217,6 +217,22 @@ intervalo que não foi coletado. `--offline`/`--dry-run` sem `FETCH` preservam a
 cedo; `--today` usa o fim desse dia UTC como "agora" (reprodução determinística).
 Rodar de novo com a captura já fresca volta a sair cedo: nada de commit vazio.
 
+### 3.1. Temporada encerrada (pacote 380/0)
+
+- `380` disputados + `0` pendentes é o estado terminal: o calendário CBF não tem
+  mais confronto a incorporar, então a idade do corte deixa de significar atraso.
+- O updater detecta o estado logo depois de ler `src/cbfOfficialSchedule.ts` e
+  `src/currentSeasonResults.ts`, **antes de qualquer fetch**, e sai 0 com
+  `::notice::TEMPORADA_ENCERRADA pacote final 380/380 já publicado; nada a coletar.`
+  Não reescreve `src/sourceMetadata.ts`, `docs/atualizacoes.md`,
+  `public/projecoes.json` nem snapshots: HEAD e árvore ficam idênticos.
+- O cron de 2h continua no `update-data.yml` (a execução terminal é no-op sem
+  rede). Para correção deliberada pós-temporada existe `--force` no CLI e o input
+  booleano `force` do `workflow_dispatch`.
+- `check-data-freshness.mjs` deriva o mesmo estado (`remainingFixtures` vazio e
+  380 resultados): emite `::notice::TEMPORADA_ENCERRADA` e **não** aplica a regra
+  de 168h às fontes secundárias. `--season-complete` força o estado em teste.
+
 ## 4. Invariantes (falha = não publica)
 
 Verificadas por `validateIntegrity` e `validateAdvancedStats`:
@@ -331,8 +347,11 @@ inválido). Sem `--strict` o script é o alarme de sempre: sai 0, escreve
   captura de xG/cartões (`fetchedAt` de `src/advancedStats2026.ts`): com jogo
   encerrado no pacote (`src/currentSeasonResults.ts`), captura acima do limite
   reprova com `::error::SECONDARY_STALE`; sem jogo encerrado (entressafra), a
-  regra não se aplica. `--ignore-secondary` desliga a regra e explica com
-  `::notice::`. Nenhuma das checagens faz rede.
+  regra não se aplica. Com temporada encerrada (380/0, `remainingFixtures`
+  vazio e 380 resultados), a regra é suspensa mesmo com jogo encerrado —
+  `::notice::TEMPORADA_ENCERRADA` explica, e `--season-complete` força o estado
+  em teste. `--ignore-secondary` desliga a regra e explica com `::notice::`.
+  Nenhuma das checagens faz rede.
 - Em falha, abre/comenta/reabre a issue `[alarme] Pacote de dados defasado`
   **após 2 falhas consecutivas** (contadas por `gh run list`); se `gh` não
   listar os runs, abre assim mesmo (lado ruidoso). Quando volta a passar, comenta

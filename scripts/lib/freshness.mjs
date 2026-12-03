@@ -92,13 +92,16 @@ export function isStale({ cutoffUtc, now = new Date(), maxAgeHours = 24 } = {}) 
  * não existe partida para o xG/cartões cobrirem, então a resposta é `false`
  * mesmo com captura antiga. Com jogo encerrado, vale o mesmo limite inclusivo
  * de `isStale`; captura ilegível **lança**, porque tratá-la como fresca é o
- * silêncio que o alarme existe para quebrar.
+ * silêncio que o alarme existe para quebrar. Com `seasonComplete: true`
+ * (pacote 380/380 sem pendentes), a regra não se aplica: não há rodada futura
+ * para a secundária cobrir e a passagem do tempo não é atraso.
  *
  * @param {{
  *   fetchedAt: string | number | Date,
  *   now?: string | number | Date,
  *   maxAgeHours?: number,
  *   finishedMatches?: number,
+ *   seasonComplete?: boolean,
  * }} input
  * @returns {boolean}
  */
@@ -107,7 +110,14 @@ export function isSecondaryStale({
   now = new Date(),
   maxAgeHours = DEFAULT_SECONDARY_MAX_AGE_HOURS,
   finishedMatches = 0,
+  seasonComplete = false,
 } = {}) {
+  if (typeof seasonComplete !== 'boolean') {
+    throw new Error(`seasonComplete inválido: ${JSON.stringify(seasonComplete)}`)
+  }
+  // Temporada encerrada (380/380, sem pendentes): não existe rodada futura para
+  // a secundária cobrir. A idade da captura deixa de ser atraso — é estado final.
+  if (seasonComplete) return false
   if (!Number.isInteger(finishedMatches) || finishedMatches < 0) {
     throw new Error(`finishedMatches inválido: ${JSON.stringify(finishedMatches)}`)
   }

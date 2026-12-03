@@ -7,6 +7,8 @@ import { LEGACY_LIBERTADORES_SCENARIO, ZONES, SIMULATION_SEED, resolveLibertador
 import { runScenarioProjection, type ProjectionResult, type UserScore } from './projection'
 import { GearIcon, DiceIcon, TargetIcon, BoltIcon, HomeIcon, BurstIcon, ShieldIcon, ScalesIcon, FireIcon, InfoIcon } from './icons'
 import { groupPendingRounds, type RoundGroup } from './roundGroups'
+import { EmptyState } from './EmptyState'
+import { seasonFacts } from './seasonFacts'
 
 export type GoalProfile = 'tight' | 'balanced' | 'elastic' | 'goleada'
 
@@ -39,13 +41,19 @@ function ProfileGlyph({ profile }: { profile: GoalProfile }): JSX.Element {
   return <Icon className="inline-icon" />
 }
 
-const pendingRounds = (): RoundGroup<RemainingFixture>[] => groupPendingRounds(remainingFixtures)
+const pendingRounds = (fixtures: readonly RemainingFixture[]): RoundGroup<RemainingFixture>[] => groupPendingRounds(fixtures)
 
 const percent = new Intl.NumberFormat('pt-BR', { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 })
 const signedPercent = new Intl.NumberFormat('pt-BR', { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1, signDisplay: 'always' })
 
-export function MatchSimulator({ result }: { result?: ProjectionResult | null }): JSX.Element {
-  const rounds = useMemo(pendingRounds, [])
+export interface MatchSimulatorProps {
+  result?: ProjectionResult | null
+  /** Partidas pendentes; default: pacote vigente (vazio com a temporada encerrada). */
+  fixtures?: readonly RemainingFixture[]
+}
+
+export function MatchSimulator({ result, fixtures = remainingFixtures }: MatchSimulatorProps = {}): JSX.Element {
+  const rounds = useMemo(() => pendingRounds(fixtures), [fixtures])
   const [selectedRound, setSelectedRound] = useState(rounds[0]?.round ?? '')
   const [goalProfile, setGoalProfile] = useState<GoalProfile>('elastic')
   const [picks, setPicks] = useState<Map<string, UserScore>>(() => new Map())
@@ -193,8 +201,8 @@ export function MatchSimulator({ result }: { result?: ProjectionResult | null })
 
   // Executa o motor Monte Carlo determinístico com os placares do usuário
   const scenarioProbabilities = useMemo(() => {
-    return runScenarioProjection(picks, 2000, SIMULATION_SEED)
-  }, [picks])
+    return runScenarioProjection(picks, 2000, SIMULATION_SEED, fixtures)
+  }, [picks, fixtures])
 
   // Classificação ordenada pelos critérios do Brasileirão com os jogos simulados
   const simulatedTable = useMemo(() => {
@@ -237,6 +245,26 @@ export function MatchSimulator({ result }: { result?: ProjectionResult | null })
   }, [simulatedTable, result])
 
   const totalPicksCount = picks.size
+
+  // Temporada encerrada: sem rodada pendente não há cenário a montar, e os
+  // controles de rodada/perfil só prometeriam uma interação vazia.
+  if (!group) {
+    return (
+      <section className="sim-panel panel" aria-labelledby="simulator-title">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow eyebrow-dark">LABORATÓRIO DE CENÁRIOS & PLACARES</p>
+            <h2 id="simulator-title">Simulador Interativo do Brasileirão</h2>
+          </div>
+          <span className="section-index">SIM <span>/ MONTE CARLO</span></span>
+        </div>
+        <EmptyState
+          title="Temporada encerrada"
+          description={`Todos os ${seasonFacts.scheduledCount} jogos do calendário foram disputados — não há rodada pendente para simular.`}
+        />
+      </section>
+    )
+  }
 
   return (
     <section className="sim-panel panel" aria-labelledby="simulator-title">

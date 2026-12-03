@@ -26,7 +26,8 @@ import * as projection from '../src/projection.ts'
 import * as projectionDerived from '../src/projectionDerived.ts'
 import * as inputHash from '../src/projectionInputHash.ts'
 import { ADVANCED_STATS_SOURCE } from '../src/advancedStats2026.ts'
-import { currentClubs, remainingFixtures } from '../src/projectionData.ts'
+import { currentClubs } from '../src/projectionData.ts'
+import { pendingFixturesFromSchedule } from '../src/fixtureSamples.ts'
 import * as metadata from '../src/sourceMetadata.ts'
 
 const SIMULATIONS = 200
@@ -224,11 +225,14 @@ describe('parseGenerateArgs', () => {
 })
 
 describe('computeProjectionInputHash', () => {
+  // Amostra sintética: com a temporada encerrada o pacote tem 0 pendentes, e
+  // `slice(0, -1)` sobre lista vazia não provaria mudança nenhuma.
+  const pendingFixtures = pendingFixturesFromSchedule(4)
   const base = () => ({
     cutoffUtc: metadata.ANALYTICAL_CUTOFF_UTC,
     playedMatches: 7,
     clubs: currentClubs,
-    fixtures: remainingFixtures,
+    fixtures: pendingFixtures,
     advancedStats: {
       fetchedAt: ADVANCED_STATS_SOURCE.fetchedAt,
       matches: ADVANCED_STATS_SOURCE.coverage.matches,
@@ -239,7 +243,7 @@ describe('computeProjectionInputHash', () => {
   it('é estável entre chamadas e não depende da ordem dos insumos', () => {
     expect(inputHash.computeProjectionInputHash()).toBe(inputHash.computeProjectionInputHash())
     expect(inputHash.hashProjectionInputs(base())).toBe(inputHash.hashProjectionInputs(base()))
-    const reordered = { ...base(), clubs: [...currentClubs].reverse(), fixtures: [...remainingFixtures].reverse() }
+    const reordered = { ...base(), clubs: [...currentClubs].reverse(), fixtures: [...pendingFixtures].reverse() }
     expect(inputHash.hashProjectionInputs(reordered)).toBe(inputHash.hashProjectionInputs(base()))
   })
 
@@ -262,11 +266,11 @@ describe('computeProjectionInputHash', () => {
   })
 
   it('muda quando uma partida pendente entra ou sai da lista', () => {
-    const fewer = { ...base(), fixtures: remainingFixtures.slice(0, -1) }
+    const fewer = { ...base(), fixtures: pendingFixtures.slice(0, -1) }
     expect(inputHash.hashProjectionInputs(fewer)).not.toBe(inputHash.hashProjectionInputs(base()))
     const extra = {
       ...base(),
-      fixtures: [...remainingFixtures, { round: '99', home: 'flamengo', away: 'palmeiras' }],
+      fixtures: [...pendingFixtures, { round: '99', home: 'flamengo', away: 'palmeiras', cbfRef: '999' }],
     }
     expect(inputHash.hashProjectionInputs(extra)).not.toBe(inputHash.hashProjectionInputs(base()))
   })

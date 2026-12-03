@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
 import { renderWithRouter } from './test-utils'
 import { currentClubs } from './projectionData'
-import { cutoffLabel, cutoffSummaryLine, scorersCaptureLabel, scorersCaptureRelation, scorersCoverageNote, cbfArchiveProvenance } from './seasonFacts'
+import { cutoffLabel, scorersCaptureLabel, scorersCaptureRelation, scorersCoverageNote, cbfArchiveProvenance, deriveFreshnessState, seasonFacts, sourceStripCopy, updateClock } from './seasonFacts'
 import { scorers, SCORERS_SOURCE } from './data'
 import { scorers2026 } from './scorers2026'
 import { CURRENT_SEASON_SOURCE, currentSeasonResults } from './currentSeasonResults'
@@ -13,6 +13,19 @@ import { cbfOfficialSchedule } from './cbfOfficialSchedule'
 /** Escapa um literal do pacote para uso em RegExp (o teste não crava o texto). */
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
+
+/** Copy esperada da faixa de fonte, derivada do estado real do pacote. */
+function expectedSourceCopy() {
+  const daysSinceCutoff = updateClock.daysSinceCutoff
+  return sourceStripCopy({
+    freshness: deriveFreshnessState({ seasonState: seasonFacts.seasonState, daysSinceCutoff }),
+    cutoffLabel,
+    lastMatchLabel: seasonFacts.lastMatchLabel,
+    playedCount: seasonFacts.playedCount,
+    scheduledCount: seasonFacts.scheduledCount,
+    daysSinceCutoff,
+  })
 }
 
 /**
@@ -238,7 +251,17 @@ describe('painel do Brasileirão 2026', () => {
     expect(within(kpis).getByText(`Pontos do líder · ${currentClubs[0]!.club}`)).toBeInTheDocument()
     expect(within(kpis).getByText('Jogos disputados no corte')).toBeInTheDocument()
     expect(within(kpis).getByText('Vagas de Libertadores (1º–6º)')).toBeInTheDocument()
-    expect(within(kpis).getByText('Jogos restantes · rodadas + adiados')).toBeInTheDocument()
+    // No estado terminal o card deixa de anunciar "0 jogos restantes" (leitura
+    // alarmante) e passa a confirmar o encerramento com o total disputado.
+    const remainingKpiLabel = seasonFacts.seasonState === 'complete'
+      ? 'Temporada encerrada'
+      : 'Jogos restantes · rodadas + adiados'
+    expect(within(kpis).getByText(remainingKpiLabel)).toBeInTheDocument()
+    if (seasonFacts.seasonState === 'complete') {
+      const terminalKpi = within(kpis).getByText(remainingKpiLabel).closest('.kpi-card')
+      expect(terminalKpi).not.toBeNull()
+      expect(terminalKpi).toHaveTextContent(`${seasonFacts.playedCount}/${seasonFacts.scheduledCount}`)
+    }
     const zoneLegend = screen.getByRole('group', { name: 'Legenda de zonas da classificação' })
     const scenarioNote = screen.getByText(/Linha da Libertadores: 1º–6º \(1º–4º direto; 5º–6º na pré\).*Sul-Americana 7º–12º/)
     expect(scenarioNote).toBeVisible()
@@ -289,25 +312,49 @@ describe('painel do Brasileirão 2026', () => {
       String(club.played),
     ]))
     const sourceSummary = screen.getByRole('region', { name: 'Fonte e horário dos dados' })
-    expect(within(sourceSummary).getByText(cutoffSummaryLine)).toBeInTheDocument()
+    expect(within(sourceSummary).getByText(expectedSourceCopy().cutoffLine)).toBeInTheDocument()
     expect(screen.getByText(new RegExp(`Corte analítico dos resultados: ${cutoffLabel}`))).toBeInTheDocument()
     expect(screen.getByText(new RegExp(`não uma classificação CBF oficial; ${escapeRegExp(cbfArchiveProvenance)}`))).toBeInTheDocument()
     expect(screen.queryByText(/snapshot CBF de 04\/11\/2026 às 13:00/)).not.toBeInTheDocument()
   })
 
-  it('identifica os dados como snapshot estático sem atualização ao vivo', () => {
+  it('identifica o estado real do pacote em vez de cravar a copy de temporada em andamento', () => {
     renderWithRouter(<App />)
 
     const sourceSummary = screen.getByRole('region', { name: 'Fonte e horário dos dados' })
-    expect(within(sourceSummary).getByText('Snapshot automático')).toBeInTheDocument()
-    expect(within(sourceSummary).getByText('Sem placares ao vivo — atualização automática a cada 2 horas.')).toBeInTheDocument()
+    const daysSinceCutoff = updateClock.daysSinceCutoff
+    const copy = sourceStripCopy({
+      freshness: deriveFreshnessState({ seasonState: seasonFacts.seasonState, daysSinceCutoff }),
+      cutoffLabel,
+      lastMatchLabel: seasonFacts.lastMatchLabel,
+      playedCount: seasonFacts.playedCount,
+      scheduledCount: seasonFacts.scheduledCount,
+      daysSinceCutoff,
+    })
+
+    expect(within(sourceSummary).getByText(copy.badge)).toBeInTheDocument()
+    expect(within(sourceSummary).getByText(copy.headline)).toBeInTheDocument()
+    expect(within(sourceSummary).getByText(copy.cutoffLine)).toBeInTheDocument()
+    expect(within(sourceSummary).getByText(copy.freshnessLabel)).toBeInTheDocument()
+    expect(within(sourceSummary).getByText(copy.freshnessValue)).toBeInTheDocument()
+    expect(within(sourceSummary).getByText(copy.nextLabel)).toBeInTheDocument()
+    expect(within(sourceSummary).getByText(copy.nextValue)).toBeInTheDocument()
+
+    // O pacote terminal da worktree (380/0) não pode anunciar próxima coleta
+    // nem sugerir cobertura na data de geração do pacote.
+    if (seasonFacts.seasonState === 'complete') {
+      const cutoffDay = cutoffLabel.split(' · ')[0]!
+      expect(within(sourceSummary).getByText(/Pacote gerado em/)).toBeInTheDocument()
+      expect(within(sourceSummary).queryByText(new RegExp(`até ${escapeRegExp(cutoffDay)}`))).not.toBeInTheDocument()
+      expect(within(sourceSummary).queryByText(/2 horas/)).not.toBeInTheDocument()
+    }
   })
 
   it('distingue o corte analítico da captura sem cobertura temporal comprovada da artilharia', () => {
     renderWithRouter(<App />)
 
     const sourceSummary = screen.getByRole('region', { name: 'Fonte e horário dos dados' })
-    expect(within(sourceSummary).getByText(cutoffSummaryLine)).toBeInTheDocument()
+    expect(within(sourceSummary).getByText(expectedSourceCopy().cutoffLine)).toBeInTheDocument()
     expect(screen.getByText(new RegExp(`captura ${scorersCaptureLabel} · ${scorersCaptureRelation}; ${scorersCoverageNote}`))).toBeInTheDocument()
   })
 

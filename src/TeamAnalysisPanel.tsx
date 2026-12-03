@@ -1,5 +1,5 @@
 import { useMemo, useState, type JSX } from 'react'
-import { currentClubs, remainingFixtures } from './projectionData'
+import { currentClubs, remainingFixtures, type RemainingFixture } from './projectionData'
 import { getCurrentVenueStats } from './seasonStats'
 import { Crest } from './Crest'
 import { HomeIcon, AwayIcon, CalendarIcon } from './icons'
@@ -10,6 +10,7 @@ import { SIMULATIONS_LOADING, SIMULATIONS_UNAVAILABLE } from './AsyncStatus'
 import { VenueStatsCard } from './FixtureCalendar'
 import { ZONES } from './projectionConfig'
 import { seasonFacts } from './seasonFacts'
+import { EmptyState } from './EmptyState'
 
 /**
  * Análise de um clube: forma recente, sequência vigente, casa/fora, projeção
@@ -129,12 +130,27 @@ function FinalProjection({ clubId, clubName }: { clubId: string; clubName: strin
   )
 }
 
-function FutureFixtures({ clubId, clubName }: { clubId: string; clubName: string }): JSX.Element {
-  const fixtures = useMemo(() => remainingFixtures.filter((fixture) => fixture.home === clubId || fixture.away === clubId), [clubId])
+function FutureFixtures({ clubId, clubName, fixtures: pendingFixtures }: { clubId: string; clubName: string; fixtures: readonly RemainingFixture[] }): JSX.Element {
+  const fixtures = useMemo(
+    () => pendingFixtures.filter((fixture) => fixture.home === clubId || fixture.away === clubId),
+    [pendingFixtures, clubId],
+  )
   const names = useMemo(() => new Map(currentClubs.map(({ id, club }) => [id, club])), [])
+
+  // Temporada encerrada: "0 jogos restantes" com lista vazia só promete uma
+  // seção que não existe; o estado terminal é declarado como tal.
+  if (fixtures.length === 0) {
+    return (
+      <EmptyState
+        title="Temporada encerrada"
+        description={`Todos os ${seasonFacts.scheduledCount} jogos do calendário foram disputados — não há jogo restante para ${clubName}.`}
+      />
+    )
+  }
+
   return (
     <div className="team-kpi team-kpi--wide">
-      <strong><CalendarIcon /> {fixtures.length} jogos restantes</strong>
+      <strong><CalendarIcon /> {fixtures.length} {fixtures.length === 1 ? 'jogo restante' : 'jogos restantes'}</strong>
       <span>Calendário de {clubName} ({ZONES.libertadores.from}º–{ZONES.relegation.to}º decidem as vagas)</span>
       <ul className="team-future">
         {fixtures.map((fixture) => {
@@ -155,7 +171,12 @@ function FutureFixtures({ clubId, clubName }: { clubId: string; clubName: string
   )
 }
 
-export function TeamAnalysisPanel(): JSX.Element {
+export interface TeamAnalysisPanelProps {
+  /** Partidas pendentes; default: pacote vigente (vazio com a temporada encerrada). */
+  fixtures?: readonly RemainingFixture[]
+}
+
+export function TeamAnalysisPanel({ fixtures = remainingFixtures }: TeamAnalysisPanelProps = {}): JSX.Element {
   const [clubId, setClubId] = useState('gremio')
   const club = currentClubs.find((entry) => entry.id === clubId) ?? currentClubs[0]!
   const extremes = useMemo(() => attackDefenseLeaders(), [])
@@ -189,7 +210,7 @@ export function TeamAnalysisPanel(): JSX.Element {
         <StreakCard clubId={club.id} clubName={club.club} />
         <FinalProjection clubId={club.id} clubName={club.club} />
         <VenuePair clubId={club.id} />
-        <FutureFixtures clubId={club.id} clubName={club.club} />
+        <FutureFixtures clubId={club.id} clubName={club.club} fixtures={fixtures} />
       </div>
       <p className="table-note">Projeções condicionais ao corte e às vagas geradas pela tabela; o retrospecto e a forma são histórico, não previsão.</p>
     </section>
