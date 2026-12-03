@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState, type JSX, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type JSX, type ReactNode } from 'react'
 import { deriveProjectionResult, type RawProjectionResult } from './projectionDerived'
 import {
   DEV_SIMULATION_COUNT,
@@ -14,10 +14,19 @@ export type ProjectionStatus = 'loading' | 'ready' | 'error'
 
 /**
  * Por que o worker falhou: `timeout` quando ele nunca respondeu dentro do
- * orçamento, `error` quando falhou ao iniciar ou emitiu erro/`messageerror`.
- * A UI usa isso para escolher a explicação — as duas oferecem `retry`.
+ * orçamento, `error` quando falhou ao iniciar ou emitiu erro/`messageerror`,
+ * `snapshot` quando a rota só aceita o artefato publicado e ele não pôde ser
+ * adotado (worker deliberadamente não iniciado).
  */
-export type ProjectionErrorReason = 'timeout' | 'error'
+export type ProjectionErrorReason = 'timeout' | 'error' | 'snapshot'
+
+/**
+ * `full` tenta cache → artefato publicado → worker. `snapshot` (Jogos) para no
+ * artefato: a rota consome projeção, mas não paga as 500 mil simulações do
+ * worker — sem artefato válido ela declara `errorReason: 'snapshot'` em vez de
+ * recalcular em segundo plano.
+ */
+export type ProjectionLoadMode = 'full' | 'snapshot'
 
 /**
  * De onde veio o resultado exibido: artefato publicado pelo pipeline
@@ -65,6 +74,10 @@ interface ProjectionContextValue {
   source: ProjectionSource | null
   /** Carimbo do pacote embutido no artefato publicado, quando `source === 'snapshot'`. */
   snapshotGeneratedAt: string | null
+  /** `false` enquanto o provider está adiado (`enabled={false}`) — nada foi carregado. */
+  active: boolean
+  /** Modo de carga vigente: `snapshot` nunca inicia o worker. */
+  mode: ProjectionLoadMode
 }
 
 const ProjectionContext = createContext<ProjectionContextValue | null>(null)
@@ -88,10 +101,12 @@ function warnSnapshotIgnored(reason: string): void {
 }
 
 /**
- * Um único Web Worker de projeção compartilhado pelas abas Projeções e
- * Metodologia & Validação — as simulações rodam uma vez, não duas. `enabled`
- * adia a criação do worker até a primeira aba que consome a projeção abrir;
- * depois disso o worker permanece (o resultado é compartilhado).
+ * Um único Web Worker de projeção compartilhado pelas rotas Projeções e
+ * Metodologia — as simulações rodam uma vez, não duas. `enabled` adia a
+ * criação do worker até a primeira rota que consome a projeção abrir; depois
+ * disso o worker permanece (o resultado é compartilhado). Jogos também
+ * consome a projeção (TeamAnalysisPanel), mas em `mode="snapshot"`: adota o
+ * artefato publicado e nunca inicia as 500 mil simulações.
  *
  * Caminho rápido: `public/projecoes.json` já traz o resultado bruto da mesma
  * `runProjectionRaw()`. Quando o artefato é válido **e** o `inputHash` bate com
@@ -117,7 +132,7 @@ function warnSnapshotIgnored(reason: string): void {
  * silêncio em erro com `retry`; erros preservam o último `rawResult` bom, então
  * a UI degrada em vez de apagar as tabelas.
  */
-export function ProjectionProvider({ children, enabled = true }: { children: ReactNode; enabled?: boolean }): JSX.Element {
+export function ProjectionProvider({ children, enabled = true, mode = 'full' }: { children: ReactNode; enabled?: boolean; mode?: ProjectionLoadMode }): JSX.Element {
   const [rawResult, setRawResult] = useState<RawProjectionResult | null>(null)
   const [status, setStatus] = useState<ProjectionStatus>('loading')
   const [errorReason, setErrorReason] = useState<ProjectionErrorReason | null>(null)
@@ -126,6 +141,12 @@ export function ProjectionProvider({ children, enabled = true }: { children: Rea
   const [scenario, setScenario] = useState<LibertadoresScenario>(CURRENT_LIBERTADORES_SCENARIO)
   const [source, setSource] = useState<ProjectionSource | null>(null)
   const [snapshotGeneratedAt, setSnapshotGeneratedAt] = useState<string | null>(null)
+  /**
+   * Espelho síncrono do resultado adotado. A troca de rota pode mudar o
+   * `mode` (Jogos ↔ Projeções) sem invalidar o resultado já pronto — o efeito
+   * consulta este ref e não refaz cache/fetch/worker à toa.
+   */
+  const rawResultRef = useRef<RawProjectionResult | null>(null)
 
   useEffect(() => {
     if (enabled && !started) setStarted(true)
@@ -133,6 +154,7 @@ export function ProjectionProvider({ children, enabled = true }: { children: Rea
 
   useEffect(() => {
     if (!started) return
+    if (retryCount === 0 && rawResultRef.current !== null) return
     let settled = false
     // O efeito morreu (retry ou unmount): nada do que estava em voo pode
     // escrever estado — inclusive a revalidação em segundo plano.
@@ -160,6 +182,7 @@ export function ProjectionProvider({ children, enabled = true }: { children: Rea
 
     const adoptSnapshot = (snapshot: ProjectionsSnapshot): void => {
       settled = true
+      rawResultRef.current = snapshot.raw
       setRawResult(snapshot.raw)
       setErrorReason(null)
       setSource('snapshot')
@@ -189,6 +212,7 @@ export function ProjectionProvider({ children, enabled = true }: { children: Rea
         if (settled) return
         settled = true
         clearWatchdog()
+        rawResultRef.current = event.data
         setRawResult(event.data)
         setErrorReason(null)
         setSource('worker')
@@ -221,6 +245,7 @@ export function ProjectionProvider({ children, enabled = true }: { children: Rea
         if (cancelled) return
         if (snapshot.inputHash !== computeProjectionInputHash()) return
         if (snapshot.generatedAt === adoptedGeneratedAt) return
+        rawResultRef.current = snapshot.raw
         setRawResult(snapshot.raw)
         setSnapshotGeneratedAt(snapshot.generatedAt)
         writeCachedSnapshot(value)
@@ -292,6 +317,10 @@ export function ProjectionProvider({ children, enabled = true }: { children: Rea
       if (adopted && adoptedDocument !== null) {
         adoptSnapshot(adopted)
         writeCachedSnapshot(adoptedDocument)
+      } else if (mode === 'snapshot') {
+        // Rota que não deve pagar o Monte Carlo: declara a indisponibilidade
+        // do artefato em vez de iniciar o worker.
+        fail('snapshot')
       } else {
         startWorker()
       }
@@ -304,6 +333,7 @@ export function ProjectionProvider({ children, enabled = true }: { children: Rea
     }
 
     if (retryCount === 0) void bootstrap()
+    else if (mode === 'snapshot') void loadSnapshot()
     else startWorker()
 
     return () => {
@@ -314,7 +344,7 @@ export function ProjectionProvider({ children, enabled = true }: { children: Rea
       if (worker && messageErrorListener) worker.removeEventListener('messageerror', messageErrorListener)
       worker?.terminate()
     }
-  }, [started, retryCount])
+  }, [started, retryCount, mode])
 
   const result = useMemo(
     () => (rawResult ? deriveProjectionResult(rawResult, scenario) : null),
@@ -331,6 +361,8 @@ export function ProjectionProvider({ children, enabled = true }: { children: Rea
     availableLines: LIBERTADORES_LINES,
     source,
     snapshotGeneratedAt,
+    active: started,
+    mode,
   }
   return <ProjectionContext.Provider value={value}>{children}</ProjectionContext.Provider>
 }

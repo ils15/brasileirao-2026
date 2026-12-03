@@ -1108,6 +1108,16 @@ th.numeric .sort-button { justify-content: flex-end; }
   .source-strip-right { justify-content: flex-start; }
 }
 
+/* Faixa de fonte no mobile: o relógio não pode manter o `nowrap` do desktop —
+   a copy terminal ("sem novas coletas até a próxima temporada") é mais larga
+   que a coluna e vazava a viewport. Quebra e encolhe em vez de cortar. */
+@media (max-width: 767px) {
+  .source-strip-right { width: 100%; min-width: 0; }
+  .update-clock { flex-wrap: wrap; gap: 8px 16px; min-width: 0; }
+  .update-clock > div { min-width: 0; }
+  .update-clock span { white-space: normal; overflow-wrap: anywhere; }
+}
+
 /* Probabilidades e pontos esperados por jogo restante */
 .fixture-probs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 7px; }
 .fixture-prob { display: inline-block; padding: 3px 8px; border-radius: 3px; font: 600 12px var(--mono); }

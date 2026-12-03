@@ -343,6 +343,39 @@ describe('ProjectionProvider', () => {
     expect(result.current.source).toBe('worker')
   })
 
+  it('modo snapshot adota o artefato publicado sem criar worker', async () => {
+    stubSnapshot(snapshotDocument())
+    const { result } = renderHook(() => useProjection(), {
+      wrapper: ({ children }) => <ProjectionProvider mode="snapshot">{children}</ProjectionProvider>,
+    })
+    await flushFastPath()
+
+    expect(FakeWorker.instances).toHaveLength(0)
+    expect(result.current.status).toBe('ready')
+    expect(result.current.source).toBe('snapshot')
+    expect(result.current.active).toBe(true)
+    expect(result.current.mode).toBe('snapshot')
+  })
+
+  it('modo snapshot declara indisponibilidade sem iniciar o Monte Carlo', async () => {
+    const fetchMock = stubSnapshotUnavailable()
+    const { result } = renderHook(() => useProjection(), {
+      wrapper: ({ children }) => <ProjectionProvider mode="snapshot">{children}</ProjectionProvider>,
+    })
+    await flushFastPath()
+
+    expect(FakeWorker.instances).toHaveLength(0)
+    expect(result.current.status).toBe('error')
+    expect(result.current.errorReason).toBe('snapshot')
+
+    act(() => result.current.retry())
+    await flushFastPath()
+
+    // Retry no modo snapshot refaz o fetch; nunca promove a worker.
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+    expect(FakeWorker.instances).toHaveLength(0)
+  })
+
   it('cai no worker quando a versão do schema é desconhecida', async () => {
     stubSnapshot({ ...snapshotDocument(), schemaVersion: 1 })
     renderHook(() => useProjection(), { wrapper })

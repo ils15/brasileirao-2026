@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { NextRoundPanel } from './NextRoundPanel'
 import { HeadToHeadPanel } from './HeadToHeadPanel'
 import { TeamAnalysisPanel } from './TeamAnalysisPanel'
@@ -10,6 +10,9 @@ import { matchProbabilities } from './matchProbabilities'
 import { getHeadToHeadSummary } from './seasonStats'
 import { twoRoundPendingFixtures } from './fixtureSamples'
 import { seasonFacts } from './seasonFacts'
+import { snapshotDocument } from './projectionsSnapshotFixture'
+
+afterEach(() => vi.unstubAllGlobals())
 
 describe('painel da próxima rodada', () => {
   it('abre na menor rodada pendente com λ e probabilidades por jogo', () => {
@@ -197,12 +200,19 @@ describe('análise por clube', () => {
     expect(screen.getByText(`${flamengo.position}º · ${flamengo.points} pts`)).toBeInTheDocument()
   })
 
-  it('com o calendário completo troca o KPI de jogos restantes por temporada encerrada', async () => {
-    render(<ProjectionProvider><TeamAnalysisPanel fixtures={[]} /></ProjectionProvider>)
+  it('com o calendário completo troca o KPI de jogos restantes por temporada encerrada', () => {
+    render(<ProjectionProvider enabled={false}><TeamAnalysisPanel fixtures={[]} /></ProjectionProvider>)
 
-    // Sem Worker no jsdom a projeção falha depois do fetch: espera o alerta
-    // para que o único `role="status"` restante seja o estado vazio.
-    await screen.findByRole('alert')
+    // Terminal sem worker: o destino é a posição final do pacote, não uma
+    // distribuição simulada — nada de `Carregando simulações…` eterno.
+    expect(screen.queryByText('Carregando simulações…')).not.toBeInTheDocument()
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    const gremio = currentClubs.find(({ id }) => id === 'gremio')!
+    const finalCard = screen.getByText(/posição final/).closest('.team-kpi')
+    expect(finalCard).not.toBeNull()
+    expect(finalCard).toHaveTextContent(`${gremio.position}º · ${gremio.points} pts`)
+    expect(finalCard).toHaveTextContent(`campanha final de Grêmio em ${gremio.played} jogos`)
+
     const status = screen.getByRole('status')
     expect(status).toHaveTextContent('Temporada encerrada')
     expect(status).toHaveTextContent(
@@ -210,5 +220,34 @@ describe('análise por clube', () => {
     )
     expect(screen.queryByText(/Calendário de Grêmio/)).not.toBeInTheDocument()
     expect(screen.queryByText(/\d+ jogos? restantes?/)).not.toBeInTheDocument()
+  })
+
+  it('não anuncia carregamento eterno quando o provider está adiado', () => {
+    render(<ProjectionProvider enabled={false}><TeamAnalysisPanel fixtures={twoRoundPendingFixtures} /></ProjectionProvider>)
+
+    // Rota fora do gate de projeções: estado explícito, nunca `loading` órfão.
+    expect(screen.queryByText('Carregando simulações…')).not.toBeInTheDocument()
+    expect(screen.getByText('Projeções sob demanda')).toBeInTheDocument()
+    expect(screen.getByText(/sem executar as simulações nesta rota/)).toBeInTheDocument()
+  })
+
+  it('com o provider ativo em modo snapshot mostra a distribuição sem worker', async () => {
+    const fetchMock = vi.fn(async () => ({
+      ok: true,
+      status: 200,
+      json: async () => snapshotDocument(),
+    }))
+    vi.stubGlobal('fetch', fetchMock)
+    render(
+      <ProjectionProvider mode="snapshot">
+        <TeamAnalysisPanel fixtures={twoRoundPendingFixtures} />
+      </ProjectionProvider>,
+    )
+
+    // Estado 370/10 (fixtures pendentes): o artefato publicado basta — o painel
+    // sai de `loading` e exibe os destinos sem instanciar worker.
+    expect(await screen.findByText(/Destinos de Grêmio nas 40 simulações/)).toBeInTheDocument()
+    expect(screen.queryByText('Carregando simulações…')).not.toBeInTheDocument()
+    expect(fetchMock).toHaveBeenCalledOnce()
   })
 })

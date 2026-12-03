@@ -212,7 +212,11 @@ function App(): JSX.Element {
   const markRouteReady = useCallback((route: RouteId) => {
     setReadyRoutes((current) => (current.has(route) ? current : new Set(current).add(route)))
   }, [])
-  const projectionRoutesActive = activeRoute === 'projecoes' || activeRoute === 'metodologia'
+  // Toda rota com componente que consome projeção ativa o provider. Jogos
+  // consome (TeamAnalysisPanel), mas não deve pagar o Monte Carlo: a rota
+  // roda em `snapshot`, que só adota o artefato publicado/cache.
+  const projectionRoutesActive = activeRoute === 'projecoes' || activeRoute === 'metodologia' || activeRoute === 'jogos'
+  const projectionLoadMode = activeRoute === 'jogos' ? 'snapshot' : 'full'
   // A borda lê o relógio uma vez; a copy é pura e recebe o valor pronto.
   const daysSinceCutoff = updateClock.daysSinceCutoff
   const sourceCopy = sourceStripCopy({
@@ -231,7 +235,7 @@ function App(): JSX.Element {
       <MobileNav />
 
       <main id="conteudo">
-        <ProjectionProvider enabled={projectionRoutesActive}>
+        <ProjectionProvider enabled={projectionRoutesActive} mode={projectionLoadMode}>
         {activeRoute === 'visao-geral' && <HeroSection leader={leader} />}
 
         <section className="source-strip" aria-label="Fonte e horário dos dados">

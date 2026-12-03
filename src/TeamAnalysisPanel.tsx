@@ -11,6 +11,7 @@ import { VenueStatsCard } from './FixtureCalendar'
 import { ZONES } from './projectionConfig'
 import { seasonFacts } from './seasonFacts'
 import { EmptyState } from './EmptyState'
+import { getZoneLabel } from './data'
 
 /**
  * Análise de um clube: forma recente, sequência vigente, casa/fora, projeção
@@ -84,17 +85,46 @@ function VenuePair({ clubId }: { clubId: string }): JSX.Element {
   )
 }
 
-function FinalProjection({ clubId, clubName }: { clubId: string; clubName: string }): JSX.Element | null {
-  const { result, status, retry } = useProjection()
+function FinalProjection({ clubId, clubName, seasonOver }: { clubId: string; clubName: string; seasonOver: boolean }): JSX.Element | null {
+  const { result, status, retry, active, errorReason } = useProjection()
   const club = result?.clubProbabilities.find((entry) => entry.id === clubId)
+  // Temporada encerrada: o destino não é mais probabilidade — é a posição
+  // final no pacote. Renderiza sem depender de cache, snapshot ou worker.
+  const final = currentClubs.find((entry) => entry.id === clubId)
+  if (seasonOver && final) {
+    return (
+      <div className="team-kpi team-kpi--wide">
+        <strong>{final.position}º · {final.points} pts <small className="cell-ci">posição final</small></strong>
+        <span>Temporada encerrada — campanha final de {clubName} em {final.played} jogos</span>
+        <div className="projection-zone-strip">
+          <div className="projection-zone-chip"><strong>{final.wins}V · {final.draws}E · {final.losses}D</strong><span>Campanha final</span></div>
+          <div className="projection-zone-chip"><strong>{final.goalsFor}–{final.goalsAgainst}</strong><span>Gols pró e contra</span></div>
+          <div className="projection-zone-chip"><strong>{getZoneLabel(final.position)}</strong><span>Faixa final na tabela</span></div>
+        </div>
+      </div>
+    )
+  }
+  // Provider adiado (rota que não consome simulações): estado explícito é
+  // melhor que um `loading` que ninguém vai resolver.
+  if (!active) {
+    return (
+      <EmptyState
+        title="Projeções sob demanda"
+        description={`Os destinos simulados de ${clubName} carregam em Projeções & Simulador; forma, mando e calendário seguem disponíveis aqui sem executar as simulações nesta rota.`}
+      />
+    )
+  }
   if (!result || !club || status !== 'ready') {
     const failed = status === 'error'
+    const snapshotOnly = errorReason === 'snapshot'
     return (
       <div className="team-kpi team-kpi--wide" role={failed ? 'alert' : 'status'}>
-        <strong>{failed ? 'Projeção indisponível' : SIMULATIONS_LOADING}</strong>
+        <strong>{failed ? (snapshotOnly ? 'Projeção publicada indisponível' : 'Projeção indisponível') : SIMULATIONS_LOADING}</strong>
         <span>
           {failed
-            ? `${SIMULATIONS_UNAVAILABLE} A distribuição de destinos não é substituída por estimativa manual.`
+            ? snapshotOnly
+              ? 'O resultado publicado não pôde ser carregado nesta rota. Abra Projeções & Simulador para recalcular as simulações.'
+              : `${SIMULATIONS_UNAVAILABLE} A distribuição de destinos não é substituída por estimativa manual.`
             : 'A distribuição de destinos aparece quando as simulações concluírem.'}
         </span>
         {failed && <button className="filter-button" type="button" onClick={retry}>Tentar novamente</button>}
@@ -208,7 +238,7 @@ export function TeamAnalysisPanel({ fixtures = remainingFixtures }: TeamAnalysis
         </div>
         <FormStrip clubId={club.id} clubName={club.club} />
         <StreakCard clubId={club.id} clubName={club.club} />
-        <FinalProjection clubId={club.id} clubName={club.club} />
+        <FinalProjection clubId={club.id} clubName={club.club} seasonOver={fixtures.length === 0} />
         <VenuePair clubId={club.id} />
         <FutureFixtures clubId={club.id} clubName={club.club} fixtures={fixtures} />
       </div>
