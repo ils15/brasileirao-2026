@@ -1,0 +1,48 @@
+{
+ "source": "ESPN",
+ "endpoint": "site.api.espn.com/apis/site/v2/sports/soccer/bra.1/summary",
+ "eventId": "401841345",
+ "fetchedAt": "2026-12-03T15:17:03.465Z",
+ "date": "2026-12-03T00:30Z",
+ "status": "post",
+ "home": "remo",
+ "away": "corinthians",
+ "homeGoals": 0,
+ "awayGoals": 3,
+ "goals": [
+  {
+   "athlete": "Matheus Bidu",
+   "club": "corinthians",
+   "minute": "68'",
+   "penalty": false
+  },
+  {
+   "athlete": "Yuri Alberto",
+   "club": "corinthians",
+   "minute": "73'",
+   "penalty": false
+  },
+  {
+   "athlete": "Kaio",
+   "club": "corinthians",
+   "minute": "90'+1'",
+   "penalty": false
+  }
+ ],
+ "ownGoals": [],
+ "cards": [
+  {
+   "athlete": "Leonel Picco",
+   "club": "remo",
+   "type": "yellow",
+   "minute": "75'"
+  },
+  {
+   "athlete": "Zé Ricardo",
+   "club": "remo",
+   "type": "yellow",
+   "minute": "78'"
+  }
+ ],
+ "unresolved": []
+}

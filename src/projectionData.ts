@@ -21,40 +21,29 @@ export interface RemainingFixture {
 }
 
 export const currentClubs: ProjectionClub[] = [
-  { id: 'flamengo', club: 'Flamengo', initials: 'FLA', position: 1, points: 81, played: 37, wins: 24, draws: 9, losses: 4, goalsFor: 76, goalsAgainst: 33 },
-  { id: 'palmeiras', club: 'Palmeiras', initials: 'PAL', position: 2, points: 74, played: 37, wins: 21, draws: 11, losses: 5, goalsFor: 64, goalsAgainst: 29 },
-  { id: 'cruzeiro', club: 'Cruzeiro', initials: 'CRU', position: 3, points: 69, played: 37, wins: 21, draws: 6, losses: 10, goalsFor: 60, goalsAgainst: 50 },
-  { id: 'fluminense', club: 'Fluminense', initials: 'FLU', position: 4, points: 63, played: 37, wins: 18, draws: 9, losses: 10, goalsFor: 57, goalsAgainst: 43 },
-  { id: 'athletico-pr', club: 'Athletico Paranaense', initials: 'CAP', position: 5, points: 57, played: 37, wins: 16, draws: 9, losses: 12, goalsFor: 56, goalsAgainst: 50 },
-  { id: 'bahia', club: 'Bahia', initials: 'BAH', position: 6, points: 57, played: 37, wins: 15, draws: 12, losses: 10, goalsFor: 52, goalsAgainst: 47 },
-  { id: 'santos', club: 'Santos FC', initials: 'SAN', position: 7, points: 53, played: 37, wins: 14, draws: 11, losses: 12, goalsFor: 54, goalsAgainst: 53 },
-  { id: 'atletico-mg', club: 'Atlético Mineiro', initials: 'CAM', position: 8, points: 52, played: 37, wins: 14, draws: 10, losses: 13, goalsFor: 45, goalsAgainst: 43 },
-  { id: 'bragantino', club: 'Red Bull Bragantino', initials: 'RBB', position: 9, points: 50, played: 37, wins: 14, draws: 8, losses: 15, goalsFor: 46, goalsAgainst: 42 },
-  { id: 'vasco', club: 'Vasco da Gama SAF', initials: 'VAS', position: 10, points: 50, played: 37, wins: 14, draws: 8, losses: 15, goalsFor: 49, goalsAgainst: 52 },
-  { id: 'sao-paulo', club: 'São Paulo', initials: 'SAO', position: 11, points: 48, played: 37, wins: 13, draws: 9, losses: 15, goalsFor: 43, goalsAgainst: 42 },
-  { id: 'coritiba', club: 'Coritiba SAF', initials: 'CFC', position: 12, points: 46, played: 37, wins: 12, draws: 10, losses: 15, goalsFor: 43, goalsAgainst: 54 },
-  { id: 'vitoria', club: 'Vitória', initials: 'VIT', position: 13, points: 44, played: 37, wins: 12, draws: 8, losses: 17, goalsFor: 44, goalsAgainst: 57 },
-  { id: 'corinthians', club: 'Corinthians', initials: 'COR', position: 14, points: 44, played: 37, wins: 11, draws: 11, losses: 15, goalsFor: 44, goalsAgainst: 44 },
-  { id: 'mirassol', club: 'Mirassol', initials: 'MIR', position: 15, points: 44, played: 37, wins: 11, draws: 11, losses: 15, goalsFor: 42, goalsAgainst: 49 },
-  { id: 'botafogo', club: 'Botafogo', initials: 'BOT', position: 16, points: 43, played: 37, wins: 11, draws: 10, losses: 16, goalsFor: 48, goalsAgainst: 60 },
-  { id: 'internacional', club: 'Internacional', initials: 'INT', position: 17, points: 41, played: 37, wins: 10, draws: 11, losses: 16, goalsFor: 42, goalsAgainst: 49 },
-  { id: 'gremio', club: 'Grêmio', initials: 'GRE', position: 18, points: 41, played: 37, wins: 10, draws: 11, losses: 16, goalsFor: 41, goalsAgainst: 50 },
-  { id: 'remo', club: 'Remo', initials: 'REM', position: 19, points: 32, played: 37, wins: 7, draws: 11, losses: 19, goalsFor: 42, goalsAgainst: 64 },
-  { id: 'chapecoense', club: 'Chapecoense', initials: 'CHA', position: 20, points: 24, played: 37, wins: 5, draws: 9, losses: 23, goalsFor: 37, goalsAgainst: 74 },
+  { id: 'flamengo', club: 'Flamengo', initials: 'FLA', position: 1, points: 82, played: 38, wins: 24, draws: 10, losses: 4, goalsFor: 76, goalsAgainst: 33 },
+  { id: 'palmeiras', club: 'Palmeiras', initials: 'PAL', position: 2, points: 75, played: 38, wins: 21, draws: 12, losses: 5, goalsFor: 65, goalsAgainst: 30 },
+  { id: 'cruzeiro', club: 'Cruzeiro', initials: 'CRU', position: 3, points: 72, played: 38, wins: 22, draws: 6, losses: 10, goalsFor: 63, goalsAgainst: 52 },
+  { id: 'fluminense', club: 'Fluminense', initials: 'FLU', position: 4, points: 63, played: 38, wins: 18, draws: 9, losses: 11, goalsFor: 58, goalsAgainst: 45 },
+  { id: 'bahia', club: 'Bahia', initials: 'BAH', position: 5, points: 60, played: 38, wins: 16, draws: 12, losses: 10, goalsFor: 54, goalsAgainst: 48 },
+  { id: 'athletico-pr', club: 'Athletico Paranaense', initials: 'CAP', position: 6, points: 58, played: 38, wins: 16, draws: 10, losses: 12, goalsFor: 57, goalsAgainst: 51 },
+  { id: 'santos', club: 'Santos FC', initials: 'SAN', position: 7, points: 56, played: 38, wins: 15, draws: 11, losses: 12, goalsFor: 58, goalsAgainst: 53 },
+  { id: 'bragantino', club: 'Red Bull Bragantino', initials: 'RBB', position: 8, points: 53, played: 38, wins: 15, draws: 8, losses: 15, goalsFor: 48, goalsAgainst: 43 },
+  { id: 'vasco', club: 'Vasco da Gama SAF', initials: 'VAS', position: 9, points: 53, played: 38, wins: 15, draws: 8, losses: 15, goalsFor: 52, goalsAgainst: 52 },
+  { id: 'atletico-mg', club: 'Atlético Mineiro', initials: 'CAM', position: 10, points: 52, played: 38, wins: 14, draws: 10, losses: 14, goalsFor: 46, goalsAgainst: 45 },
+  { id: 'sao-paulo', club: 'São Paulo', initials: 'SAO', position: 11, points: 49, played: 38, wins: 13, draws: 10, losses: 15, goalsFor: 44, goalsAgainst: 43 },
+  { id: 'corinthians', club: 'Corinthians', initials: 'COR', position: 12, points: 47, played: 38, wins: 12, draws: 11, losses: 15, goalsFor: 47, goalsAgainst: 44 },
+  { id: 'coritiba', club: 'Coritiba SAF', initials: 'CFC', position: 13, points: 47, played: 38, wins: 12, draws: 11, losses: 15, goalsFor: 44, goalsAgainst: 55 },
+  { id: 'vitoria', club: 'Vitória', initials: 'VIT', position: 14, points: 44, played: 38, wins: 12, draws: 8, losses: 18, goalsFor: 44, goalsAgainst: 60 },
+  { id: 'gremio', club: 'Grêmio', initials: 'GRE', position: 15, points: 44, played: 38, wins: 11, draws: 11, losses: 16, goalsFor: 42, goalsAgainst: 50 },
+  { id: 'mirassol', club: 'Mirassol', initials: 'MIR', position: 16, points: 44, played: 38, wins: 11, draws: 11, losses: 16, goalsFor: 42, goalsAgainst: 50 },
+  { id: 'botafogo', club: 'Botafogo', initials: 'BOT', position: 17, points: 43, played: 38, wins: 11, draws: 10, losses: 17, goalsFor: 48, goalsAgainst: 64 },
+  { id: 'internacional', club: 'Internacional', initials: 'INT', position: 18, points: 41, played: 38, wins: 10, draws: 11, losses: 17, goalsFor: 44, goalsAgainst: 52 },
+  { id: 'remo', club: 'Remo', initials: 'REM', position: 19, points: 32, played: 38, wins: 7, draws: 11, losses: 20, goalsFor: 42, goalsAgainst: 67 },
+  { id: 'chapecoense', club: 'Chapecoense', initials: 'CHA', position: 20, points: 25, played: 38, wins: 5, draws: 10, losses: 23, goalsFor: 37, goalsAgainst: 74 },
 ]
 
-export const remainingFixtures: RemainingFixture[] = [
-  { round: '38', home: 'flamengo', away: 'chapecoense', cbfRef: '371' },
-  { round: '38', home: 'vasco', away: 'vitoria', cbfRef: '372' },
-  { round: '38', home: 'santos', away: 'botafogo', cbfRef: '373' },
-  { round: '38', home: 'palmeiras', away: 'coritiba', cbfRef: '374' },
-  { round: '38', home: 'bragantino', away: 'fluminense', cbfRef: '375' },
-  { round: '38', home: 'cruzeiro', away: 'internacional', cbfRef: '376' },
-  { round: '38', home: 'gremio', away: 'mirassol', cbfRef: '377' },
-  { round: '38', home: 'athletico-pr', away: 'sao-paulo', cbfRef: '378' },
-  { round: '38', home: 'bahia', away: 'atletico-mg', cbfRef: '379' },
-  { round: '38', home: 'remo', away: 'corinthians', cbfRef: '380' },
-]
+export const remainingFixtures: RemainingFixture[] = []
 
 export { historicalSeasons } from './historicalSeasons'
 

@@ -1,6 +1,6 @@
 # Log de atualizações automáticas
 
-Cada entrada é uma execução pós-rodada do updater (`scripts/update-data.mjs`); resultados só entram se conciliarem com o calendário CBF de 380 jogos (par ordenado único, disputados + pendentes = 380) e a suíte completa passar. Execuções sem dados novos conciliáveis são no-op e não aparecem aqui. A data do título é o dia UTC de processamento (`today` no updater), não a data local do kickoff, da captura ou da publicação. O pacote atual foi gerado em `2026-11-30T00:36:47.053Z` (`2026-11-29T21:36:47-03:00`); captura individual das fontes e horário de publicação não são registrados.
+Cada entrada é uma execução pós-rodada do updater (`scripts/update-data.mjs`); resultados só entram se conciliarem com o calendário CBF de 380 jogos (par ordenado único, disputados + pendentes = 380) e a suíte completa passar. Execuções sem dados novos conciliáveis são no-op e não aparecem aqui. A data do título é o dia UTC de processamento (`today` no updater), não a data local do kickoff, da captura ou da publicação. O pacote atual foi gerado em `2026-12-03T15:17:03.490Z` (`2026-12-03T12:17:03-03:00`); captura individual das fontes e horário de publicação não são registrados.
 
 ## 2026-11-05 — 4 novo(s) resultado(s)
 
@@ -117,3 +117,19 @@ Resultados de 2026: 363 → 364; pendentes: 17 → 16 (364 disputados + 16 pende
 
 Corte do pacote: `2026-11-30T00:36:47Z` (`2026-11-29T21:36:47-03:00`); gerado em `2026-11-30T00:36:47.053Z`.
 Resultados de 2026: 364 → 370; pendentes: 16 → 10 (370 disputados + 10 pendentes = 380 do calendário CBF; 0 adiado(s)).
+
+## 2026-12-03 — 10 novo(s) resultado(s)
+
+- athletico-pr 1–1 sao-paulo (espn, 401841338)
+- bahia 2–1 atletico-mg (espn, 401841339)
+- cruzeiro 3–2 internacional (espn, 401841340)
+- flamengo 0–0 chapecoense (espn, 401841341)
+- gremio 1–0 mirassol (espn, 401841347)
+- palmeiras 1–1 coritiba (espn, 401841343)
+- bragantino 2–1 fluminense (espn, 401841344)
+- remo 0–3 corinthians (espn, 401841345)
+- santos 4–0 botafogo (espn, 401841346)
+- vasco 3–0 vitoria (espn, 401841342)
+
+Corte do pacote: `2026-12-03T15:17:03Z` (`2026-12-03T12:17:03-03:00`); gerado em `2026-12-03T15:17:03.490Z`.
+Resultados de 2026: 370 → 380; pendentes: 10 → 0 (380 disputados + 0 pendentes = 380 do calendário CBF; 0 adiado(s)).

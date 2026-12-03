@@ -1,0 +1,23 @@
+{
+ "source": "ESPN",
+ "endpoint": "site.api.espn.com/apis/site/v2/sports/soccer/bra.1/summary",
+ "eventId": "401841341",
+ "fetchedAt": "2026-12-03T15:17:03.447Z",
+ "date": "2026-12-03T00:30Z",
+ "status": "post",
+ "home": "flamengo",
+ "away": "chapecoense",
+ "homeGoals": 0,
+ "awayGoals": 0,
+ "goals": [],
+ "ownGoals": [],
+ "cards": [
+  {
+   "athlete": "Yago Felipe",
+   "club": "chapecoense",
+   "type": "yellow",
+   "minute": "53'"
+  }
+ ],
+ "unresolved": []
+}

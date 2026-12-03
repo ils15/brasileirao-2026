@@ -1,0 +1,60 @@
+{
+ "source": "ESPN",
+ "endpoint": "site.api.espn.com/apis/site/v2/sports/soccer/bra.1/summary",
+ "eventId": "401841340",
+ "fetchedAt": "2026-12-03T15:17:03.450Z",
+ "date": "2026-12-03T00:30Z",
+ "status": "post",
+ "home": "cruzeiro",
+ "away": "internacional",
+ "homeGoals": 3,
+ "awayGoals": 2,
+ "goals": [
+  {
+   "athlete": "Alerrando",
+   "club": "internacional",
+   "minute": "24'",
+   "penalty": false
+  },
+  {
+   "athlete": "Gabriel Rojas",
+   "club": "cruzeiro",
+   "minute": "60'",
+   "penalty": false
+  },
+  {
+   "athlete": "Kaio Jorge",
+   "club": "cruzeiro",
+   "minute": "68'",
+   "penalty": false
+  },
+  {
+   "athlete": "Johan Carbonero",
+   "club": "internacional",
+   "minute": "77'",
+   "penalty": false
+  },
+  {
+   "athlete": "Wesley Ribeiro",
+   "club": "cruzeiro",
+   "minute": "90'+2'",
+   "penalty": false
+  }
+ ],
+ "ownGoals": [],
+ "cards": [
+  {
+   "athlete": "Felipe Morais",
+   "club": "cruzeiro",
+   "type": "yellow",
+   "minute": "21'"
+  },
+  {
+   "athlete": "Vitinho",
+   "club": "internacional",
+   "type": "yellow",
+   "minute": "42'"
+  }
+ ],
+ "unresolved": []
+}

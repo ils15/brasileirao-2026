@@ -1,7 +1,7 @@
-// Empacotado automaticamente por scripts/update-data.mjs em 2026-11-30T00:36:47.053Z.
+// Empacotado automaticamente por scripts/update-data.mjs em 2026-12-03T15:17:03.490Z.
 // Fontes e hashes em CURRENT_SEASON_SOURCE; cópias brutas em data/source-snapshots/.
-// Football-Data: 362 linhas 2026 no CSV da coleta (sha256 aa9f2b96061cc4b70544f3c9e82bdff6381f1347ce7d332b6101ff9285a12aac).
-// ESPN: 32 resultados atribuídos à fonte no conjunto empacotado.
+// Football-Data: 370 linhas 2026 no CSV da coleta (sha256 dc3a03ee587feb027f6c22795f6bbfd20433c9dfa37317d7ffecb78fe856ea30).
+// ESPN: 42 resultados atribuídos à fonte no conjunto empacotado.
 export type CurrentSeasonMatch = {
   home: string
   away: string
@@ -12,25 +12,25 @@ export type CurrentSeasonMatch = {
   sourceRef: string
 }
 
-export const CURRENT_SEASON_PACK_GENERATED_AT = '2026-11-30T00:36:47.053Z'
+export const CURRENT_SEASON_PACK_GENERATED_AT = '2026-12-03T15:17:03.490Z'
 
 export const CURRENT_SEASON_SOURCE = {
   footballData: {
     url: 'https://www.football-data.co.uk/new/BR.csv',
     collectedAt: 'não registrada no snapshot',
     timezone: 'not specified by the source; original date/time preserved',
-    sha256: 'aa9f2b96061cc4b70544f3c9e82bdff6381f1347ce7d332b6101ff9285a12aac',
+    sha256: 'dc3a03ee587feb027f6c22795f6bbfd20433c9dfa37317d7ffecb78fe856ea30',
     file: 'data/source-snapshots/football-data-BR.csv',
-    rows2026: 362,
+    rows2026: 370,
   },
   espn: {
     url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/bra.1/scoreboard',
     collectedAt: 'não registrada no snapshot',
     timezone: 'UTC (kickoff timestamps include Z)',
-    sha256: '6df694efda69588c62dff565f0ce66d4ecaa3e5092f47dd506855561d397f79a',
-    file: 'data/source-snapshots/espn-scoreboard-2026-11-03.json | data/source-snapshots/espn-scoreboard-2026-11-04.json | data/source-snapshots/espn-scoreboard-2026-11-05.json | data/source-snapshots/espn-scoreboard-2026-11-06.json | data/source-snapshots/espn-scoreboard-2026-11-07.json | data/source-snapshots/espn-scoreboard-2026-11-08.json | data/source-snapshots/espn-scoreboard-2026-11-09.json | data/source-snapshots/espn-scoreboard-2026-11-10.json | data/source-snapshots/espn-scoreboard-2026-11-11.json | data/source-snapshots/espn-scoreboard-2026-11-12.json | data/source-snapshots/espn-scoreboard-2026-11-13.json | data/source-snapshots/espn-scoreboard-2026-11-14.json | data/source-snapshots/espn-scoreboard-2026-11-15.json | data/source-snapshots/espn-scoreboard-2026-11-16.json | data/source-snapshots/espn-scoreboard-2026-11-17.json | data/source-snapshots/espn-scoreboard-2026-11-18.json | data/source-snapshots/espn-scoreboard-2026-11-19.json | data/source-snapshots/espn-scoreboard-2026-11-20.json | data/source-snapshots/espn-scoreboard-2026-11-21.json | data/source-snapshots/espn-scoreboard-2026-11-22.json | data/source-snapshots/espn-scoreboard-2026-11-23.json | data/source-snapshots/espn-scoreboard-2026-11-24.json | data/source-snapshots/espn-scoreboard-2026-11-25.json | data/source-snapshots/espn-scoreboard-2026-11-26.json | data/source-snapshots/espn-scoreboard-2026-11-27.json | data/source-snapshots/espn-scoreboard-2026-11-28.json | data/source-snapshots/espn-scoreboard-2026-11-29.json | data/source-snapshots/espn-scoreboard-2026-11-30.json',
-    completedMatches: 32,
-    withoutFootballDataScore: 8,
+    sha256: '2e4ca76ab9bcc0178b820e67f255523612ab6ed86aeafeabcca05025939196c8',
+    file: 'data/source-snapshots/espn-scoreboard-2026-11-03.json | data/source-snapshots/espn-scoreboard-2026-11-04.json | data/source-snapshots/espn-scoreboard-2026-11-05.json | data/source-snapshots/espn-scoreboard-2026-11-06.json | data/source-snapshots/espn-scoreboard-2026-11-07.json | data/source-snapshots/espn-scoreboard-2026-11-08.json | data/source-snapshots/espn-scoreboard-2026-11-09.json | data/source-snapshots/espn-scoreboard-2026-11-10.json | data/source-snapshots/espn-scoreboard-2026-11-11.json | data/source-snapshots/espn-scoreboard-2026-11-12.json | data/source-snapshots/espn-scoreboard-2026-11-13.json | data/source-snapshots/espn-scoreboard-2026-11-14.json | data/source-snapshots/espn-scoreboard-2026-11-15.json | data/source-snapshots/espn-scoreboard-2026-11-16.json | data/source-snapshots/espn-scoreboard-2026-11-17.json | data/source-snapshots/espn-scoreboard-2026-11-18.json | data/source-snapshots/espn-scoreboard-2026-11-19.json | data/source-snapshots/espn-scoreboard-2026-11-20.json | data/source-snapshots/espn-scoreboard-2026-11-21.json | data/source-snapshots/espn-scoreboard-2026-11-22.json | data/source-snapshots/espn-scoreboard-2026-11-23.json | data/source-snapshots/espn-scoreboard-2026-11-24.json | data/source-snapshots/espn-scoreboard-2026-11-25.json | data/source-snapshots/espn-scoreboard-2026-11-26.json | data/source-snapshots/espn-scoreboard-2026-11-27.json | data/source-snapshots/espn-scoreboard-2026-11-28.json | data/source-snapshots/espn-scoreboard-2026-11-29.json | data/source-snapshots/espn-scoreboard-2026-11-30.json | data/source-snapshots/espn-scoreboard-2026-12-01.json | data/source-snapshots/espn-scoreboard-2026-12-02.json | data/source-snapshots/espn-scoreboard-2026-12-03.json',
+    completedMatches: 42,
+    withoutFootballDataScore: 10,
   },
   historical: {
     url: 'https://www.football-data.co.uk/new/BR.csv',
@@ -419,4 +419,14 @@ export const currentSeasonResults: CurrentSeasonMatch[] = [
   { home: "internacional", away: "bragantino", homeGoals: 1, awayGoals: 0, kickoff: "2026-11-29T21:30Z", source: "espn", sourceRef: "401841331" },
   { home: "mirassol", away: "athletico-pr", homeGoals: 3, awayGoals: 0, kickoff: "2026-11-29T21:30Z", source: "espn", sourceRef: "401841330" },
   { home: "atletico-mg", away: "vasco", homeGoals: 0, awayGoals: 2, kickoff: "2026-11-29T22:30Z", source: "espn", sourceRef: "401841328" },
+  { home: "athletico-pr", away: "sao-paulo", homeGoals: 1, awayGoals: 1, kickoff: "2026-12-03T00:30Z", source: "espn", sourceRef: "401841338" },
+  { home: "bahia", away: "atletico-mg", homeGoals: 2, awayGoals: 1, kickoff: "2026-12-03T00:30Z", source: "espn", sourceRef: "401841339" },
+  { home: "cruzeiro", away: "internacional", homeGoals: 3, awayGoals: 2, kickoff: "2026-12-03T00:30Z", source: "espn", sourceRef: "401841340" },
+  { home: "flamengo", away: "chapecoense", homeGoals: 0, awayGoals: 0, kickoff: "2026-12-03T00:30Z", source: "espn", sourceRef: "401841341" },
+  { home: "gremio", away: "mirassol", homeGoals: 1, awayGoals: 0, kickoff: "2026-12-03T00:30Z", source: "espn", sourceRef: "401841347" },
+  { home: "palmeiras", away: "coritiba", homeGoals: 1, awayGoals: 1, kickoff: "2026-12-03T00:30Z", source: "espn", sourceRef: "401841343" },
+  { home: "bragantino", away: "fluminense", homeGoals: 2, awayGoals: 1, kickoff: "2026-12-03T00:30Z", source: "espn", sourceRef: "401841344" },
+  { home: "remo", away: "corinthians", homeGoals: 0, awayGoals: 3, kickoff: "2026-12-03T00:30Z", source: "espn", sourceRef: "401841345" },
+  { home: "santos", away: "botafogo", homeGoals: 4, awayGoals: 0, kickoff: "2026-12-03T00:30Z", source: "espn", sourceRef: "401841346" },
+  { home: "vasco", away: "vitoria", homeGoals: 3, awayGoals: 0, kickoff: "2026-12-03T00:30Z", source: "espn", sourceRef: "401841342" },
 ]

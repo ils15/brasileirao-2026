@@ -1,0 +1,54 @@
+{
+ "source": "ESPN",
+ "endpoint": "site.api.espn.com/apis/site/v2/sports/soccer/bra.1/summary",
+ "eventId": "401841342",
+ "fetchedAt": "2026-12-03T15:17:03.478Z",
+ "date": "2026-12-03T00:30Z",
+ "status": "post",
+ "home": "vasco",
+ "away": "vitoria",
+ "homeGoals": 3,
+ "awayGoals": 0,
+ "goals": [
+  {
+   "athlete": "Alan Lescano",
+   "club": "vasco",
+   "minute": "9'",
+   "penalty": false
+  },
+  {
+   "athlete": "Thiago Mendes",
+   "club": "vasco",
+   "minute": "43'",
+   "penalty": false
+  },
+  {
+   "athlete": "Santiago Sosa",
+   "club": "vasco",
+   "minute": "53'",
+   "penalty": false
+  }
+ ],
+ "ownGoals": [],
+ "cards": [
+  {
+   "athlete": "Santiago Sosa",
+   "club": "vasco",
+   "type": "yellow",
+   "minute": "27'"
+  },
+  {
+   "athlete": "Emanuel Britez",
+   "club": "vitoria",
+   "type": "yellow",
+   "minute": "33'"
+  },
+  {
+   "athlete": "Gabriel Pereira",
+   "club": "vasco",
+   "type": "yellow",
+   "minute": "82'"
+  }
+ ],
+ "unresolved": []
+}

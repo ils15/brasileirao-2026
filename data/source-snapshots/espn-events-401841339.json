@@ -1,0 +1,60 @@
+{
+ "source": "ESPN",
+ "endpoint": "site.api.espn.com/apis/site/v2/sports/soccer/bra.1/summary",
+ "eventId": "401841339",
+ "fetchedAt": "2026-12-03T15:17:03.425Z",
+ "date": "2026-12-03T00:30Z",
+ "status": "post",
+ "home": "bahia",
+ "away": "atletico-mg",
+ "homeGoals": 2,
+ "awayGoals": 1,
+ "goals": [
+  {
+   "athlete": "Mateo Sanabria",
+   "club": "bahia",
+   "minute": "2'",
+   "penalty": false
+  },
+  {
+   "athlete": "Renan Lodi",
+   "club": "atletico-mg",
+   "minute": "34'",
+   "penalty": false
+  },
+  {
+   "athlete": "Kanu",
+   "club": "bahia",
+   "minute": "74'",
+   "penalty": false
+  }
+ ],
+ "ownGoals": [],
+ "cards": [
+  {
+   "athlete": "Caio Alexandre",
+   "club": "bahia",
+   "type": "yellow",
+   "minute": "19'"
+  },
+  {
+   "athlete": "Fred",
+   "club": "atletico-mg",
+   "type": "yellow",
+   "minute": "44'"
+  },
+  {
+   "athlete": "Alan Franco",
+   "club": "atletico-mg",
+   "type": "yellow",
+   "minute": "68'"
+  },
+  {
+   "athlete": "Ruan",
+   "club": "atletico-mg",
+   "type": "yellow",
+   "minute": "73'"
+  }
+ ],
+ "unresolved": []
+}

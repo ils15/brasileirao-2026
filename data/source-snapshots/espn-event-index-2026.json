@@ -1,7 +1,7 @@
 {
  "source": "ESPN",
  "endpoint": "site.api.espn.com/apis/site/v2/sports/soccer/bra.1/scoreboard?dates=2026",
- "fetchedAt": "2026-11-30T00:36:46.831Z",
+ "fetchedAt": "2026-12-03T15:17:03.362Z",
  "events": [
   {
    "eventId": "401840808",
@@ -2596,72 +2596,72 @@
   {
    "eventId": "401841338",
    "date": "2026-12-03T00:30Z",
-   "homeScore": 0,
-   "awayScore": 0,
-   "completed": false
+   "homeScore": 1,
+   "awayScore": 1,
+   "completed": true
   },
   {
    "eventId": "401841339",
    "date": "2026-12-03T00:30Z",
-   "homeScore": 0,
-   "awayScore": 0,
-   "completed": false
+   "homeScore": 2,
+   "awayScore": 1,
+   "completed": true
   },
   {
    "eventId": "401841340",
    "date": "2026-12-03T00:30Z",
-   "homeScore": 0,
-   "awayScore": 0,
-   "completed": false
+   "homeScore": 3,
+   "awayScore": 2,
+   "completed": true
   },
   {
    "eventId": "401841341",
    "date": "2026-12-03T00:30Z",
    "homeScore": 0,
    "awayScore": 0,
-   "completed": false
+   "completed": true
   },
   {
    "eventId": "401841342",
    "date": "2026-12-03T00:30Z",
-   "homeScore": 0,
+   "homeScore": 3,
    "awayScore": 0,
-   "completed": false
+   "completed": true
   },
   {
    "eventId": "401841343",
    "date": "2026-12-03T00:30Z",
-   "homeScore": 0,
-   "awayScore": 0,
-   "completed": false
+   "homeScore": 1,
+   "awayScore": 1,
+   "completed": true
   },
   {
    "eventId": "401841344",
    "date": "2026-12-03T00:30Z",
-   "homeScore": 0,
-   "awayScore": 0,
-   "completed": false
+   "homeScore": 2,
+   "awayScore": 1,
+   "completed": true
   },
   {
    "eventId": "401841345",
    "date": "2026-12-03T00:30Z",
    "homeScore": 0,
-   "awayScore": 0,
-   "completed": false
+   "awayScore": 3,
+   "completed": true
   },
   {
    "eventId": "401841346",
    "date": "2026-12-03T00:30Z",
-   "homeScore": 0,
+   "homeScore": 4,
    "awayScore": 0,
-   "completed": false
+   "completed": true
   },
   {
    "eventId": "401841347",
    "date": "2026-12-03T00:30Z",
-   "homeScore": 0,
+   "homeScore": 1,
    "awayScore": 0,
-   "completed": false
+   "completed": true
   },
   {
    "eventId": "401879458",

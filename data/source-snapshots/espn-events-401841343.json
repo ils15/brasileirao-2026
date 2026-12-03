@@ -1,0 +1,42 @@
+{
+ "source": "ESPN",
+ "endpoint": "site.api.espn.com/apis/site/v2/sports/soccer/bra.1/summary",
+ "eventId": "401841343",
+ "fetchedAt": "2026-12-03T15:17:03.456Z",
+ "date": "2026-12-03T00:30Z",
+ "status": "post",
+ "home": "palmeiras",
+ "away": "coritiba",
+ "homeGoals": 1,
+ "awayGoals": 1,
+ "goals": [
+  {
+   "athlete": "Breno",
+   "club": "coritiba",
+   "minute": "83'",
+   "penalty": false
+  },
+  {
+   "athlete": "Andreas Pereira",
+   "club": "palmeiras",
+   "minute": "90'+5'",
+   "penalty": true
+  }
+ ],
+ "ownGoals": [],
+ "cards": [
+  {
+   "athlete": "Nicolás Fonseca",
+   "club": "coritiba",
+   "type": "yellow",
+   "minute": "34'"
+  },
+  {
+   "athlete": "Bruno Fuchs",
+   "club": "palmeiras",
+   "type": "yellow",
+   "minute": "89'"
+  }
+ ],
+ "unresolved": []
+}
