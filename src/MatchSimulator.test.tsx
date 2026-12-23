@@ -2,6 +2,7 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { MatchSimulator } from './MatchSimulator'
+import { currentClubs } from './projectionData'
 import { matchProbabilities } from './matchProbabilities'
 import { groupPendingRounds } from './roundGroups'
 import { twoRoundPendingFixtures } from './fixtureSamples'
@@ -139,6 +140,46 @@ describe('simulador de confrontos (MatchSimulator)', () => {
     expect(screen.getByRole('columnheader', { name: 'Pts Sim.' })).toBeInTheDocument()
   })
 
+  it('exibe o duelo hipotético, inverte o mando e troca o mandante pelo terceiro clube', async () => {
+    const assertDuel = (home: string, away: string) => {
+      const p = matchProbabilities(home, away)
+      const region = screen.getByRole('region', { name: 'Resultado do duelo' })
+      const pct = (v: number) => `${(v * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`
+      expect(region).toHaveTextContent(`${p.mostProbable.overall.homeGoals} × ${p.mostProbable.overall.awayGoals}`)
+      const outcomes = [
+        { name: 'Mandante', total: p.probabilities[0], score: p.mostProbable.homeWin },
+        { name: 'Empate', total: p.probabilities[1], score: p.mostProbable.draw },
+        { name: 'Visitante', total: p.probabilities[2], score: p.mostProbable.awayWin },
+      ] as const
+      for (const { name, total, score } of outcomes) {
+        const group = within(region).getByRole('group', { name })
+        expect(group).toHaveTextContent(pct(total))
+        expect(group).toHaveTextContent(`${score.homeGoals} × ${score.awayGoals}`)
+        expect(group).toHaveTextContent(pct(score.probability))
+      }
+    }
+    const user = userEvent.setup()
+    render(<MatchSimulator fixtures={[]} />)
+    expect(screen.getByRole('heading', { name: 'Duelo hipotético' })).toBeInTheDocument()
+    expect(screen.getByRole('combobox', { name: 'Mandante' })).toHaveValue(currentClubs[0].id)
+    expect(screen.getByRole('combobox', { name: 'Visitante' })).toHaveValue(currentClubs[1].id)
+    assertDuel(currentClubs[0].id, currentClubs[1].id)
+    await user.click(screen.getByRole('button', { name: 'Inverter mando' }))
+    expect(screen.getByRole('combobox', { name: 'Mandante' })).toHaveValue(currentClubs[1].id)
+    assertDuel(currentClubs[1].id, currentClubs[0].id)
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Mandante' }), currentClubs[2].id)
+    expect(screen.getByRole('combobox', { name: 'Mandante' })).toHaveValue(currentClubs[2].id)
+    expect(within(screen.getByRole('combobox', { name: 'Mandante' })).queryByRole('option', { name: currentClubs[0].club })).not.toBeInTheDocument()
+    expect(within(screen.getByRole('combobox', { name: 'Visitante' })).queryByRole('option', { name: currentClubs[2].club })).not.toBeInTheDocument()
+    assertDuel(currentClubs[2].id, currentClubs[0].id)
+  })
+
+  it('não exibe o duelo hipotético quando há rodadas pendentes', () => {
+    render(<MatchSimulator fixtures={fixtures} />)
+    expect(screen.queryByRole('region', { name: 'Resultado do duelo' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Duelo hipotético' })).not.toBeInTheDocument()
+  })
+
   it('declara a temporada encerrada sem rodada, modulador ou cenários inúteis', () => {
     render(<MatchSimulator fixtures={[]} />)
 
@@ -154,3 +195,17 @@ describe('simulador de confrontos (MatchSimulator)', () => {
     expect(screen.queryAllByRole('article')).toHaveLength(0)
   })
 })
+it('inverte o mando após selecionar 12 gols para cada lado', async () => {
+  const user = userEvent.setup();
+  render(<MatchSimulator fixtures={[]} />);
+
+  await user.selectOptions(screen.getByLabelText('Gols do mandante'), '12');
+  await user.selectOptions(screen.getByLabelText('Gols do visitante'), '12');
+
+  expect(screen.getByLabelText('Probabilidade do placar escolhido')).toHaveTextContent('< 0,1%');
+
+  await user.click(screen.getByRole('button', { name: 'Inverter mando' }));
+
+  const golsMandanteAposInversao = screen.getByLabelText('Gols do mandante') as HTMLSelectElement;
+  expect(golsMandanteAposInversao.value).not.toBe('12');
+});
