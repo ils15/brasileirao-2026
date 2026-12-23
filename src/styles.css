@@ -1320,3 +1320,24 @@ details.how-to-read > summary { color: var(--ink); cursor: pointer; font-weight:
     gap: 6px;
   }
 }
+
+.br27{--surface:#f5f7fb;--paper:#ffffff;--ink:#0a1633;--text:#22314f;--border:#d3dbe8;background:var(--paper);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;margin:0 auto;max-width:64rem}
+.br27 *{box-sizing:border-box}
+.br27-hero{background:#061a3d;color:#fff;border-bottom:.4rem solid #b7e62e;padding:2rem 1.25rem}
+.br27-hero h1{color:#fff;font-size:clamp(1.75rem,6vw,3rem);line-height:1.1;margin:.25rem 0}
+.br27-hero p{margin:.35rem 0}
+.br27-eyebrow{color:#b7e62e;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.br27-hero a{color:#b7e62e;font-weight:600}
+.br27-notice{background:var(--surface);border:1px solid var(--border);color:var(--text);margin:1rem;padding:.85rem 1rem}
+.br27-filters{background:var(--surface);border:1px solid var(--border);display:grid;gap:1rem;grid-template-columns:repeat(2,minmax(0,1fr));margin:0 1rem 1.5rem;padding:1rem}
+.br27-filters label{color:var(--ink);display:grid;font-weight:700;gap:.35rem;min-width:0}
+.br27 select{background:var(--surface);border:1px solid var(--border);color:var(--text);font:inherit;min-height:2.75rem;min-width:0;width:100%}
+.br27-round{padding:0 1rem 1rem}
+.br27-round h2{color:#061a3d;border-bottom:.25rem solid #b7e62e;color:var(--ink);padding-bottom:.35rem}
+.br27 ul{list-style:none;margin:0;padding:0}
+.br27-match{background:var(--surface);border:1px solid var(--border);border-left:.35rem solid #b7e62e;display:flex;gap:1rem;justify-content:space-between;margin:.6rem 0;padding:.85rem 1rem}
+.br27-match strong{color:var(--ink)}
+.br27-match span{color:var(--text);white-space:nowrap}
+.br27-empty{color:var(--text);padding:0 1rem 2rem}
+html[data-theme="dark"] .br27{--surface:#101c33;--paper:#081120;--ink:#ffffff;--text:#e3ebf8;--border:#2c3d5f}
+@media (max-width:480px){.br27-hero{padding:1.25rem 1rem}.br27-filters{grid-template-columns:minmax(0,1fr);margin:0 .75rem 1.25rem}.br27-notice{margin:.75rem}.br27-round{padding:0 .75rem .75rem}.br27-match{flex-direction:column;gap:.2rem}.br27-match span{white-space:normal}}
