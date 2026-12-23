@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
+  bothScoreProbability,
+  dcJointGrid,
   blendExpectedGoals,
   estimateHeadToHeadAdjustment,
   expectedGoalsFromTeamTotals,
@@ -171,3 +173,10 @@ describe('placares mais prováveis por xG (moda bivariada)', () => {
     expect(hasHigherScore).toBe(true)
   })
 })
+
+it('calcula ambos marcam apenas da célula (1,1) na grade size 2', () => {
+  expect(bothScoreProbability({ size: 2, cumulative: [0.1, 0.3, 0.7, 1] })).toBeCloseTo(0.3);
+});
+it('é zero quando a média do mandante é zero', () => {
+  expect(bothScoreProbability(dcJointGrid({ home: 0, away: 1 }, 0))).toBeCloseTo(0);
+});

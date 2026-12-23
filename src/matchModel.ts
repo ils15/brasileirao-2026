@@ -605,3 +605,21 @@ export function estimateDixonColesRho(
   }
   return bestRho
 }
+export function scoreProbability(grid: ReturnType<typeof dcJointGrid>, h: number, a: number): number {
+  const { cumulative, size } = grid
+  if (!Number.isInteger(h) || !Number.isInteger(a) || h < 0 || a < 0 || h >= size || a >= size) return 0
+  const i = h * size + a
+  const current = cumulative[i] ?? 0
+  const previous = i > 0 ? (cumulative[i - 1] ?? 0) : 0
+  return current - previous
+}
+
+export function bothScoreProbability(grid: ReturnType<typeof dcJointGrid>): number {
+  let total = 0;
+  for (let h = 1; h < grid.size; h++) {
+    for (let a = 1; a < grid.size; a++) {
+      total += scoreProbability(grid, h, a);
+    }
+  }
+  return total;
+}

@@ -1,7 +1,7 @@
 import { useMemo, useState, type JSX } from 'react'
 import { currentClubs, remainingFixtures, type RemainingFixture } from './projectionData'
 import { matchProbabilities } from './matchProbabilities'
-import { sampleMatchScore } from './matchModel'
+import { bothScoreProbability, dcJointGrid, sampleMatchScore, scoreProbability, type ExpectedGoals } from './matchModel'
 import { Crest } from './Crest'
 import { LEGACY_LIBERTADORES_SCENARIO, ZONES, SIMULATION_SEED, resolveLibertadoresZones } from './projectionConfig'
 import { runScenarioProjection, type ProjectionResult, type UserScore } from './projection'
@@ -50,6 +50,62 @@ export interface MatchSimulatorProps {
   result?: ProjectionResult | null
   /** Partidas pendentes; default: pacote vigente (vazio com a temporada encerrada). */
   fixtures?: readonly RemainingFixture[]
+}
+
+function FreeDuel(): JSX.Element {
+  const [homeId, setHomeId] = useState(currentClubs[0].id)
+  const [awayId, setAwayId] = useState(currentClubs[1].id)
+  const home = currentClubs.find((club) => club.id === homeId) ?? currentClubs[0]
+  const away = currentClubs.find((club) => club.id === awayId) ?? currentClubs[1]
+  const result = useMemo(() => matchProbabilities(homeId, awayId), [homeId, awayId])
+  const [homeProbability, drawProbability, awayProbability] = result.probabilities
+  const { homeGoals, awayGoals } = result.mostProbable.overall
+  const invert = () => {
+    setHomeId(awayId)
+    setAwayId(homeId)
+  }
+  return (
+    <section className='free-duel' aria-label='Resultado do duelo' aria-live='polite'>
+      <div className='free-duel__head'><h3>Duelo hipotético</h3><p>Escolha mandante e visitante e veja o placar mais provável. É apenas uma simulação: não altera a tabela oficial.</p></div>
+      <div className='free-duel__controls'>
+        <label className='free-duel__field'>
+          <span>Mandante</span>
+          <select aria-label='Mandante' value={homeId} onChange={(event) => setHomeId(event.target.value)}>
+            {currentClubs.filter((club) => club.id !== awayId).map((club) => <option key={club.id} value={club.id}>{club.club}</option>)}
+          </select>
+        </label>
+        <button className='free-duel__invert' type='button' onClick={invert}>Inverter mando</button>
+        <label className='free-duel__field'>
+          <span>Visitante</span>
+          <select aria-label='Visitante' value={awayId} onChange={(event) => setAwayId(event.target.value)}>
+            {currentClubs.filter((club) => club.id !== homeId).map((club) => <option key={club.id} value={club.id}>{club.club}</option>)}
+          </select>
+        </label>
+      </div>
+      <div className='free-duel__match'>
+        <div className='free-duel__team'><Crest clubId={home.id} size='large' /><strong>{home.club}</strong></div>
+        <div className='free-duel__scoreWrap'><span>Placar mais provável</span><div className='free-duel__score'>{homeGoals} × {awayGoals}</div></div>
+        <div className='free-duel__team'><Crest clubId={away.id} size='large' /><strong>{away.club}</strong></div>
+      </div>
+      <ExactScore key={`${homeId}:${awayId}`} expected={result.expected} homeGoals={homeGoals} awayGoals={awayGoals} />
+      <section className='free-duel__outcomes' aria-label='Placares por resultado'>
+        <h4>Placares por resultado</h4>
+        {[
+          { label: 'Mandante', total: homeProbability, score: result.mostProbable.homeWin },
+          { label: 'Empate', total: drawProbability, score: result.mostProbable.draw },
+          { label: 'Visitante', total: awayProbability, score: result.mostProbable.awayWin },
+        ].map((row) => (
+          <div key={row.label} role='group' aria-label={row.label} className='free-duel__outcome'>
+            <span className='free-duel__outcome-label'>{row.label}</span>
+            <strong className='free-duel__outcome-total'>{percent.format(row.total)}</strong>
+            <span className='free-duel__outcome-score'>Placar: {row.score.homeGoals} × {row.score.awayGoals}</span>
+            <span className='free-duel__outcome-exact'>{percent.format(row.score.probability)}</span>
+          </div>
+        ))}
+        <p className='free-duel__outcomes-legend'>A primeira porcentagem soma todos os placares desse resultado. A segunda vale só para o placar mostrado.</p>
+      </section>
+    </section>
+  )
 }
 
 export function MatchSimulator({ result, fixtures = remainingFixtures }: MatchSimulatorProps = {}): JSX.Element {
@@ -262,6 +318,7 @@ export function MatchSimulator({ result, fixtures = remainingFixtures }: MatchSi
           title="Temporada encerrada"
           description={`Todos os ${seasonFacts.scheduledCount} jogos do calendário foram disputados — não há rodada pendente para simular.`}
         />
+        <FreeDuel />
       </section>
     )
   }
@@ -757,4 +814,38 @@ export function MatchSimulator({ result, fixtures = remainingFixtures }: MatchSi
       </div>
     </section>
   )
+}
+function ExactScore({ expected, homeGoals, awayGoals }: { expected: ExpectedGoals; homeGoals: number; awayGoals: number }): JSX.Element {
+  const grid = useMemo(() => dcJointGrid(expected), [expected]);
+  const [home, setHome] = useState(() => Math.max(0, Math.min(homeGoals, grid.size - 1)));
+  const [away, setAway] = useState(() => Math.max(0, Math.min(awayGoals, grid.size - 1)));
+  const both = useMemo(() => bothScoreProbability(grid), [grid]);
+  const probability = scoreProbability(grid, home, away);
+  const display = probability < 0.001 ? "< 0,1%" : percent.format(probability);
+  const options = Array.from({ length: grid.size }, (_, goals) => goals);
+  return (
+    <div>
+      <h3>Escolha um placar</h3>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: 8 }}>
+        <label className="free-duel__field">
+          Gols do mandante
+          <select style={{ width: "100%", minWidth: 0 }} value={home} onChange={(event) => setHome(Number(event.target.value))}>
+            {options.map((goals) => (
+              <option key={goals} value={goals}>{goals}</option>
+            ))}
+          </select>
+        </label>
+        <label className="free-duel__field">
+          Gols do visitante
+          <select style={{ width: "100%", minWidth: 0 }} value={away} onChange={(event) => setAway(Number(event.target.value))}>
+            {options.map((goals) => (
+              <option key={goals} value={goals}>{goals}</option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <p>Ambos marcam: {percent.format(both)}</p>
+      <div role="group" aria-label="Probabilidade do placar escolhido">Chance de {home} × {away}: {display}</div>
+    </div>
+  );
 }
