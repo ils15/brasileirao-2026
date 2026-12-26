@@ -9,6 +9,7 @@ import { scorers, SCORERS_SOURCE } from './data'
 import { scorers2026 } from './scorers2026'
 import { CURRENT_SEASON_SOURCE, currentSeasonResults } from './currentSeasonResults'
 import { cbfOfficialSchedule } from './cbfOfficialSchedule'
+import { HEAD_2026 } from './seasonHead'
 
 /** Escapa um literal do pacote para uso em RegExp (o teste não crava o texto). */
 function escapeRegExp(value: string): string {
@@ -72,6 +73,14 @@ describe('painel do Brasileirão 2026', () => {
     window.localStorage.clear()
     document.documentElement.removeAttribute('data-theme')
     window.history.replaceState(null, '', ' ')
+  })
+
+  it('aplica título e og:title do painel 2026 após o render', async () => {
+    renderWithRouter(<App />)
+
+    await waitFor(() => expect(document.title).toBe(HEAD_2026.title))
+    expect(document.querySelector('meta[property="og:title"]')?.getAttribute('content')).toBe(HEAD_2026.title)
+    expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toBe(HEAD_2026.description)
   })
 
   it('permite selecionar e persistir o tema de exibição', async () => {

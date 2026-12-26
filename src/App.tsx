@@ -17,6 +17,7 @@ import { MobileNav } from './MobileNav'
 import { HeroSection } from './HeroSection'
 import { TeamBadge } from './TeamBadge'
 import { useThemeMode } from './useThemeMode'
+import { applyDocumentHead, HEAD_2026 } from './seasonHead'
 
 /**
  * Rotas pesadas são carregadas sob demanda: Jogos & Confrontos (NextRoundPanel
@@ -168,6 +169,10 @@ function App(): JSX.Element {
   )
   const { sortedRows: sortedStandings, sortColumnId, direction, toggleSort, resetSort, ariaSort } = useTableSort(filteredStandings, standingsColumns, 'position')
   const isCustomStandingsSort = sortColumnId !== 'position' || direction !== 'ascending'
+
+  useEffect(() => {
+    applyDocumentHead(HEAD_2026)
+  }, [])
 
   // Âncoras legadas (#simulador, #estatisticas…): abrem a rota certa uma vez.
   // Âncoras in-page (#inicio, #classificacao, #artilharia, #clubes) não são

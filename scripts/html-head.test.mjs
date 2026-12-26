@@ -51,6 +51,17 @@ describe('head do index.html', () => {
     expect(metaContent('property', 'og:title')).toBe(title)
   })
 
+  it('default estático é a rota raiz 2027, citando calendário 2027 e painel 2026', () => {
+    const title = HTML.match(/<title>([\s\S]*?)<\/title>/)?.[1]?.trim()
+    expect(title).toBe('Brasileirão Série A 2027 — Calendário')
+    expect(metaContent('property', 'og:title')).toBe('Brasileirão Série A 2027 — Calendário')
+    expect(metaContent('property', 'og:site_name')).toBe('Brasileirão Série A')
+    expect(metaContent('name', 'description')).toContain('2027')
+    expect(metaContent('name', 'description')).toContain('2026')
+    expect(metaContent('property', 'og:description')).toContain('2027')
+    expect(metaContent('property', 'og:description')).toContain('2026')
+  })
+
   it('declara o canonical do GitHub Pages', () => {
     const canonical = linkByRel('canonical')
     expect(canonical, 'index.html não declara link rel="canonical"').not.toBeNull()
