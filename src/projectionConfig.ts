@@ -16,6 +16,15 @@ export const POINT_CURVE_LOW_SAMPLE_WIDTH = 0.10
 export const SHRINKAGE_CANDIDATES = [0, 2, 4, 6, 8, 10, 12, 15, 20, 25, 30] as const
 
 /**
+ * Baseline de previsões (P1): o bootstrap pareado que compara Brier/log-loss de
+ * um experimento contra o baseline usa semente fixa e número fixo de
+ * reamostragens. Mesmos deltas por partida ⇒ mesmo intervalo de confiança,
+ * independente de relógio ou ordem de execução.
+ */
+export const BASELINE_BOOTSTRAP_SEED = 20_261_226
+export const BASELINE_BOOTSTRAP_RESAMPLES = 2000
+
+/**
  * Blend xG × gols (§18 da auditoria): o λ de produção mistura o modelo em
  * gols (base longa 2012–2026) com o modelo estimado em xG da temporada 2026
  * (fonte 365scores). O peso fixo é o vencedor do walk-forward por rodada de

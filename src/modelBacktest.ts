@@ -1,6 +1,6 @@
 import { BACKTEST_CUTOFF, SHRINKAGE_CANDIDATES, XG_BLEND_CANDIDATES, XG_MIN_COVERED_MATCHES } from './projectionConfig'
 import { currentSeasonResults } from './currentSeasonResults'
-import { modelableHistoricalSeasons, type HistoricalMatch } from './historicalSeasons'
+import { modelableHistoricalSeasons, type HistoricalMatch, type HistoricalSeason } from './historicalSeasons'
 import {
   blendExpectedGoals,
   expectedGoalsForVariant,
@@ -52,8 +52,14 @@ function historicalModelMatch(teamIds: readonly string[], match: HistoricalMatch
   return { home, away, homeGoals, awayGoals, kickoff, seasonYear: year, sourceOrdinal }
 }
 
-function historicalModelMatches(): ModelMatch[] {
-  return modelableHistoricalSeasons.flatMap((season) => season.matches.map((match) => historicalModelMatch(season.teamIds, match, season.year)))
+/** Partidas de uma temporada histórica como ModelMatch (mesma normalização do backtest). */
+export function historicalSeasonModelMatches(season: HistoricalSeason): ModelMatch[] {
+  return season.matches.map((match) => historicalModelMatch(season.teamIds, match, season.year))
+}
+
+/** Base histórica modelável (2012–2025) como ModelMatch, em ordem de temporada. */
+export function historicalModelMatches(): ModelMatch[] {
+  return modelableHistoricalSeasons.flatMap(historicalSeasonModelMatches)
 }
 
 export function buildProductionTrainingMatches(currentResults = currentSeasonResults): ModelMatch[] {
@@ -248,8 +254,31 @@ function scoreRound(
 
 let cachedXgBlendAblation: XgBlendAblation | null = null
 
-export function runXgBlendAblation(): XgBlendAblation {
-  if (cachedXgBlendAblation) return cachedXgBlendAblation
+/** Uma dobra do walk-forward por rodada de 2026 (treino estritamente até a rodada anterior). */
+export interface XgBlendFold {
+  round: number
+  trainingGoals: readonly ModelMatch[]
+  trainingXg: readonly ModelMatch[]
+  test: readonly { home: string; away: string; homeGoals: number; awayGoals: number }[]
+}
+
+export interface XgBlendFolds {
+  folds: XgBlendFold[]
+  /** Jogos do pacote avançado sem cobertura de xG (fora do dataset de blend). */
+  unmatchedMatches: number
+  /** Quantos jogos com xG o pacote cobre (gate de elegibilidade do blend). */
+  coveredMatches: number
+  /** Cobertura suficiente para o blend ser aplicado em produção. */
+  eligible: boolean
+}
+
+/**
+ * Dobras walk-forward por rodada de 2026 usadas pela ablação do blend xG × gols
+ * e pelo baseline de previsões: treino até a rodada t−1 (gols da base longa +
+ * xG das rodadas anteriores), teste na rodada t. O xG da própria rodada nunca
+ * entra no treino.
+ */
+export function xgBlendWalkForwardFolds(): XgBlendFolds {
   const byRound = resultsWithRound()
   const roundOfPair = new Map(byRound.map((match) => [`${match.home}:${match.away}`, match.round]))
   const unmatchedMatches = advancedMatches.length - cachedXgMatches.length
@@ -259,8 +288,7 @@ export function runXgBlendAblation(): XgBlendAblation {
   const testRounds = [...new Set(byRound.map(({ round }) => round))].sort((left, right) => left - right)
     .filter((round) => eligible && round >= 2)
 
-  const rounds: XgBlendRoundScore[] = []
-  const totals = new Map<number, { weighted: number; matches: number }>()
+  const folds: XgBlendFold[] = []
   for (const round of testRounds) {
     const test = byRound.filter((match) => match.round === round)
     if (test.length === 0) continue
@@ -274,14 +302,26 @@ export function runXgBlendAblation(): XgBlendAblation {
       sourceOrdinal: match.source === 'football-data' ? Number(match.sourceRef.replace('csv-line-', '')) : 10_000 + match.round,
     }))]
     const trainingXg = cachedXgMatches.filter((match) => (roundOfPair.get(`${match.home}:${match.away}`) ?? Number.POSITIVE_INFINITY) < round)
-    const brierByWeight = scoreRound(trainingGoals, trainingXg, test, 'home-away', productionShrinkage(), XG_BLEND_CANDIDATES)
+    folds.push({ round, trainingGoals, trainingXg, test })
+  }
+  return { folds, unmatchedMatches, coveredMatches: cachedXgMatches.length, eligible }
+}
+
+export function runXgBlendAblation(): XgBlendAblation {
+  if (cachedXgBlendAblation) return cachedXgBlendAblation
+  const { folds, unmatchedMatches, coveredMatches, eligible } = xgBlendWalkForwardFolds()
+  const shrinkageMatches = productionShrinkage()
+  const rounds: XgBlendRoundScore[] = []
+  const totals = new Map<number, { weighted: number; matches: number }>()
+  for (const fold of folds) {
+    const brierByWeight = scoreRound(fold.trainingGoals, fold.trainingXg, fold.test, 'home-away', shrinkageMatches, XG_BLEND_CANDIDATES)
     for (const [weight, brier] of brierByWeight) {
       const totalsEntry = totals.get(weight) ?? { weighted: 0, matches: 0 }
-      totalsEntry.weighted += brier * test.length
-      totalsEntry.matches += test.length
+      totalsEntry.weighted += brier * fold.test.length
+      totalsEntry.matches += fold.test.length
       totals.set(weight, totalsEntry)
     }
-    rounds.push({ round, matches: test.length, brierByWeight })
+    rounds.push({ round: fold.round, matches: fold.test.length, brierByWeight })
   }
 
   const brierByWeight = new Map<number, number>([...totals.entries()].map(([weight, { weighted, matches }]) => [weight, matches > 0 ? weighted / matches : 0]))
@@ -290,7 +330,7 @@ export function runXgBlendAblation(): XgBlendAblation {
     if ((brierByWeight.get(weight) ?? Number.POSITIVE_INFINITY) < (brierByWeight.get(bestWeight) ?? Number.POSITIVE_INFINITY)) bestWeight = weight
   }
   cachedXgBlendAblation = {
-    coveredMatches: cachedXgMatches.length,
+    coveredMatches,
     unmatchedMatches,
     rounds,
     brierByWeight,
