@@ -19,18 +19,18 @@ export function HeroSection({ leader }: { leader: Standing }): JSX.Element {
   const leaderClub = currentClubs.find((club) => club.club === leader.club) ?? currentClubs[0]!
   const goalDifference = leaderClub.goalsFor - leaderClub.goalsAgainst
   const form = buildLeaderForm(leaderClub.id)
-  const sparklinePoints = (() => {
+  const sparklineCoords = (() => {
     const byRound = form.byRound
-    if (byRound.length === 0) return ''
+    if (byRound.length === 0) return []
     const maxC = Math.max(...byRound.map((entry) => entry.cumulative), 1)
-    return byRound
-      .map((entry, index) => {
-        const x = byRound.length === 1 ? 2 : 2 + (index / (byRound.length - 1)) * 96
-        const y = 30 - (entry.cumulative / maxC) * 26
-        return `${x.toFixed(1)},${y.toFixed(1)}`
-      })
-      .join(' ')
+    return byRound.map((entry, index) => {
+      const x = byRound.length === 1 ? 2 : 2 + (index / (byRound.length - 1)) * 96
+      const y = 30 - (entry.cumulative / maxC) * 26
+      return { x, y }
+    })
   })()
+  const sparklinePoints = sparklineCoords.map(({ x, y }) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ')
+  const lastSparklinePoint = sparklineCoords[sparklineCoords.length - 1]
   const finalPoints = form.byRound.length > 0 ? form.byRound[form.byRound.length - 1]!.cumulative : 0
 
   return (
@@ -83,7 +83,10 @@ export function HeroSection({ leader }: { leader: Standing }): JSX.Element {
                 role="img"
                 aria-label={`Pontos acumulados do líder por rodada: ${finalPoints} pontos ao fim de ${form.byRound.length} rodadas`}
               >
-                <polyline points={sparklinePoints} fill="none" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+                <polyline points={sparklinePoints} fill="none" strokeWidth="2.2" vectorEffect="non-scaling-stroke" />
+                {lastSparklinePoint && (
+                  <circle cx={lastSparklinePoint.x} cy={lastSparklinePoint.y} r="2" fill="currentColor" />
+                )}
               </svg>
             )}
           </div>

@@ -99,7 +99,7 @@ export default function Calendar2027() {
                 <span className="br27-month-bar" aria-hidden="true">
                   <span
                     className="br27-month-fill"
-                    style={{ width: `${maxMonthCount > 0 ? Math.round((month.count / maxMonthCount) * 100) : 0}%` }}
+                    style={{ height: `${maxMonthCount > 0 ? Math.round((month.count / maxMonthCount) * 100) : 0}%` }}
                   />
                 </span>
                 <span className="br27-month-label" aria-hidden="true">{month.label} {month.count}</span>
