@@ -1,0 +1,4013 @@
+{
+  "year": 2027,
+  "kind": "basic",
+  "url": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/Tabela_Basica_Brasileiro_Serie_A_2027_f920fb0603.pdf",
+  "article": "https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro/serie-a/cbf-divulga-tabela-do-campeonato-brasileiro-serie-a-2027",
+  "sha256": "b5706aefcd4bc7a0fb8cfa47750a74555987db3042bb1e398856c826edddef20",
+  "issued": "2026-12-19",
+  "collected": "2026-12-23",
+  "clubs": {
+    "athletico-pr": "Athletico-PR",
+    "atletico-mg": "Atlético-MG",
+    "bahia": "Bahia",
+    "corinthians": "Corinthians",
+    "coritiba": "Coritiba",
+    "cruzeiro": "Cruzeiro",
+    "flamengo": "Flamengo",
+    "fluminense": "Fluminense",
+    "fortaleza": "Fortaleza",
+    "gremio": "Grêmio",
+    "juventude": "Juventude",
+    "mirassol": "Mirassol",
+    "novorizontino": "Novorizontino",
+    "palmeiras": "Palmeiras",
+    "bragantino": "Red Bull Bragantino",
+    "santos": "Santos",
+    "sao-paulo": "São Paulo",
+    "vasco": "Vasco da Gama",
+    "vila-nova": "Vila Nova",
+    "vitoria": "Vitória"
+  },
+  "fixtures": [
+    {
+      "ref": "001",
+      "round": 1,
+      "home": "fluminense",
+      "away": "mirassol",
+      "dates": [
+        "2027-01-27",
+        "2027-01-28"
+      ]
+    },
+    {
+      "ref": "002",
+      "round": 1,
+      "home": "vasco",
+      "away": "corinthians",
+      "dates": [
+        "2027-01-27",
+        "2027-01-28"
+      ]
+    },
+    {
+      "ref": "003",
+      "round": 1,
+      "home": "palmeiras",
+      "away": "fortaleza",
+      "dates": [
+        "2027-01-27",
+        "2027-01-28"
+      ]
+    },
+    {
+      "ref": "004",
+      "round": 1,
+      "home": "sao-paulo",
+      "away": "bahia",
+      "dates": [
+        "2027-01-27",
+        "2027-01-28"
+      ]
+    },
+    {
+      "ref": "005",
+      "round": 1,
+      "home": "novorizontino",
+      "away": "coritiba",
+      "dates": [
+        "2027-01-27",
+        "2027-01-28"
+      ]
+    },
+    {
+      "ref": "006",
+      "round": 1,
+      "home": "atletico-mg",
+      "away": "juventude",
+      "dates": [
+        "2027-01-27",
+        "2027-01-28"
+      ]
+    },
+    {
+      "ref": "007",
+      "round": 1,
+      "home": "gremio",
+      "away": "bragantino",
+      "dates": [
+        "2027-01-27",
+        "2027-01-28"
+      ]
+    },
+    {
+      "ref": "008",
+      "round": 1,
+      "home": "athletico-pr",
+      "away": "santos",
+      "dates": [
+        "2027-01-27",
+        "2027-01-28"
+      ]
+    },
+    {
+      "ref": "009",
+      "round": 1,
+      "home": "vitoria",
+      "away": "cruzeiro",
+      "dates": [
+        "2027-01-27",
+        "2027-01-28"
+      ]
+    },
+    {
+      "ref": "010",
+      "round": 1,
+      "home": "vila-nova",
+      "away": "flamengo",
+      "dates": [
+        "2027-01-27",
+        "2027-01-28"
+      ]
+    },
+    {
+      "ref": "011",
+      "round": 2,
+      "home": "flamengo",
+      "away": "athletico-pr",
+      "dates": [
+        "2027-02-03",
+        "2027-02-04"
+      ]
+    },
+    {
+      "ref": "012",
+      "round": 2,
+      "home": "bragantino",
+      "away": "vitoria",
+      "dates": [
+        "2027-02-03",
+        "2027-02-04"
+      ]
+    },
+    {
+      "ref": "013",
+      "round": 2,
+      "home": "corinthians",
+      "away": "fluminense",
+      "dates": [
+        "2027-02-03",
+        "2027-02-04"
+      ]
+    },
+    {
+      "ref": "014",
+      "round": 2,
+      "home": "santos",
+      "away": "atletico-mg",
+      "dates": [
+        "2027-02-03",
+        "2027-02-04"
+      ]
+    },
+    {
+      "ref": "015",
+      "round": 2,
+      "home": "mirassol",
+      "away": "gremio",
+      "dates": [
+        "2027-02-03",
+        "2027-02-04"
+      ]
+    },
+    {
+      "ref": "016",
+      "round": 2,
+      "home": "cruzeiro",
+      "away": "palmeiras",
+      "dates": [
+        "2027-02-03",
+        "2027-02-04"
+      ]
+    },
+    {
+      "ref": "017",
+      "round": 2,
+      "home": "juventude",
+      "away": "sao-paulo",
+      "dates": [
+        "2027-02-03",
+        "2027-02-04"
+      ]
+    },
+    {
+      "ref": "018",
+      "round": 2,
+      "home": "coritiba",
+      "away": "vasco",
+      "dates": [
+        "2027-02-03",
+        "2027-02-04"
+      ]
+    },
+    {
+      "ref": "019",
+      "round": 2,
+      "home": "bahia",
+      "away": "novorizontino",
+      "dates": [
+        "2027-02-03",
+        "2027-02-04"
+      ]
+    },
+    {
+      "ref": "020",
+      "round": 2,
+      "home": "fortaleza",
+      "away": "vila-nova",
+      "dates": [
+        "2027-02-03",
+        "2027-02-04"
+      ]
+    },
+    {
+      "ref": "021",
+      "round": 3,
+      "home": "fluminense",
+      "away": "bahia",
+      "dates": [
+        "2027-02-10",
+        "2027-02-11"
+      ]
+    },
+    {
+      "ref": "022",
+      "round": 3,
+      "home": "bragantino",
+      "away": "mirassol",
+      "dates": [
+        "2027-02-10",
+        "2027-02-11"
+      ]
+    },
+    {
+      "ref": "023",
+      "round": 3,
+      "home": "palmeiras",
+      "away": "vasco",
+      "dates": [
+        "2027-02-10",
+        "2027-02-11"
+      ]
+    },
+    {
+      "ref": "024",
+      "round": 3,
+      "home": "sao-paulo",
+      "away": "cruzeiro",
+      "dates": [
+        "2027-02-10",
+        "2027-02-11"
+      ]
+    },
+    {
+      "ref": "025",
+      "round": 3,
+      "home": "novorizontino",
+      "away": "santos",
+      "dates": [
+        "2027-02-10",
+        "2027-02-11"
+      ]
+    },
+    {
+      "ref": "026",
+      "round": 3,
+      "home": "atletico-mg",
+      "away": "corinthians",
+      "dates": [
+        "2027-02-10",
+        "2027-02-11"
+      ]
+    },
+    {
+      "ref": "027",
+      "round": 3,
+      "home": "gremio",
+      "away": "flamengo",
+      "dates": [
+        "2027-02-10",
+        "2027-02-11"
+      ]
+    },
+    {
+      "ref": "028",
+      "round": 3,
+      "home": "athletico-pr",
+      "away": "juventude",
+      "dates": [
+        "2027-02-10",
+        "2027-02-11"
+      ]
+    },
+    {
+      "ref": "029",
+      "round": 3,
+      "home": "vitoria",
+      "away": "vila-nova",
+      "dates": [
+        "2027-02-10",
+        "2027-02-11"
+      ]
+    },
+    {
+      "ref": "030",
+      "round": 3,
+      "home": "fortaleza",
+      "away": "coritiba",
+      "dates": [
+        "2027-02-10",
+        "2027-02-11"
+      ]
+    },
+    {
+      "ref": "031",
+      "round": 4,
+      "home": "flamengo",
+      "away": "fortaleza",
+      "dates": [
+        "2027-02-17",
+        "2027-02-18"
+      ]
+    },
+    {
+      "ref": "032",
+      "round": 4,
+      "home": "vasco",
+      "away": "novorizontino",
+      "dates": [
+        "2027-02-17",
+        "2027-02-18"
+      ]
+    },
+    {
+      "ref": "033",
+      "round": 4,
+      "home": "corinthians",
+      "away": "bragantino",
+      "dates": [
+        "2027-02-17",
+        "2027-02-18"
+      ]
+    },
+    {
+      "ref": "034",
+      "round": 4,
+      "home": "santos",
+      "away": "vitoria",
+      "dates": [
+        "2027-02-17",
+        "2027-02-18"
+      ]
+    },
+    {
+      "ref": "035",
+      "round": 4,
+      "home": "mirassol",
+      "away": "sao-paulo",
+      "dates": [
+        "2027-02-17",
+        "2027-02-18"
+      ]
+    },
+    {
+      "ref": "036",
+      "round": 4,
+      "home": "cruzeiro",
+      "away": "fluminense",
+      "dates": [
+        "2027-02-17",
+        "2027-02-18"
+      ]
+    },
+    {
+      "ref": "037",
+      "round": 4,
+      "home": "juventude",
+      "away": "palmeiras",
+      "dates": [
+        "2027-02-17",
+        "2027-02-18"
+      ]
+    },
+    {
+      "ref": "038",
+      "round": 4,
+      "home": "coritiba",
+      "away": "gremio",
+      "dates": [
+        "2027-02-17",
+        "2027-02-18"
+      ]
+    },
+    {
+      "ref": "039",
+      "round": 4,
+      "home": "bahia",
+      "away": "atletico-mg",
+      "dates": [
+        "2027-02-17",
+        "2027-02-18"
+      ]
+    },
+    {
+      "ref": "040",
+      "round": 4,
+      "home": "vila-nova",
+      "away": "athletico-pr",
+      "dates": [
+        "2027-02-17",
+        "2027-02-18"
+      ]
+    },
+    {
+      "ref": "041",
+      "round": 5,
+      "home": "fluminense",
+      "away": "gremio",
+      "dates": [
+        "2027-03-10",
+        "2027-03-11"
+      ]
+    },
+    {
+      "ref": "042",
+      "round": 5,
+      "home": "vasco",
+      "away": "flamengo",
+      "dates": [
+        "2027-03-10",
+        "2027-03-11"
+      ]
+    },
+    {
+      "ref": "043",
+      "round": 5,
+      "home": "palmeiras",
+      "away": "mirassol",
+      "dates": [
+        "2027-03-10",
+        "2027-03-11"
+      ]
+    },
+    {
+      "ref": "044",
+      "round": 5,
+      "home": "sao-paulo",
+      "away": "corinthians",
+      "dates": [
+        "2027-03-10",
+        "2027-03-11"
+      ]
+    },
+    {
+      "ref": "045",
+      "round": 5,
+      "home": "novorizontino",
+      "away": "bragantino",
+      "dates": [
+        "2027-03-10",
+        "2027-03-11"
+      ]
+    },
+    {
+      "ref": "046",
+      "round": 5,
+      "home": "atletico-mg",
+      "away": "cruzeiro",
+      "dates": [
+        "2027-03-10",
+        "2027-03-11"
+      ]
+    },
+    {
+      "ref": "047",
+      "round": 5,
+      "home": "juventude",
+      "away": "vila-nova",
+      "dates": [
+        "2027-03-10",
+        "2027-03-11"
+      ]
+    },
+    {
+      "ref": "048",
+      "round": 5,
+      "home": "athletico-pr",
+      "away": "coritiba",
+      "dates": [
+        "2027-03-10",
+        "2027-03-11"
+      ]
+    },
+    {
+      "ref": "049",
+      "round": 5,
+      "home": "bahia",
+      "away": "vitoria",
+      "dates": [
+        "2027-03-10",
+        "2027-03-11"
+      ]
+    },
+    {
+      "ref": "050",
+      "round": 5,
+      "home": "fortaleza",
+      "away": "santos",
+      "dates": [
+        "2027-03-10",
+        "2027-03-11"
+      ]
+    },
+    {
+      "ref": "051",
+      "round": 6,
+      "home": "flamengo",
+      "away": "juventude",
+      "dates": [
+        "2027-03-13",
+        "2027-03-14",
+        "2027-03-15"
+      ]
+    },
+    {
+      "ref": "052",
+      "round": 6,
+      "home": "bragantino",
+      "away": "coritiba",
+      "dates": [
+        "2027-03-13",
+        "2027-03-14",
+        "2027-03-15"
+      ]
+    },
+    {
+      "ref": "053",
+      "round": 6,
+      "home": "corinthians",
+      "away": "novorizontino",
+      "dates": [
+        "2027-03-13",
+        "2027-03-14",
+        "2027-03-15"
+      ]
+    },
+    {
+      "ref": "054",
+      "round": 6,
+      "home": "santos",
+      "away": "palmeiras",
+      "dates": [
+        "2027-03-13",
+        "2027-03-14",
+        "2027-03-15"
+      ]
+    },
+    {
+      "ref": "055",
+      "round": 6,
+      "home": "mirassol",
+      "away": "fortaleza",
+      "dates": [
+        "2027-03-13",
+        "2027-03-14",
+        "2027-03-15"
+      ]
+    },
+    {
+      "ref": "056",
+      "round": 6,
+      "home": "cruzeiro",
+      "away": "bahia",
+      "dates": [
+        "2027-03-13",
+        "2027-03-14",
+        "2027-03-15"
+      ]
+    },
+    {
+      "ref": "057",
+      "round": 6,
+      "home": "gremio",
+      "away": "atletico-mg",
+      "dates": [
+        "2027-03-13",
+        "2027-03-14",
+        "2027-03-15"
+      ]
+    },
+    {
+      "ref": "058",
+      "round": 6,
+      "home": "athletico-pr",
+      "away": "fluminense",
+      "dates": [
+        "2027-03-13",
+        "2027-03-14",
+        "2027-03-15"
+      ]
+    },
+    {
+      "ref": "059",
+      "round": 6,
+      "home": "vitoria",
+      "away": "sao-paulo",
+      "dates": [
+        "2027-03-13",
+        "2027-03-14",
+        "2027-03-15"
+      ]
+    },
+    {
+      "ref": "060",
+      "round": 6,
+      "home": "vila-nova",
+      "away": "vasco",
+      "dates": [
+        "2027-03-13",
+        "2027-03-14",
+        "2027-03-15"
+      ]
+    },
+    {
+      "ref": "061",
+      "round": 7,
+      "home": "fluminense",
+      "away": "vila-nova",
+      "dates": [
+        "2027-03-20",
+        "2027-03-21"
+      ]
+    },
+    {
+      "ref": "062",
+      "round": 7,
+      "home": "vasco",
+      "away": "athletico-pr",
+      "dates": [
+        "2027-03-20",
+        "2027-03-21"
+      ]
+    },
+    {
+      "ref": "063",
+      "round": 7,
+      "home": "palmeiras",
+      "away": "flamengo",
+      "dates": [
+        "2027-03-20",
+        "2027-03-21"
+      ]
+    },
+    {
+      "ref": "064",
+      "round": 7,
+      "home": "sao-paulo",
+      "away": "gremio",
+      "dates": [
+        "2027-03-20",
+        "2027-03-21"
+      ]
+    },
+    {
+      "ref": "065",
+      "round": 7,
+      "home": "novorizontino",
+      "away": "vitoria",
+      "dates": [
+        "2027-03-20",
+        "2027-03-21"
+      ]
+    },
+    {
+      "ref": "066",
+      "round": 7,
+      "home": "atletico-mg",
+      "away": "bragantino",
+      "dates": [
+        "2027-03-20",
+        "2027-03-21"
+      ]
+    },
+    {
+      "ref": "067",
+      "round": 7,
+      "home": "juventude",
+      "away": "cruzeiro",
+      "dates": [
+        "2027-03-20",
+        "2027-03-21"
+      ]
+    },
+    {
+      "ref": "068",
+      "round": 7,
+      "home": "coritiba",
+      "away": "mirassol",
+      "dates": [
+        "2027-03-20",
+        "2027-03-21"
+      ]
+    },
+    {
+      "ref": "069",
+      "round": 7,
+      "home": "bahia",
+      "away": "santos",
+      "dates": [
+        "2027-03-20",
+        "2027-03-21"
+      ]
+    },
+    {
+      "ref": "070",
+      "round": 7,
+      "home": "fortaleza",
+      "away": "corinthians",
+      "dates": [
+        "2027-03-20",
+        "2027-03-21"
+      ]
+    },
+    {
+      "ref": "071",
+      "round": 8,
+      "home": "fluminense",
+      "away": "atletico-mg",
+      "dates": [
+        "2027-03-31",
+        "2027-04-01"
+      ]
+    },
+    {
+      "ref": "072",
+      "round": 8,
+      "home": "bragantino",
+      "away": "sao-paulo",
+      "dates": [
+        "2027-03-31",
+        "2027-04-01"
+      ]
+    },
+    {
+      "ref": "073",
+      "round": 8,
+      "home": "corinthians",
+      "away": "coritiba",
+      "dates": [
+        "2027-03-31",
+        "2027-04-01"
+      ]
+    },
+    {
+      "ref": "074",
+      "round": 8,
+      "home": "santos",
+      "away": "flamengo",
+      "dates": [
+        "2027-03-31",
+        "2027-04-01"
+      ]
+    },
+    {
+      "ref": "075",
+      "round": 8,
+      "home": "mirassol",
+      "away": "bahia",
+      "dates": [
+        "2027-03-31",
+        "2027-04-01"
+      ]
+    },
+    {
+      "ref": "076",
+      "round": 8,
+      "home": "cruzeiro",
+      "away": "vasco",
+      "dates": [
+        "2027-03-31",
+        "2027-04-01"
+      ]
+    },
+    {
+      "ref": "077",
+      "round": 8,
+      "home": "gremio",
+      "away": "fortaleza",
+      "dates": [
+        "2027-03-31",
+        "2027-04-01"
+      ]
+    },
+    {
+      "ref": "078",
+      "round": 8,
+      "home": "athletico-pr",
+      "away": "novorizontino",
+      "dates": [
+        "2027-03-31",
+        "2027-04-01"
+      ]
+    },
+    {
+      "ref": "079",
+      "round": 8,
+      "home": "vitoria",
+      "away": "juventude",
+      "dates": [
+        "2027-03-31",
+        "2027-04-01"
+      ]
+    },
+    {
+      "ref": "080",
+      "round": 8,
+      "home": "vila-nova",
+      "away": "palmeiras",
+      "dates": [
+        "2027-03-31",
+        "2027-04-01"
+      ]
+    },
+    {
+      "ref": "081",
+      "round": 9,
+      "home": "flamengo",
+      "away": "cruzeiro",
+      "dates": [
+        "2027-04-03",
+        "2027-04-04",
+        "2027-04-05"
+      ]
+    },
+    {
+      "ref": "082",
+      "round": 9,
+      "home": "vasco",
+      "away": "gremio",
+      "dates": [
+        "2027-04-03",
+        "2027-04-04",
+        "2027-04-05"
+      ]
+    },
+    {
+      "ref": "083",
+      "round": 9,
+      "home": "palmeiras",
+      "away": "athletico-pr",
+      "dates": [
+        "2027-04-03",
+        "2027-04-04",
+        "2027-04-05"
+      ]
+    },
+    {
+      "ref": "084",
+      "round": 9,
+      "home": "santos",
+      "away": "sao-paulo",
+      "dates": [
+        "2027-04-03",
+        "2027-04-04",
+        "2027-04-05"
+      ]
+    },
+    {
+      "ref": "085",
+      "round": 9,
+      "home": "novorizontino",
+      "away": "mirassol",
+      "dates": [
+        "2027-04-03",
+        "2027-04-04",
+        "2027-04-05"
+      ]
+    },
+    {
+      "ref": "086",
+      "round": 9,
+      "home": "atletico-mg",
+      "away": "vitoria",
+      "dates": [
+        "2027-04-03",
+        "2027-04-04",
+        "2027-04-05"
+      ]
+    },
+    {
+      "ref": "087",
+      "round": 9,
+      "home": "juventude",
+      "away": "fluminense",
+      "dates": [
+        "2027-04-03",
+        "2027-04-04",
+        "2027-04-05"
+      ]
+    },
+    {
+      "ref": "088",
+      "round": 9,
+      "home": "coritiba",
+      "away": "vila-nova",
+      "dates": [
+        "2027-04-03",
+        "2027-04-04",
+        "2027-04-05"
+      ]
+    },
+    {
+      "ref": "089",
+      "round": 9,
+      "home": "bahia",
+      "away": "corinthians",
+      "dates": [
+        "2027-04-03",
+        "2027-04-04",
+        "2027-04-05"
+      ]
+    },
+    {
+      "ref": "090",
+      "round": 9,
+      "home": "fortaleza",
+      "away": "bragantino",
+      "dates": [
+        "2027-04-03",
+        "2027-04-04",
+        "2027-04-05"
+      ]
+    },
+    {
+      "ref": "091",
+      "round": 10,
+      "home": "fluminense",
+      "away": "flamengo",
+      "dates": [
+        "2027-04-10",
+        "2027-04-11",
+        "2027-04-12"
+      ]
+    },
+    {
+      "ref": "092",
+      "round": 10,
+      "home": "bragantino",
+      "away": "juventude",
+      "dates": [
+        "2027-04-10",
+        "2027-04-11",
+        "2027-04-12"
+      ]
+    },
+    {
+      "ref": "093",
+      "round": 10,
+      "home": "palmeiras",
+      "away": "corinthians",
+      "dates": [
+        "2027-04-10",
+        "2027-04-11",
+        "2027-04-12"
+      ]
+    },
+    {
+      "ref": "094",
+      "round": 10,
+      "home": "sao-paulo",
+      "away": "novorizontino",
+      "dates": [
+        "2027-04-10",
+        "2027-04-11",
+        "2027-04-12"
+      ]
+    },
+    {
+      "ref": "095",
+      "round": 10,
+      "home": "mirassol",
+      "away": "cruzeiro",
+      "dates": [
+        "2027-04-10",
+        "2027-04-11",
+        "2027-04-12"
+      ]
+    },
+    {
+      "ref": "096",
+      "round": 10,
+      "home": "atletico-mg",
+      "away": "coritiba",
+      "dates": [
+        "2027-04-10",
+        "2027-04-11",
+        "2027-04-12"
+      ]
+    },
+    {
+      "ref": "097",
+      "round": 10,
+      "home": "gremio",
+      "away": "santos",
+      "dates": [
+        "2027-04-10",
+        "2027-04-11",
+        "2027-04-12"
+      ]
+    },
+    {
+      "ref": "098",
+      "round": 10,
+      "home": "athletico-pr",
+      "away": "fortaleza",
+      "dates": [
+        "2027-04-10",
+        "2027-04-11",
+        "2027-04-12"
+      ]
+    },
+    {
+      "ref": "099",
+      "round": 10,
+      "home": "vitoria",
+      "away": "vasco",
+      "dates": [
+        "2027-04-10",
+        "2027-04-11",
+        "2027-04-12"
+      ]
+    },
+    {
+      "ref": "100",
+      "round": 10,
+      "home": "vila-nova",
+      "away": "bahia",
+      "dates": [
+        "2027-04-10",
+        "2027-04-11",
+        "2027-04-12"
+      ]
+    },
+    {
+      "ref": "101",
+      "round": 11,
+      "home": "flamengo",
+      "away": "vitoria",
+      "dates": [
+        "2027-04-17",
+        "2027-04-18",
+        "2027-04-19"
+      ]
+    },
+    {
+      "ref": "102",
+      "round": 11,
+      "home": "vasco",
+      "away": "atletico-mg",
+      "dates": [
+        "2027-04-17",
+        "2027-04-18",
+        "2027-04-19"
+      ]
+    },
+    {
+      "ref": "103",
+      "round": 11,
+      "home": "corinthians",
+      "away": "vila-nova",
+      "dates": [
+        "2027-04-17",
+        "2027-04-18",
+        "2027-04-19"
+      ]
+    },
+    {
+      "ref": "104",
+      "round": 11,
+      "home": "santos",
+      "away": "mirassol",
+      "dates": [
+        "2027-04-17",
+        "2027-04-18",
+        "2027-04-19"
+      ]
+    },
+    {
+      "ref": "105",
+      "round": 11,
+      "home": "novorizontino",
+      "away": "palmeiras",
+      "dates": [
+        "2027-04-17",
+        "2027-04-18",
+        "2027-04-19"
+      ]
+    },
+    {
+      "ref": "106",
+      "round": 11,
+      "home": "cruzeiro",
+      "away": "athletico-pr",
+      "dates": [
+        "2027-04-17",
+        "2027-04-18",
+        "2027-04-19"
+      ]
+    },
+    {
+      "ref": "107",
+      "round": 11,
+      "home": "juventude",
+      "away": "gremio",
+      "dates": [
+        "2027-04-17",
+        "2027-04-18",
+        "2027-04-19"
+      ]
+    },
+    {
+      "ref": "108",
+      "round": 11,
+      "home": "coritiba",
+      "away": "sao-paulo",
+      "dates": [
+        "2027-04-17",
+        "2027-04-18",
+        "2027-04-19"
+      ]
+    },
+    {
+      "ref": "109",
+      "round": 11,
+      "home": "bahia",
+      "away": "bragantino",
+      "dates": [
+        "2027-04-17",
+        "2027-04-18",
+        "2027-04-19"
+      ]
+    },
+    {
+      "ref": "110",
+      "round": 11,
+      "home": "fortaleza",
+      "away": "fluminense",
+      "dates": [
+        "2027-04-17",
+        "2027-04-18",
+        "2027-04-19"
+      ]
+    },
+    {
+      "ref": "111",
+      "round": 12,
+      "home": "fluminense",
+      "away": "santos",
+      "dates": [
+        "2027-04-24",
+        "2027-04-25",
+        "2027-04-26"
+      ]
+    },
+    {
+      "ref": "112",
+      "round": 12,
+      "home": "bragantino",
+      "away": "cruzeiro",
+      "dates": [
+        "2027-04-24",
+        "2027-04-25",
+        "2027-04-26"
+      ]
+    },
+    {
+      "ref": "113",
+      "round": 12,
+      "home": "corinthians",
+      "away": "juventude",
+      "dates": [
+        "2027-04-24",
+        "2027-04-25",
+        "2027-04-26"
+      ]
+    },
+    {
+      "ref": "114",
+      "round": 12,
+      "home": "sao-paulo",
+      "away": "vasco",
+      "dates": [
+        "2027-04-24",
+        "2027-04-25",
+        "2027-04-26"
+      ]
+    },
+    {
+      "ref": "115",
+      "round": 12,
+      "home": "mirassol",
+      "away": "flamengo",
+      "dates": [
+        "2027-04-24",
+        "2027-04-25",
+        "2027-04-26"
+      ]
+    },
+    {
+      "ref": "116",
+      "round": 12,
+      "home": "atletico-mg",
+      "away": "vila-nova",
+      "dates": [
+        "2027-04-24",
+        "2027-04-25",
+        "2027-04-26"
+      ]
+    },
+    {
+      "ref": "117",
+      "round": 12,
+      "home": "gremio",
+      "away": "athletico-pr",
+      "dates": [
+        "2027-04-24",
+        "2027-04-25",
+        "2027-04-26"
+      ]
+    },
+    {
+      "ref": "118",
+      "round": 12,
+      "home": "coritiba",
+      "away": "bahia",
+      "dates": [
+        "2027-04-24",
+        "2027-04-25",
+        "2027-04-26"
+      ]
+    },
+    {
+      "ref": "119",
+      "round": 12,
+      "home": "vitoria",
+      "away": "palmeiras",
+      "dates": [
+        "2027-04-24",
+        "2027-04-25",
+        "2027-04-26"
+      ]
+    },
+    {
+      "ref": "120",
+      "round": 12,
+      "home": "fortaleza",
+      "away": "novorizontino",
+      "dates": [
+        "2027-04-24",
+        "2027-04-25",
+        "2027-04-26"
+      ]
+    },
+    {
+      "ref": "121",
+      "round": 13,
+      "home": "flamengo",
+      "away": "corinthians",
+      "dates": [
+        "2027-05-01",
+        "2027-05-02",
+        "2027-05-03"
+      ]
+    },
+    {
+      "ref": "122",
+      "round": 13,
+      "home": "vasco",
+      "away": "bragantino",
+      "dates": [
+        "2027-05-01",
+        "2027-05-02",
+        "2027-05-03"
+      ]
+    },
+    {
+      "ref": "123",
+      "round": 13,
+      "home": "palmeiras",
+      "away": "atletico-mg",
+      "dates": [
+        "2027-05-01",
+        "2027-05-02",
+        "2027-05-03"
+      ]
+    },
+    {
+      "ref": "124",
+      "round": 13,
+      "home": "santos",
+      "away": "coritiba",
+      "dates": [
+        "2027-05-01",
+        "2027-05-02",
+        "2027-05-03"
+      ]
+    },
+    {
+      "ref": "125",
+      "round": 13,
+      "home": "novorizontino",
+      "away": "fluminense",
+      "dates": [
+        "2027-05-01",
+        "2027-05-02",
+        "2027-05-03"
+      ]
+    },
+    {
+      "ref": "126",
+      "round": 13,
+      "home": "cruzeiro",
+      "away": "gremio",
+      "dates": [
+        "2027-05-01",
+        "2027-05-02",
+        "2027-05-03"
+      ]
+    },
+    {
+      "ref": "127",
+      "round": 13,
+      "home": "juventude",
+      "away": "mirassol",
+      "dates": [
+        "2027-05-01",
+        "2027-05-02",
+        "2027-05-03"
+      ]
+    },
+    {
+      "ref": "128",
+      "round": 13,
+      "home": "athletico-pr",
+      "away": "vitoria",
+      "dates": [
+        "2027-05-01",
+        "2027-05-02",
+        "2027-05-03"
+      ]
+    },
+    {
+      "ref": "129",
+      "round": 13,
+      "home": "bahia",
+      "away": "fortaleza",
+      "dates": [
+        "2027-05-01",
+        "2027-05-02",
+        "2027-05-03"
+      ]
+    },
+    {
+      "ref": "130",
+      "round": 13,
+      "home": "vila-nova",
+      "away": "sao-paulo",
+      "dates": [
+        "2027-05-01",
+        "2027-05-02",
+        "2027-05-03"
+      ]
+    },
+    {
+      "ref": "131",
+      "round": 14,
+      "home": "fluminense",
+      "away": "vasco",
+      "dates": [
+        "2027-05-08",
+        "2027-05-09",
+        "2027-05-10"
+      ]
+    },
+    {
+      "ref": "132",
+      "round": 14,
+      "home": "bragantino",
+      "away": "palmeiras",
+      "dates": [
+        "2027-05-08",
+        "2027-05-09",
+        "2027-05-10"
+      ]
+    },
+    {
+      "ref": "133",
+      "round": 14,
+      "home": "corinthians",
+      "away": "santos",
+      "dates": [
+        "2027-05-08",
+        "2027-05-09",
+        "2027-05-10"
+      ]
+    },
+    {
+      "ref": "134",
+      "round": 14,
+      "home": "sao-paulo",
+      "away": "athletico-pr",
+      "dates": [
+        "2027-05-08",
+        "2027-05-09",
+        "2027-05-10"
+      ]
+    },
+    {
+      "ref": "135",
+      "round": 14,
+      "home": "novorizontino",
+      "away": "vila-nova",
+      "dates": [
+        "2027-05-08",
+        "2027-05-09",
+        "2027-05-10"
+      ]
+    },
+    {
+      "ref": "136",
+      "round": 14,
+      "home": "atletico-mg",
+      "away": "mirassol",
+      "dates": [
+        "2027-05-08",
+        "2027-05-09",
+        "2027-05-10"
+      ]
+    },
+    {
+      "ref": "137",
+      "round": 14,
+      "home": "gremio",
+      "away": "vitoria",
+      "dates": [
+        "2027-05-08",
+        "2027-05-09",
+        "2027-05-10"
+      ]
+    },
+    {
+      "ref": "138",
+      "round": 14,
+      "home": "coritiba",
+      "away": "cruzeiro",
+      "dates": [
+        "2027-05-08",
+        "2027-05-09",
+        "2027-05-10"
+      ]
+    },
+    {
+      "ref": "139",
+      "round": 14,
+      "home": "bahia",
+      "away": "flamengo",
+      "dates": [
+        "2027-05-08",
+        "2027-05-09",
+        "2027-05-10"
+      ]
+    },
+    {
+      "ref": "140",
+      "round": 14,
+      "home": "fortaleza",
+      "away": "juventude",
+      "dates": [
+        "2027-05-08",
+        "2027-05-09",
+        "2027-05-10"
+      ]
+    },
+    {
+      "ref": "141",
+      "round": 15,
+      "home": "flamengo",
+      "away": "novorizontino",
+      "dates": [
+        "2027-05-15",
+        "2027-05-16",
+        "2027-05-17"
+      ]
+    },
+    {
+      "ref": "142",
+      "round": 15,
+      "home": "vasco",
+      "away": "bahia",
+      "dates": [
+        "2027-05-15",
+        "2027-05-16",
+        "2027-05-17"
+      ]
+    },
+    {
+      "ref": "143",
+      "round": 15,
+      "home": "palmeiras",
+      "away": "sao-paulo",
+      "dates": [
+        "2027-05-15",
+        "2027-05-16",
+        "2027-05-17"
+      ]
+    },
+    {
+      "ref": "144",
+      "round": 15,
+      "home": "santos",
+      "away": "bragantino",
+      "dates": [
+        "2027-05-15",
+        "2027-05-16",
+        "2027-05-17"
+      ]
+    },
+    {
+      "ref": "145",
+      "round": 15,
+      "home": "mirassol",
+      "away": "corinthians",
+      "dates": [
+        "2027-05-15",
+        "2027-05-16",
+        "2027-05-17"
+      ]
+    },
+    {
+      "ref": "146",
+      "round": 15,
+      "home": "cruzeiro",
+      "away": "fortaleza",
+      "dates": [
+        "2027-05-15",
+        "2027-05-16",
+        "2027-05-17"
+      ]
+    },
+    {
+      "ref": "147",
+      "round": 15,
+      "home": "juventude",
+      "away": "coritiba",
+      "dates": [
+        "2027-05-15",
+        "2027-05-16",
+        "2027-05-17"
+      ]
+    },
+    {
+      "ref": "148",
+      "round": 15,
+      "home": "athletico-pr",
+      "away": "atletico-mg",
+      "dates": [
+        "2027-05-15",
+        "2027-05-16",
+        "2027-05-17"
+      ]
+    },
+    {
+      "ref": "149",
+      "round": 15,
+      "home": "vitoria",
+      "away": "fluminense",
+      "dates": [
+        "2027-05-15",
+        "2027-05-16",
+        "2027-05-17"
+      ]
+    },
+    {
+      "ref": "150",
+      "round": 15,
+      "home": "vila-nova",
+      "away": "gremio",
+      "dates": [
+        "2027-05-15",
+        "2027-05-16",
+        "2027-05-17"
+      ]
+    },
+    {
+      "ref": "151",
+      "round": 16,
+      "home": "fluminense",
+      "away": "palmeiras",
+      "dates": [
+        "2027-05-22",
+        "2027-05-23",
+        "2027-05-24"
+      ]
+    },
+    {
+      "ref": "152",
+      "round": 16,
+      "home": "bragantino",
+      "away": "vila-nova",
+      "dates": [
+        "2027-05-22",
+        "2027-05-23",
+        "2027-05-24"
+      ]
+    },
+    {
+      "ref": "153",
+      "round": 16,
+      "home": "corinthians",
+      "away": "cruzeiro",
+      "dates": [
+        "2027-05-22",
+        "2027-05-23",
+        "2027-05-24"
+      ]
+    },
+    {
+      "ref": "154",
+      "round": 16,
+      "home": "santos",
+      "away": "juventude",
+      "dates": [
+        "2027-05-22",
+        "2027-05-23",
+        "2027-05-24"
+      ]
+    },
+    {
+      "ref": "155",
+      "round": 16,
+      "home": "mirassol",
+      "away": "vasco",
+      "dates": [
+        "2027-05-22",
+        "2027-05-23",
+        "2027-05-24"
+      ]
+    },
+    {
+      "ref": "156",
+      "round": 16,
+      "home": "atletico-mg",
+      "away": "sao-paulo",
+      "dates": [
+        "2027-05-22",
+        "2027-05-23",
+        "2027-05-24"
+      ]
+    },
+    {
+      "ref": "157",
+      "round": 16,
+      "home": "gremio",
+      "away": "novorizontino",
+      "dates": [
+        "2027-05-22",
+        "2027-05-23",
+        "2027-05-24"
+      ]
+    },
+    {
+      "ref": "158",
+      "round": 16,
+      "home": "coritiba",
+      "away": "flamengo",
+      "dates": [
+        "2027-05-22",
+        "2027-05-23",
+        "2027-05-24"
+      ]
+    },
+    {
+      "ref": "159",
+      "round": 16,
+      "home": "bahia",
+      "away": "athletico-pr",
+      "dates": [
+        "2027-05-22",
+        "2027-05-23",
+        "2027-05-24"
+      ]
+    },
+    {
+      "ref": "160",
+      "round": 16,
+      "home": "fortaleza",
+      "away": "vitoria",
+      "dates": [
+        "2027-05-22",
+        "2027-05-23",
+        "2027-05-24"
+      ]
+    },
+    {
+      "ref": "161",
+      "round": 17,
+      "home": "flamengo",
+      "away": "bragantino",
+      "dates": [
+        "2027-05-29",
+        "2027-05-30",
+        "2027-05-31"
+      ]
+    },
+    {
+      "ref": "162",
+      "round": 17,
+      "home": "vasco",
+      "away": "fortaleza",
+      "dates": [
+        "2027-05-29",
+        "2027-05-30",
+        "2027-05-31"
+      ]
+    },
+    {
+      "ref": "163",
+      "round": 17,
+      "home": "palmeiras",
+      "away": "gremio",
+      "dates": [
+        "2027-05-29",
+        "2027-05-30",
+        "2027-05-31"
+      ]
+    },
+    {
+      "ref": "164",
+      "round": 17,
+      "home": "sao-paulo",
+      "away": "fluminense",
+      "dates": [
+        "2027-05-29",
+        "2027-05-30",
+        "2027-05-31"
+      ]
+    },
+    {
+      "ref": "165",
+      "round": 17,
+      "home": "novorizontino",
+      "away": "atletico-mg",
+      "dates": [
+        "2027-05-29",
+        "2027-05-30",
+        "2027-05-31"
+      ]
+    },
+    {
+      "ref": "166",
+      "round": 17,
+      "home": "cruzeiro",
+      "away": "santos",
+      "dates": [
+        "2027-05-29",
+        "2027-05-30",
+        "2027-05-31"
+      ]
+    },
+    {
+      "ref": "167",
+      "round": 17,
+      "home": "juventude",
+      "away": "bahia",
+      "dates": [
+        "2027-05-29",
+        "2027-05-30",
+        "2027-05-31"
+      ]
+    },
+    {
+      "ref": "168",
+      "round": 17,
+      "home": "athletico-pr",
+      "away": "corinthians",
+      "dates": [
+        "2027-05-29",
+        "2027-05-30",
+        "2027-05-31"
+      ]
+    },
+    {
+      "ref": "169",
+      "round": 17,
+      "home": "vitoria",
+      "away": "coritiba",
+      "dates": [
+        "2027-05-29",
+        "2027-05-30",
+        "2027-05-31"
+      ]
+    },
+    {
+      "ref": "170",
+      "round": 17,
+      "home": "vila-nova",
+      "away": "mirassol",
+      "dates": [
+        "2027-05-29",
+        "2027-05-30",
+        "2027-05-31"
+      ]
+    },
+    {
+      "ref": "171",
+      "round": 18,
+      "home": "flamengo",
+      "away": "sao-paulo",
+      "dates": [
+        "2027-06-05",
+        "2027-06-06"
+      ]
+    },
+    {
+      "ref": "172",
+      "round": 18,
+      "home": "bragantino",
+      "away": "fluminense",
+      "dates": [
+        "2027-06-05",
+        "2027-06-06"
+      ]
+    },
+    {
+      "ref": "173",
+      "round": 18,
+      "home": "corinthians",
+      "away": "vitoria",
+      "dates": [
+        "2027-06-05",
+        "2027-06-06"
+      ]
+    },
+    {
+      "ref": "174",
+      "round": 18,
+      "home": "santos",
+      "away": "vila-nova",
+      "dates": [
+        "2027-06-05",
+        "2027-06-06"
+      ]
+    },
+    {
+      "ref": "175",
+      "round": 18,
+      "home": "mirassol",
+      "away": "athletico-pr",
+      "dates": [
+        "2027-06-05",
+        "2027-06-06"
+      ]
+    },
+    {
+      "ref": "176",
+      "round": 18,
+      "home": "cruzeiro",
+      "away": "novorizontino",
+      "dates": [
+        "2027-06-05",
+        "2027-06-06"
+      ]
+    },
+    {
+      "ref": "177",
+      "round": 18,
+      "home": "juventude",
+      "away": "vasco",
+      "dates": [
+        "2027-06-05",
+        "2027-06-06"
+      ]
+    },
+    {
+      "ref": "178",
+      "round": 18,
+      "home": "coritiba",
+      "away": "palmeiras",
+      "dates": [
+        "2027-06-05",
+        "2027-06-06"
+      ]
+    },
+    {
+      "ref": "179",
+      "round": 18,
+      "home": "bahia",
+      "away": "gremio",
+      "dates": [
+        "2027-06-05",
+        "2027-06-06"
+      ]
+    },
+    {
+      "ref": "180",
+      "round": 18,
+      "home": "fortaleza",
+      "away": "atletico-mg",
+      "dates": [
+        "2027-06-05",
+        "2027-06-06"
+      ]
+    },
+    {
+      "ref": "181",
+      "round": 19,
+      "home": "fluminense",
+      "away": "coritiba",
+      "dates": [
+        "2027-06-16",
+        "2027-06-17"
+      ]
+    },
+    {
+      "ref": "182",
+      "round": 19,
+      "home": "vasco",
+      "away": "santos",
+      "dates": [
+        "2027-06-16",
+        "2027-06-17"
+      ]
+    },
+    {
+      "ref": "183",
+      "round": 19,
+      "home": "palmeiras",
+      "away": "bahia",
+      "dates": [
+        "2027-06-16",
+        "2027-06-17"
+      ]
+    },
+    {
+      "ref": "184",
+      "round": 19,
+      "home": "sao-paulo",
+      "away": "fortaleza",
+      "dates": [
+        "2027-06-16",
+        "2027-06-17"
+      ]
+    },
+    {
+      "ref": "185",
+      "round": 19,
+      "home": "novorizontino",
+      "away": "juventude",
+      "dates": [
+        "2027-06-16",
+        "2027-06-17"
+      ]
+    },
+    {
+      "ref": "186",
+      "round": 19,
+      "home": "atletico-mg",
+      "away": "flamengo",
+      "dates": [
+        "2027-06-16",
+        "2027-06-17"
+      ]
+    },
+    {
+      "ref": "187",
+      "round": 19,
+      "home": "gremio",
+      "away": "corinthians",
+      "dates": [
+        "2027-06-16",
+        "2027-06-17"
+      ]
+    },
+    {
+      "ref": "188",
+      "round": 19,
+      "home": "athletico-pr",
+      "away": "bragantino",
+      "dates": [
+        "2027-06-16",
+        "2027-06-17"
+      ]
+    },
+    {
+      "ref": "189",
+      "round": 19,
+      "home": "vitoria",
+      "away": "mirassol",
+      "dates": [
+        "2027-06-16",
+        "2027-06-17"
+      ]
+    },
+    {
+      "ref": "190",
+      "round": 19,
+      "home": "vila-nova",
+      "away": "cruzeiro",
+      "dates": [
+        "2027-06-16",
+        "2027-06-17"
+      ]
+    },
+    {
+      "ref": "191",
+      "round": 20,
+      "home": "flamengo",
+      "away": "vila-nova",
+      "dates": [
+        "2027-07-28",
+        "2027-07-29"
+      ]
+    },
+    {
+      "ref": "192",
+      "round": 20,
+      "home": "bragantino",
+      "away": "gremio",
+      "dates": [
+        "2027-07-28",
+        "2027-07-29"
+      ]
+    },
+    {
+      "ref": "193",
+      "round": 20,
+      "home": "corinthians",
+      "away": "vasco",
+      "dates": [
+        "2027-07-28",
+        "2027-07-29"
+      ]
+    },
+    {
+      "ref": "194",
+      "round": 20,
+      "home": "santos",
+      "away": "athletico-pr",
+      "dates": [
+        "2027-07-28",
+        "2027-07-29"
+      ]
+    },
+    {
+      "ref": "195",
+      "round": 20,
+      "home": "mirassol",
+      "away": "fluminense",
+      "dates": [
+        "2027-07-28",
+        "2027-07-29"
+      ]
+    },
+    {
+      "ref": "196",
+      "round": 20,
+      "home": "cruzeiro",
+      "away": "vitoria",
+      "dates": [
+        "2027-07-28",
+        "2027-07-29"
+      ]
+    },
+    {
+      "ref": "197",
+      "round": 20,
+      "home": "juventude",
+      "away": "atletico-mg",
+      "dates": [
+        "2027-07-28",
+        "2027-07-29"
+      ]
+    },
+    {
+      "ref": "198",
+      "round": 20,
+      "home": "coritiba",
+      "away": "novorizontino",
+      "dates": [
+        "2027-07-28",
+        "2027-07-29"
+      ]
+    },
+    {
+      "ref": "199",
+      "round": 20,
+      "home": "bahia",
+      "away": "sao-paulo",
+      "dates": [
+        "2027-07-28",
+        "2027-07-29"
+      ]
+    },
+    {
+      "ref": "200",
+      "round": 20,
+      "home": "fortaleza",
+      "away": "palmeiras",
+      "dates": [
+        "2027-07-28",
+        "2027-07-29"
+      ]
+    },
+    {
+      "ref": "201",
+      "round": 21,
+      "home": "fluminense",
+      "away": "corinthians",
+      "dates": [
+        "2027-07-31",
+        "2027-08-01",
+        "2027-08-02"
+      ]
+    },
+    {
+      "ref": "202",
+      "round": 21,
+      "home": "vasco",
+      "away": "coritiba",
+      "dates": [
+        "2027-07-31",
+        "2027-08-01",
+        "2027-08-02"
+      ]
+    },
+    {
+      "ref": "203",
+      "round": 21,
+      "home": "palmeiras",
+      "away": "cruzeiro",
+      "dates": [
+        "2027-07-31",
+        "2027-08-01",
+        "2027-08-02"
+      ]
+    },
+    {
+      "ref": "204",
+      "round": 21,
+      "home": "sao-paulo",
+      "away": "juventude",
+      "dates": [
+        "2027-07-31",
+        "2027-08-01",
+        "2027-08-02"
+      ]
+    },
+    {
+      "ref": "205",
+      "round": 21,
+      "home": "novorizontino",
+      "away": "bahia",
+      "dates": [
+        "2027-07-31",
+        "2027-08-01",
+        "2027-08-02"
+      ]
+    },
+    {
+      "ref": "206",
+      "round": 21,
+      "home": "atletico-mg",
+      "away": "santos",
+      "dates": [
+        "2027-07-31",
+        "2027-08-01",
+        "2027-08-02"
+      ]
+    },
+    {
+      "ref": "207",
+      "round": 21,
+      "home": "gremio",
+      "away": "mirassol",
+      "dates": [
+        "2027-07-31",
+        "2027-08-01",
+        "2027-08-02"
+      ]
+    },
+    {
+      "ref": "208",
+      "round": 21,
+      "home": "athletico-pr",
+      "away": "flamengo",
+      "dates": [
+        "2027-07-31",
+        "2027-08-01",
+        "2027-08-02"
+      ]
+    },
+    {
+      "ref": "209",
+      "round": 21,
+      "home": "vitoria",
+      "away": "bragantino",
+      "dates": [
+        "2027-07-31",
+        "2027-08-01",
+        "2027-08-02"
+      ]
+    },
+    {
+      "ref": "210",
+      "round": 21,
+      "home": "vila-nova",
+      "away": "fortaleza",
+      "dates": [
+        "2027-07-31",
+        "2027-08-01",
+        "2027-08-02"
+      ]
+    },
+    {
+      "ref": "211",
+      "round": 22,
+      "home": "flamengo",
+      "away": "gremio",
+      "dates": [
+        "2027-08-04",
+        "2027-08-05"
+      ]
+    },
+    {
+      "ref": "212",
+      "round": 22,
+      "home": "vasco",
+      "away": "palmeiras",
+      "dates": [
+        "2027-08-04",
+        "2027-08-05"
+      ]
+    },
+    {
+      "ref": "213",
+      "round": 22,
+      "home": "corinthians",
+      "away": "atletico-mg",
+      "dates": [
+        "2027-08-04",
+        "2027-08-05"
+      ]
+    },
+    {
+      "ref": "214",
+      "round": 22,
+      "home": "santos",
+      "away": "novorizontino",
+      "dates": [
+        "2027-08-04",
+        "2027-08-05"
+      ]
+    },
+    {
+      "ref": "215",
+      "round": 22,
+      "home": "mirassol",
+      "away": "bragantino",
+      "dates": [
+        "2027-08-04",
+        "2027-08-05"
+      ]
+    },
+    {
+      "ref": "216",
+      "round": 22,
+      "home": "cruzeiro",
+      "away": "sao-paulo",
+      "dates": [
+        "2027-08-04",
+        "2027-08-05"
+      ]
+    },
+    {
+      "ref": "217",
+      "round": 22,
+      "home": "juventude",
+      "away": "athletico-pr",
+      "dates": [
+        "2027-08-04",
+        "2027-08-05"
+      ]
+    },
+    {
+      "ref": "218",
+      "round": 22,
+      "home": "coritiba",
+      "away": "fortaleza",
+      "dates": [
+        "2027-08-04",
+        "2027-08-05"
+      ]
+    },
+    {
+      "ref": "219",
+      "round": 22,
+      "home": "bahia",
+      "away": "fluminense",
+      "dates": [
+        "2027-08-04",
+        "2027-08-05"
+      ]
+    },
+    {
+      "ref": "220",
+      "round": 22,
+      "home": "vila-nova",
+      "away": "vitoria",
+      "dates": [
+        "2027-08-04",
+        "2027-08-05"
+      ]
+    },
+    {
+      "ref": "221",
+      "round": 23,
+      "home": "fluminense",
+      "away": "cruzeiro",
+      "dates": [
+        "2027-08-07",
+        "2027-08-08",
+        "2027-08-09"
+      ]
+    },
+    {
+      "ref": "222",
+      "round": 23,
+      "home": "bragantino",
+      "away": "corinthians",
+      "dates": [
+        "2027-08-07",
+        "2027-08-08",
+        "2027-08-09"
+      ]
+    },
+    {
+      "ref": "223",
+      "round": 23,
+      "home": "palmeiras",
+      "away": "juventude",
+      "dates": [
+        "2027-08-07",
+        "2027-08-08",
+        "2027-08-09"
+      ]
+    },
+    {
+      "ref": "224",
+      "round": 23,
+      "home": "sao-paulo",
+      "away": "mirassol",
+      "dates": [
+        "2027-08-07",
+        "2027-08-08",
+        "2027-08-09"
+      ]
+    },
+    {
+      "ref": "225",
+      "round": 23,
+      "home": "novorizontino",
+      "away": "vasco",
+      "dates": [
+        "2027-08-07",
+        "2027-08-08",
+        "2027-08-09"
+      ]
+    },
+    {
+      "ref": "226",
+      "round": 23,
+      "home": "atletico-mg",
+      "away": "bahia",
+      "dates": [
+        "2027-08-07",
+        "2027-08-08",
+        "2027-08-09"
+      ]
+    },
+    {
+      "ref": "227",
+      "round": 23,
+      "home": "gremio",
+      "away": "coritiba",
+      "dates": [
+        "2027-08-07",
+        "2027-08-08",
+        "2027-08-09"
+      ]
+    },
+    {
+      "ref": "228",
+      "round": 23,
+      "home": "athletico-pr",
+      "away": "vila-nova",
+      "dates": [
+        "2027-08-07",
+        "2027-08-08",
+        "2027-08-09"
+      ]
+    },
+    {
+      "ref": "229",
+      "round": 23,
+      "home": "vitoria",
+      "away": "santos",
+      "dates": [
+        "2027-08-07",
+        "2027-08-08",
+        "2027-08-09"
+      ]
+    },
+    {
+      "ref": "230",
+      "round": 23,
+      "home": "fortaleza",
+      "away": "flamengo",
+      "dates": [
+        "2027-08-07",
+        "2027-08-08",
+        "2027-08-09"
+      ]
+    },
+    {
+      "ref": "231",
+      "round": 24,
+      "home": "flamengo",
+      "away": "vasco",
+      "dates": [
+        "2027-08-14",
+        "2027-08-15",
+        "2027-08-16"
+      ]
+    },
+    {
+      "ref": "232",
+      "round": 24,
+      "home": "bragantino",
+      "away": "novorizontino",
+      "dates": [
+        "2027-08-14",
+        "2027-08-15",
+        "2027-08-16"
+      ]
+    },
+    {
+      "ref": "233",
+      "round": 24,
+      "home": "corinthians",
+      "away": "sao-paulo",
+      "dates": [
+        "2027-08-14",
+        "2027-08-15",
+        "2027-08-16"
+      ]
+    },
+    {
+      "ref": "234",
+      "round": 24,
+      "home": "santos",
+      "away": "fortaleza",
+      "dates": [
+        "2027-08-14",
+        "2027-08-15",
+        "2027-08-16"
+      ]
+    },
+    {
+      "ref": "235",
+      "round": 24,
+      "home": "mirassol",
+      "away": "palmeiras",
+      "dates": [
+        "2027-08-14",
+        "2027-08-15",
+        "2027-08-16"
+      ]
+    },
+    {
+      "ref": "236",
+      "round": 24,
+      "home": "cruzeiro",
+      "away": "atletico-mg",
+      "dates": [
+        "2027-08-14",
+        "2027-08-15",
+        "2027-08-16"
+      ]
+    },
+    {
+      "ref": "237",
+      "round": 24,
+      "home": "gremio",
+      "away": "fluminense",
+      "dates": [
+        "2027-08-14",
+        "2027-08-15",
+        "2027-08-16"
+      ]
+    },
+    {
+      "ref": "238",
+      "round": 24,
+      "home": "coritiba",
+      "away": "athletico-pr",
+      "dates": [
+        "2027-08-14",
+        "2027-08-15",
+        "2027-08-16"
+      ]
+    },
+    {
+      "ref": "239",
+      "round": 24,
+      "home": "vitoria",
+      "away": "bahia",
+      "dates": [
+        "2027-08-14",
+        "2027-08-15",
+        "2027-08-16"
+      ]
+    },
+    {
+      "ref": "240",
+      "round": 24,
+      "home": "vila-nova",
+      "away": "juventude",
+      "dates": [
+        "2027-08-14",
+        "2027-08-15",
+        "2027-08-16"
+      ]
+    },
+    {
+      "ref": "241",
+      "round": 25,
+      "home": "fluminense",
+      "away": "athletico-pr",
+      "dates": [
+        "2027-08-25",
+        "2027-08-26"
+      ]
+    },
+    {
+      "ref": "242",
+      "round": 25,
+      "home": "vasco",
+      "away": "vila-nova",
+      "dates": [
+        "2027-08-25",
+        "2027-08-26"
+      ]
+    },
+    {
+      "ref": "243",
+      "round": 25,
+      "home": "palmeiras",
+      "away": "santos",
+      "dates": [
+        "2027-08-25",
+        "2027-08-26"
+      ]
+    },
+    {
+      "ref": "244",
+      "round": 25,
+      "home": "sao-paulo",
+      "away": "vitoria",
+      "dates": [
+        "2027-08-25",
+        "2027-08-26"
+      ]
+    },
+    {
+      "ref": "245",
+      "round": 25,
+      "home": "novorizontino",
+      "away": "corinthians",
+      "dates": [
+        "2027-08-25",
+        "2027-08-26"
+      ]
+    },
+    {
+      "ref": "246",
+      "round": 25,
+      "home": "atletico-mg",
+      "away": "gremio",
+      "dates": [
+        "2027-08-25",
+        "2027-08-26"
+      ]
+    },
+    {
+      "ref": "247",
+      "round": 25,
+      "home": "juventude",
+      "away": "flamengo",
+      "dates": [
+        "2027-08-25",
+        "2027-08-26"
+      ]
+    },
+    {
+      "ref": "248",
+      "round": 25,
+      "home": "coritiba",
+      "away": "bragantino",
+      "dates": [
+        "2027-08-25",
+        "2027-08-26"
+      ]
+    },
+    {
+      "ref": "249",
+      "round": 25,
+      "home": "bahia",
+      "away": "cruzeiro",
+      "dates": [
+        "2027-08-25",
+        "2027-08-26"
+      ]
+    },
+    {
+      "ref": "250",
+      "round": 25,
+      "home": "fortaleza",
+      "away": "mirassol",
+      "dates": [
+        "2027-08-25",
+        "2027-08-26"
+      ]
+    },
+    {
+      "ref": "251",
+      "round": 26,
+      "home": "flamengo",
+      "away": "palmeiras",
+      "dates": [
+        "2027-09-01",
+        "2027-09-02"
+      ]
+    },
+    {
+      "ref": "252",
+      "round": 26,
+      "home": "bragantino",
+      "away": "atletico-mg",
+      "dates": [
+        "2027-09-01",
+        "2027-09-02"
+      ]
+    },
+    {
+      "ref": "253",
+      "round": 26,
+      "home": "corinthians",
+      "away": "fortaleza",
+      "dates": [
+        "2027-09-01",
+        "2027-09-02"
+      ]
+    },
+    {
+      "ref": "254",
+      "round": 26,
+      "home": "santos",
+      "away": "bahia",
+      "dates": [
+        "2027-09-01",
+        "2027-09-02"
+      ]
+    },
+    {
+      "ref": "255",
+      "round": 26,
+      "home": "mirassol",
+      "away": "coritiba",
+      "dates": [
+        "2027-09-01",
+        "2027-09-02"
+      ]
+    },
+    {
+      "ref": "256",
+      "round": 26,
+      "home": "cruzeiro",
+      "away": "juventude",
+      "dates": [
+        "2027-09-01",
+        "2027-09-02"
+      ]
+    },
+    {
+      "ref": "257",
+      "round": 26,
+      "home": "gremio",
+      "away": "sao-paulo",
+      "dates": [
+        "2027-09-01",
+        "2027-09-02"
+      ]
+    },
+    {
+      "ref": "258",
+      "round": 26,
+      "home": "athletico-pr",
+      "away": "vasco",
+      "dates": [
+        "2027-09-01",
+        "2027-09-02"
+      ]
+    },
+    {
+      "ref": "259",
+      "round": 26,
+      "home": "vitoria",
+      "away": "novorizontino",
+      "dates": [
+        "2027-09-01",
+        "2027-09-02"
+      ]
+    },
+    {
+      "ref": "260",
+      "round": 26,
+      "home": "vila-nova",
+      "away": "fluminense",
+      "dates": [
+        "2027-09-01",
+        "2027-09-02"
+      ]
+    },
+    {
+      "ref": "261",
+      "round": 27,
+      "home": "flamengo",
+      "away": "santos",
+      "dates": [
+        "2027-09-04",
+        "2027-09-05",
+        "2027-09-06"
+      ]
+    },
+    {
+      "ref": "262",
+      "round": 27,
+      "home": "vasco",
+      "away": "cruzeiro",
+      "dates": [
+        "2027-09-04",
+        "2027-09-05",
+        "2027-09-06"
+      ]
+    },
+    {
+      "ref": "263",
+      "round": 27,
+      "home": "palmeiras",
+      "away": "vila-nova",
+      "dates": [
+        "2027-09-04",
+        "2027-09-05",
+        "2027-09-06"
+      ]
+    },
+    {
+      "ref": "264",
+      "round": 27,
+      "home": "sao-paulo",
+      "away": "bragantino",
+      "dates": [
+        "2027-09-04",
+        "2027-09-05",
+        "2027-09-06"
+      ]
+    },
+    {
+      "ref": "265",
+      "round": 27,
+      "home": "novorizontino",
+      "away": "athletico-pr",
+      "dates": [
+        "2027-09-04",
+        "2027-09-05",
+        "2027-09-06"
+      ]
+    },
+    {
+      "ref": "266",
+      "round": 27,
+      "home": "atletico-mg",
+      "away": "fluminense",
+      "dates": [
+        "2027-09-04",
+        "2027-09-05",
+        "2027-09-06"
+      ]
+    },
+    {
+      "ref": "267",
+      "round": 27,
+      "home": "juventude",
+      "away": "vitoria",
+      "dates": [
+        "2027-09-04",
+        "2027-09-05",
+        "2027-09-06"
+      ]
+    },
+    {
+      "ref": "268",
+      "round": 27,
+      "home": "coritiba",
+      "away": "corinthians",
+      "dates": [
+        "2027-09-04",
+        "2027-09-05",
+        "2027-09-06"
+      ]
+    },
+    {
+      "ref": "269",
+      "round": 27,
+      "home": "bahia",
+      "away": "mirassol",
+      "dates": [
+        "2027-09-04",
+        "2027-09-05",
+        "2027-09-06"
+      ]
+    },
+    {
+      "ref": "270",
+      "round": 27,
+      "home": "fortaleza",
+      "away": "gremio",
+      "dates": [
+        "2027-09-04",
+        "2027-09-05",
+        "2027-09-06"
+      ]
+    },
+    {
+      "ref": "271",
+      "round": 28,
+      "home": "fluminense",
+      "away": "juventude",
+      "dates": [
+        "2027-09-11",
+        "2027-09-12",
+        "2027-09-13"
+      ]
+    },
+    {
+      "ref": "272",
+      "round": 28,
+      "home": "bragantino",
+      "away": "fortaleza",
+      "dates": [
+        "2027-09-11",
+        "2027-09-12",
+        "2027-09-13"
+      ]
+    },
+    {
+      "ref": "273",
+      "round": 28,
+      "home": "corinthians",
+      "away": "bahia",
+      "dates": [
+        "2027-09-11",
+        "2027-09-12",
+        "2027-09-13"
+      ]
+    },
+    {
+      "ref": "274",
+      "round": 28,
+      "home": "sao-paulo",
+      "away": "santos",
+      "dates": [
+        "2027-09-11",
+        "2027-09-12",
+        "2027-09-13"
+      ]
+    },
+    {
+      "ref": "275",
+      "round": 28,
+      "home": "mirassol",
+      "away": "novorizontino",
+      "dates": [
+        "2027-09-11",
+        "2027-09-12",
+        "2027-09-13"
+      ]
+    },
+    {
+      "ref": "276",
+      "round": 28,
+      "home": "cruzeiro",
+      "away": "flamengo",
+      "dates": [
+        "2027-09-11",
+        "2027-09-12",
+        "2027-09-13"
+      ]
+    },
+    {
+      "ref": "277",
+      "round": 28,
+      "home": "gremio",
+      "away": "vasco",
+      "dates": [
+        "2027-09-11",
+        "2027-09-12",
+        "2027-09-13"
+      ]
+    },
+    {
+      "ref": "278",
+      "round": 28,
+      "home": "athletico-pr",
+      "away": "palmeiras",
+      "dates": [
+        "2027-09-11",
+        "2027-09-12",
+        "2027-09-13"
+      ]
+    },
+    {
+      "ref": "279",
+      "round": 28,
+      "home": "vitoria",
+      "away": "atletico-mg",
+      "dates": [
+        "2027-09-11",
+        "2027-09-12",
+        "2027-09-13"
+      ]
+    },
+    {
+      "ref": "280",
+      "round": 28,
+      "home": "vila-nova",
+      "away": "coritiba",
+      "dates": [
+        "2027-09-11",
+        "2027-09-12",
+        "2027-09-13"
+      ]
+    },
+    {
+      "ref": "281",
+      "round": 29,
+      "home": "flamengo",
+      "away": "fluminense",
+      "dates": [
+        "2027-09-18",
+        "2027-09-19"
+      ]
+    },
+    {
+      "ref": "282",
+      "round": 29,
+      "home": "vasco",
+      "away": "vitoria",
+      "dates": [
+        "2027-09-18",
+        "2027-09-19"
+      ]
+    },
+    {
+      "ref": "283",
+      "round": 29,
+      "home": "corinthians",
+      "away": "palmeiras",
+      "dates": [
+        "2027-09-18",
+        "2027-09-19"
+      ]
+    },
+    {
+      "ref": "284",
+      "round": 29,
+      "home": "santos",
+      "away": "gremio",
+      "dates": [
+        "2027-09-18",
+        "2027-09-19"
+      ]
+    },
+    {
+      "ref": "285",
+      "round": 29,
+      "home": "novorizontino",
+      "away": "sao-paulo",
+      "dates": [
+        "2027-09-18",
+        "2027-09-19"
+      ]
+    },
+    {
+      "ref": "286",
+      "round": 29,
+      "home": "cruzeiro",
+      "away": "mirassol",
+      "dates": [
+        "2027-09-18",
+        "2027-09-19"
+      ]
+    },
+    {
+      "ref": "287",
+      "round": 29,
+      "home": "juventude",
+      "away": "bragantino",
+      "dates": [
+        "2027-09-18",
+        "2027-09-19"
+      ]
+    },
+    {
+      "ref": "288",
+      "round": 29,
+      "home": "coritiba",
+      "away": "atletico-mg",
+      "dates": [
+        "2027-09-18",
+        "2027-09-19"
+      ]
+    },
+    {
+      "ref": "289",
+      "round": 29,
+      "home": "bahia",
+      "away": "vila-nova",
+      "dates": [
+        "2027-09-18",
+        "2027-09-19"
+      ]
+    },
+    {
+      "ref": "290",
+      "round": 29,
+      "home": "fortaleza",
+      "away": "athletico-pr",
+      "dates": [
+        "2027-09-18",
+        "2027-09-19"
+      ]
+    },
+    {
+      "ref": "291",
+      "round": 30,
+      "home": "fluminense",
+      "away": "fortaleza",
+      "dates": [
+        "2027-10-06",
+        "2027-10-07"
+      ]
+    },
+    {
+      "ref": "292",
+      "round": 30,
+      "home": "bragantino",
+      "away": "bahia",
+      "dates": [
+        "2027-10-06",
+        "2027-10-07"
+      ]
+    },
+    {
+      "ref": "293",
+      "round": 30,
+      "home": "palmeiras",
+      "away": "novorizontino",
+      "dates": [
+        "2027-10-06",
+        "2027-10-07"
+      ]
+    },
+    {
+      "ref": "294",
+      "round": 30,
+      "home": "sao-paulo",
+      "away": "coritiba",
+      "dates": [
+        "2027-10-06",
+        "2027-10-07"
+      ]
+    },
+    {
+      "ref": "295",
+      "round": 30,
+      "home": "mirassol",
+      "away": "santos",
+      "dates": [
+        "2027-10-06",
+        "2027-10-07"
+      ]
+    },
+    {
+      "ref": "296",
+      "round": 30,
+      "home": "atletico-mg",
+      "away": "vasco",
+      "dates": [
+        "2027-10-06",
+        "2027-10-07"
+      ]
+    },
+    {
+      "ref": "297",
+      "round": 30,
+      "home": "gremio",
+      "away": "juventude",
+      "dates": [
+        "2027-10-06",
+        "2027-10-07"
+      ]
+    },
+    {
+      "ref": "298",
+      "round": 30,
+      "home": "athletico-pr",
+      "away": "cruzeiro",
+      "dates": [
+        "2027-10-06",
+        "2027-10-07"
+      ]
+    },
+    {
+      "ref": "299",
+      "round": 30,
+      "home": "vitoria",
+      "away": "flamengo",
+      "dates": [
+        "2027-10-06",
+        "2027-10-07"
+      ]
+    },
+    {
+      "ref": "300",
+      "round": 30,
+      "home": "vila-nova",
+      "away": "corinthians",
+      "dates": [
+        "2027-10-06",
+        "2027-10-07"
+      ]
+    },
+    {
+      "ref": "301",
+      "round": 31,
+      "home": "flamengo",
+      "away": "mirassol",
+      "dates": [
+        "2027-10-09",
+        "2027-10-10",
+        "2027-10-11"
+      ]
+    },
+    {
+      "ref": "302",
+      "round": 31,
+      "home": "vasco",
+      "away": "sao-paulo",
+      "dates": [
+        "2027-10-09",
+        "2027-10-10",
+        "2027-10-11"
+      ]
+    },
+    {
+      "ref": "303",
+      "round": 31,
+      "home": "palmeiras",
+      "away": "vitoria",
+      "dates": [
+        "2027-10-09",
+        "2027-10-10",
+        "2027-10-11"
+      ]
+    },
+    {
+      "ref": "304",
+      "round": 31,
+      "home": "santos",
+      "away": "fluminense",
+      "dates": [
+        "2027-10-09",
+        "2027-10-10",
+        "2027-10-11"
+      ]
+    },
+    {
+      "ref": "305",
+      "round": 31,
+      "home": "novorizontino",
+      "away": "fortaleza",
+      "dates": [
+        "2027-10-09",
+        "2027-10-10",
+        "2027-10-11"
+      ]
+    },
+    {
+      "ref": "306",
+      "round": 31,
+      "home": "cruzeiro",
+      "away": "bragantino",
+      "dates": [
+        "2027-10-09",
+        "2027-10-10",
+        "2027-10-11"
+      ]
+    },
+    {
+      "ref": "307",
+      "round": 31,
+      "home": "juventude",
+      "away": "corinthians",
+      "dates": [
+        "2027-10-09",
+        "2027-10-10",
+        "2027-10-11"
+      ]
+    },
+    {
+      "ref": "308",
+      "round": 31,
+      "home": "athletico-pr",
+      "away": "gremio",
+      "dates": [
+        "2027-10-09",
+        "2027-10-10",
+        "2027-10-11"
+      ]
+    },
+    {
+      "ref": "309",
+      "round": 31,
+      "home": "bahia",
+      "away": "coritiba",
+      "dates": [
+        "2027-10-09",
+        "2027-10-10",
+        "2027-10-11"
+      ]
+    },
+    {
+      "ref": "310",
+      "round": 31,
+      "home": "vila-nova",
+      "away": "atletico-mg",
+      "dates": [
+        "2027-10-09",
+        "2027-10-10",
+        "2027-10-11"
+      ]
+    },
+    {
+      "ref": "311",
+      "round": 32,
+      "home": "fluminense",
+      "away": "novorizontino",
+      "dates": [
+        "2027-10-16",
+        "2027-10-17",
+        "2027-10-18"
+      ]
+    },
+    {
+      "ref": "312",
+      "round": 32,
+      "home": "bragantino",
+      "away": "vasco",
+      "dates": [
+        "2027-10-16",
+        "2027-10-17",
+        "2027-10-18"
+      ]
+    },
+    {
+      "ref": "313",
+      "round": 32,
+      "home": "corinthians",
+      "away": "flamengo",
+      "dates": [
+        "2027-10-16",
+        "2027-10-17",
+        "2027-10-18"
+      ]
+    },
+    {
+      "ref": "314",
+      "round": 32,
+      "home": "sao-paulo",
+      "away": "vila-nova",
+      "dates": [
+        "2027-10-16",
+        "2027-10-17",
+        "2027-10-18"
+      ]
+    },
+    {
+      "ref": "315",
+      "round": 32,
+      "home": "mirassol",
+      "away": "juventude",
+      "dates": [
+        "2027-10-16",
+        "2027-10-17",
+        "2027-10-18"
+      ]
+    },
+    {
+      "ref": "316",
+      "round": 32,
+      "home": "atletico-mg",
+      "away": "palmeiras",
+      "dates": [
+        "2027-10-16",
+        "2027-10-17",
+        "2027-10-18"
+      ]
+    },
+    {
+      "ref": "317",
+      "round": 32,
+      "home": "gremio",
+      "away": "cruzeiro",
+      "dates": [
+        "2027-10-16",
+        "2027-10-17",
+        "2027-10-18"
+      ]
+    },
+    {
+      "ref": "318",
+      "round": 32,
+      "home": "coritiba",
+      "away": "santos",
+      "dates": [
+        "2027-10-16",
+        "2027-10-17",
+        "2027-10-18"
+      ]
+    },
+    {
+      "ref": "319",
+      "round": 32,
+      "home": "vitoria",
+      "away": "athletico-pr",
+      "dates": [
+        "2027-10-16",
+        "2027-10-17",
+        "2027-10-18"
+      ]
+    },
+    {
+      "ref": "320",
+      "round": 32,
+      "home": "fortaleza",
+      "away": "bahia",
+      "dates": [
+        "2027-10-16",
+        "2027-10-17",
+        "2027-10-18"
+      ]
+    },
+    {
+      "ref": "321",
+      "round": 33,
+      "home": "flamengo",
+      "away": "bahia",
+      "dates": [
+        "2027-10-23",
+        "2027-10-24",
+        "2027-10-25"
+      ]
+    },
+    {
+      "ref": "322",
+      "round": 33,
+      "home": "vasco",
+      "away": "fluminense",
+      "dates": [
+        "2027-10-23",
+        "2027-10-24",
+        "2027-10-25"
+      ]
+    },
+    {
+      "ref": "323",
+      "round": 33,
+      "home": "palmeiras",
+      "away": "bragantino",
+      "dates": [
+        "2027-10-23",
+        "2027-10-24",
+        "2027-10-25"
+      ]
+    },
+    {
+      "ref": "324",
+      "round": 33,
+      "home": "santos",
+      "away": "corinthians",
+      "dates": [
+        "2027-10-23",
+        "2027-10-24",
+        "2027-10-25"
+      ]
+    },
+    {
+      "ref": "325",
+      "round": 33,
+      "home": "mirassol",
+      "away": "atletico-mg",
+      "dates": [
+        "2027-10-23",
+        "2027-10-24",
+        "2027-10-25"
+      ]
+    },
+    {
+      "ref": "326",
+      "round": 33,
+      "home": "cruzeiro",
+      "away": "coritiba",
+      "dates": [
+        "2027-10-23",
+        "2027-10-24",
+        "2027-10-25"
+      ]
+    },
+    {
+      "ref": "327",
+      "round": 33,
+      "home": "juventude",
+      "away": "fortaleza",
+      "dates": [
+        "2027-10-23",
+        "2027-10-24",
+        "2027-10-25"
+      ]
+    },
+    {
+      "ref": "328",
+      "round": 33,
+      "home": "athletico-pr",
+      "away": "sao-paulo",
+      "dates": [
+        "2027-10-23",
+        "2027-10-24",
+        "2027-10-25"
+      ]
+    },
+    {
+      "ref": "329",
+      "round": 33,
+      "home": "vitoria",
+      "away": "gremio",
+      "dates": [
+        "2027-10-23",
+        "2027-10-24",
+        "2027-10-25"
+      ]
+    },
+    {
+      "ref": "330",
+      "round": 33,
+      "home": "vila-nova",
+      "away": "novorizontino",
+      "dates": [
+        "2027-10-23",
+        "2027-10-24",
+        "2027-10-25"
+      ]
+    },
+    {
+      "ref": "331",
+      "round": 34,
+      "home": "fluminense",
+      "away": "vitoria",
+      "dates": [
+        "2027-10-27",
+        "2027-10-28"
+      ]
+    },
+    {
+      "ref": "332",
+      "round": 34,
+      "home": "bragantino",
+      "away": "santos",
+      "dates": [
+        "2027-10-27",
+        "2027-10-28"
+      ]
+    },
+    {
+      "ref": "333",
+      "round": 34,
+      "home": "corinthians",
+      "away": "mirassol",
+      "dates": [
+        "2027-10-27",
+        "2027-10-28"
+      ]
+    },
+    {
+      "ref": "334",
+      "round": 34,
+      "home": "sao-paulo",
+      "away": "palmeiras",
+      "dates": [
+        "2027-10-27",
+        "2027-10-28"
+      ]
+    },
+    {
+      "ref": "335",
+      "round": 34,
+      "home": "novorizontino",
+      "away": "flamengo",
+      "dates": [
+        "2027-10-27",
+        "2027-10-28"
+      ]
+    },
+    {
+      "ref": "336",
+      "round": 34,
+      "home": "atletico-mg",
+      "away": "athletico-pr",
+      "dates": [
+        "2027-10-27",
+        "2027-10-28"
+      ]
+    },
+    {
+      "ref": "337",
+      "round": 34,
+      "home": "gremio",
+      "away": "vila-nova",
+      "dates": [
+        "2027-10-27",
+        "2027-10-28"
+      ]
+    },
+    {
+      "ref": "338",
+      "round": 34,
+      "home": "coritiba",
+      "away": "juventude",
+      "dates": [
+        "2027-10-27",
+        "2027-10-28"
+      ]
+    },
+    {
+      "ref": "339",
+      "round": 34,
+      "home": "bahia",
+      "away": "vasco",
+      "dates": [
+        "2027-10-27",
+        "2027-10-28"
+      ]
+    },
+    {
+      "ref": "340",
+      "round": 34,
+      "home": "fortaleza",
+      "away": "cruzeiro",
+      "dates": [
+        "2027-10-27",
+        "2027-10-28"
+      ]
+    },
+    {
+      "ref": "341",
+      "round": 35,
+      "home": "flamengo",
+      "away": "coritiba",
+      "dates": [
+        "2027-11-03",
+        "2027-11-04"
+      ]
+    },
+    {
+      "ref": "342",
+      "round": 35,
+      "home": "vasco",
+      "away": "mirassol",
+      "dates": [
+        "2027-11-03",
+        "2027-11-04"
+      ]
+    },
+    {
+      "ref": "343",
+      "round": 35,
+      "home": "palmeiras",
+      "away": "fluminense",
+      "dates": [
+        "2027-11-03",
+        "2027-11-04"
+      ]
+    },
+    {
+      "ref": "344",
+      "round": 35,
+      "home": "sao-paulo",
+      "away": "atletico-mg",
+      "dates": [
+        "2027-11-03",
+        "2027-11-04"
+      ]
+    },
+    {
+      "ref": "345",
+      "round": 35,
+      "home": "novorizontino",
+      "away": "gremio",
+      "dates": [
+        "2027-11-03",
+        "2027-11-04"
+      ]
+    },
+    {
+      "ref": "346",
+      "round": 35,
+      "home": "cruzeiro",
+      "away": "corinthians",
+      "dates": [
+        "2027-11-03",
+        "2027-11-04"
+      ]
+    },
+    {
+      "ref": "347",
+      "round": 35,
+      "home": "juventude",
+      "away": "santos",
+      "dates": [
+        "2027-11-03",
+        "2027-11-04"
+      ]
+    },
+    {
+      "ref": "348",
+      "round": 35,
+      "home": "athletico-pr",
+      "away": "bahia",
+      "dates": [
+        "2027-11-03",
+        "2027-11-04"
+      ]
+    },
+    {
+      "ref": "349",
+      "round": 35,
+      "home": "vitoria",
+      "away": "fortaleza",
+      "dates": [
+        "2027-11-03",
+        "2027-11-04"
+      ]
+    },
+    {
+      "ref": "350",
+      "round": 35,
+      "home": "vila-nova",
+      "away": "bragantino",
+      "dates": [
+        "2027-11-03",
+        "2027-11-04"
+      ]
+    },
+    {
+      "ref": "351",
+      "round": 36,
+      "home": "fluminense",
+      "away": "sao-paulo",
+      "dates": [
+        "2027-11-20",
+        "2027-11-21",
+        "2027-11-22"
+      ]
+    },
+    {
+      "ref": "352",
+      "round": 36,
+      "home": "bragantino",
+      "away": "flamengo",
+      "dates": [
+        "2027-11-20",
+        "2027-11-21",
+        "2027-11-22"
+      ]
+    },
+    {
+      "ref": "353",
+      "round": 36,
+      "home": "corinthians",
+      "away": "athletico-pr",
+      "dates": [
+        "2027-11-20",
+        "2027-11-21",
+        "2027-11-22"
+      ]
+    },
+    {
+      "ref": "354",
+      "round": 36,
+      "home": "santos",
+      "away": "cruzeiro",
+      "dates": [
+        "2027-11-20",
+        "2027-11-21",
+        "2027-11-22"
+      ]
+    },
+    {
+      "ref": "355",
+      "round": 36,
+      "home": "mirassol",
+      "away": "vila-nova",
+      "dates": [
+        "2027-11-20",
+        "2027-11-21",
+        "2027-11-22"
+      ]
+    },
+    {
+      "ref": "356",
+      "round": 36,
+      "home": "atletico-mg",
+      "away": "novorizontino",
+      "dates": [
+        "2027-11-20",
+        "2027-11-21",
+        "2027-11-22"
+      ]
+    },
+    {
+      "ref": "357",
+      "round": 36,
+      "home": "gremio",
+      "away": "palmeiras",
+      "dates": [
+        "2027-11-20",
+        "2027-11-21",
+        "2027-11-22"
+      ]
+    },
+    {
+      "ref": "358",
+      "round": 36,
+      "home": "coritiba",
+      "away": "vitoria",
+      "dates": [
+        "2027-11-20",
+        "2027-11-21",
+        "2027-11-22"
+      ]
+    },
+    {
+      "ref": "359",
+      "round": 36,
+      "home": "bahia",
+      "away": "juventude",
+      "dates": [
+        "2027-11-20",
+        "2027-11-21",
+        "2027-11-22"
+      ]
+    },
+    {
+      "ref": "360",
+      "round": 36,
+      "home": "fortaleza",
+      "away": "vasco",
+      "dates": [
+        "2027-11-20",
+        "2027-11-21",
+        "2027-11-22"
+      ]
+    },
+    {
+      "ref": "361",
+      "round": 37,
+      "home": "fluminense",
+      "away": "bragantino",
+      "dates": [
+        "2027-11-27",
+        "2027-11-28"
+      ]
+    },
+    {
+      "ref": "362",
+      "round": 37,
+      "home": "vasco",
+      "away": "juventude",
+      "dates": [
+        "2027-11-27",
+        "2027-11-28"
+      ]
+    },
+    {
+      "ref": "363",
+      "round": 37,
+      "home": "palmeiras",
+      "away": "coritiba",
+      "dates": [
+        "2027-11-27",
+        "2027-11-28"
+      ]
+    },
+    {
+      "ref": "364",
+      "round": 37,
+      "home": "sao-paulo",
+      "away": "flamengo",
+      "dates": [
+        "2027-11-27",
+        "2027-11-28"
+      ]
+    },
+    {
+      "ref": "365",
+      "round": 37,
+      "home": "novorizontino",
+      "away": "cruzeiro",
+      "dates": [
+        "2027-11-27",
+        "2027-11-28"
+      ]
+    },
+    {
+      "ref": "366",
+      "round": 37,
+      "home": "atletico-mg",
+      "away": "fortaleza",
+      "dates": [
+        "2027-11-27",
+        "2027-11-28"
+      ]
+    },
+    {
+      "ref": "367",
+      "round": 37,
+      "home": "gremio",
+      "away": "bahia",
+      "dates": [
+        "2027-11-27",
+        "2027-11-28"
+      ]
+    },
+    {
+      "ref": "368",
+      "round": 37,
+      "home": "athletico-pr",
+      "away": "mirassol",
+      "dates": [
+        "2027-11-27",
+        "2027-11-28"
+      ]
+    },
+    {
+      "ref": "369",
+      "round": 37,
+      "home": "vitoria",
+      "away": "corinthians",
+      "dates": [
+        "2027-11-27",
+        "2027-11-28"
+      ]
+    },
+    {
+      "ref": "370",
+      "round": 37,
+      "home": "vila-nova",
+      "away": "santos",
+      "dates": [
+        "2027-11-27",
+        "2027-11-28"
+      ]
+    },
+    {
+      "ref": "371",
+      "round": 38,
+      "home": "flamengo",
+      "away": "atletico-mg",
+      "dates": [
+        "2027-12-01"
+      ]
+    },
+    {
+      "ref": "372",
+      "round": 38,
+      "home": "bragantino",
+      "away": "athletico-pr",
+      "dates": [
+        "2027-12-01"
+      ]
+    },
+    {
+      "ref": "373",
+      "round": 38,
+      "home": "corinthians",
+      "away": "gremio",
+      "dates": [
+        "2027-12-01"
+      ]
+    },
+    {
+      "ref": "374",
+      "round": 38,
+      "home": "santos",
+      "away": "vasco",
+      "dates": [
+        "2027-12-01"
+      ]
+    },
+    {
+      "ref": "375",
+      "round": 38,
+      "home": "mirassol",
+      "away": "vitoria",
+      "dates": [
+        "2027-12-01"
+      ]
+    },
+    {
+      "ref": "376",
+      "round": 38,
+      "home": "cruzeiro",
+      "away": "vila-nova",
+      "dates": [
+        "2027-12-01"
+      ]
+    },
+    {
+      "ref": "377",
+      "round": 38,
+      "home": "juventude",
+      "away": "novorizontino",
+      "dates": [
+        "2027-12-01"
+      ]
+    },
+    {
+      "ref": "378",
+      "round": 38,
+      "home": "coritiba",
+      "away": "fluminense",
+      "dates": [
+        "2027-12-01"
+      ]
+    },
+    {
+      "ref": "379",
+      "round": 38,
+      "home": "bahia",
+      "away": "palmeiras",
+      "dates": [
+        "2027-12-01"
+      ]
+    },
+    {
+      "ref": "380",
+      "round": 38,
+      "home": "fortaleza",
+      "away": "sao-paulo",
+      "dates": [
+        "2027-12-01"
+      ]
+    }
+  ]
+}
