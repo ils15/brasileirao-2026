@@ -235,9 +235,11 @@ function App(): JSX.Element {
       <MobileNav />
 
       <main id="conteudo">
-        <a className="header-link filter-button is-selected" href={import.meta.env.BASE_URL}>Calendário 2027</a>
         <ProjectionProvider enabled={projectionRoutesActive} mode={projectionLoadMode}>
         {activeRoute === 'visao-geral' && <HeroSection leader={leader} />}
+        <div className="season-switch-bar">
+          <a className="season-switch-link" href={import.meta.env.BASE_URL}>Calendário 2027</a>
+        </div>
 
         <section className="source-strip" aria-label="Fonte e horário dos dados">
           <div className="snapshot-summary">
