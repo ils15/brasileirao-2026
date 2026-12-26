@@ -140,7 +140,7 @@ select:hover, input:hover { border-color: var(--focus); }
   z-index: 30;
   display: flex;
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--space-3);
   min-height: 64px;
   padding: 0 max(5vw, calc((100vw - 1320px) / 2));
   color: var(--on-deep);
@@ -157,7 +157,7 @@ select:hover, input:hover { border-color: var(--focus); }
 .site-header.is-condensed .brand-copy small { font-size: 10px; letter-spacing: .1em; }
 .site-header.is-condensed .header-link { min-height: 40px; }
 .site-header.is-condensed .season-pill { display: none; }
-.brand, .footer-brand { display: inline-flex; align-items: center; gap: 11px; }
+.brand, .footer-brand { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 11px; }
 .brand-mark { display: inline-grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; color: var(--lime); }
 .brand-mark svg { width: 100%; height: 100%; stroke: currentColor; stroke-width: 1.5; }
 .brand-copy { display: grid; gap: 4px; }
@@ -212,6 +212,28 @@ select:hover, input:hover { border-color: var(--focus); }
   .season-pill { display: none; }
 }
 
+/*
+ * Faixas intermediárias (1280/1440 medidos): as 5 abas precisam caber sem
+ * clipping. Compactação progressiva dos redundantes — pill da temporada,
+ * rótulo do tema, ícones das abas e rótulo do compartilhar — mantendo os
+ * rótulos das abas legíveis e os nomes acessíveis (clip, não display:none).
+ */
+@media (min-width: 1200px) and (max-width: 1519px) {
+  .header-link { padding: 0 8px; font-size: 12px; gap: 5px; }
+  .season-pill { display: none; }
+}
+@media (min-width: 1200px) and (max-width: 1499px) {
+  .theme-toggle-label { display: none; }
+}
+@media (min-width: 1200px) and (max-width: 1440px) {
+  .share-button { padding: 0 9px; }
+  .share-button-label { max-width: 0; overflow: hidden; white-space: nowrap; }
+  .share-button.is-copied .share-button-label { max-width: 120px; }
+}
+@media (min-width: 1200px) and (max-width: 1359px) {
+  .header-nav .header-link svg { display: none; }
+}
+
 .hero { position: relative; overflow: hidden; color: #fff; background: var(--deep); }
 .hero-pattern { position: absolute; inset: 0 0 0 52%; opacity: .42; pointer-events: none; background-image: linear-gradient(135deg, transparent 47%, rgba(214,252,83,.14) 47.1%, transparent 47.4%), linear-gradient(45deg, transparent 48%, rgba(255,255,255,.07) 48.1%, transparent 48.4%); background-size: 88px 88px; mask-image: linear-gradient(90deg, transparent, #000 25%, #000); }
 .hero-inner { position: relative; display: grid; grid-template-columns: 1fr minmax(310px, 430px); align-items: center; gap: clamp(32px, 7vw, 96px); width: min(1320px, 90%); min-height: 300px; margin: 0 auto; padding: var(--space-8) 0 var(--space-6); }
@@ -243,7 +265,7 @@ select:hover, input:hover { border-color: var(--focus); }
 
 /* Barra da temporada seguinte: alinhada à largura de conteúdo, pill à direita. */
 .season-switch-bar { display: flex; justify-content: flex-end; width: min(1320px, 90%); margin: 0 auto; padding: var(--space-4) 0 0; }
-.season-switch-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-5); border: 1px solid var(--selected-surface); border-radius: var(--radius-pill); background: var(--selected-surface); color: var(--selected-text); font-size: var(--text-sm); font-weight: 700; text-decoration: none; box-shadow: var(--shadow-sm); transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast); }
+.season-switch-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-5); border: 1px solid var(--focus); border-radius: var(--radius-pill); background: var(--selected-surface); color: var(--selected-text); font-size: var(--text-sm); font-weight: 700; text-decoration: none; box-shadow: var(--shadow-md); transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast); }
 .season-switch-link:hover { background: var(--deep); color: var(--lime); border-color: var(--deep); }
 .season-switch-link:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
@@ -789,16 +811,23 @@ th.numeric .sort-button { justify-content: flex-end; }
   .header-nav { display: none; }
   .mobile-nav { display: flex; }
   .theme-toggle-option { width: 36px; height: 36px; min-width: 36px; min-height: 36px; }
-  .hero-inner { grid-template-columns: 1fr; gap: var(--space-6); width: 90%; min-height: 0; padding: var(--space-8) 0 var(--space-6); }
-  .hero h1 { font-size: clamp(42px, 11vw, 62px); }
-  .hero-description { margin: 15px 0 20px; font-size: 15px; }
-  .leader-card { max-width: 460px; }
-  .hero-foot { width: 90%; }
+  .hero-inner { grid-template-columns: 1fr; gap: 20px; width: 90%; min-height: 0; padding: 24px 0 20px; }
+  .eyebrow { margin-bottom: 4px; }
+  .hero h1 { font-size: clamp(36px, 10vw, 52px); }
+  .hero-description { margin: 10px 0 14px; font-size: 14px; line-height: 1.5; }
+  .leader-card { max-width: 460px; padding: 16px; }
+  .leader-main { gap: var(--space-3); margin: 14px 0 12px; }
+  .leader-main .team-badge { width: 48px; height: 48px; }
+  .leader-main h2 { font-size: 22px; }
+  .leader-stats { gap: var(--space-4); padding-top: 10px; }
+  .leader-stats strong { font-size: 26px; }
+  .hero-foot { width: 90%; padding: 10px 0; }
   .source-strip { grid-template-columns: minmax(0, 1fr); align-items: flex-start; gap: var(--space-3); padding: var(--space-3) 5%; }
   .snapshot-summary { flex: 1 1 100%; flex-wrap: wrap; gap: 9px; }
   .snapshot-copy { flex: 1 1 180px; }
-  .season-switch-bar { width: 90%; padding-top: var(--space-3); }
-  .season-switch-link { flex: 1 1 auto; justify-content: center; }
+  .season-switch-bar { width: 90%; padding-top: 10px; }
+  .season-switch-link { flex: 1 1 auto; justify-content: center; padding: 0 16px; }
+  .kpi-strip { grid-auto-rows: 1fr; }
   .kpi-card { min-height: 104px; padding: var(--space-4); }
   .kpi-value { font-size: 26px; }
   .kpi-divider { font-size: 17px; }
@@ -874,7 +903,7 @@ th.numeric .sort-button { justify-content: flex-end; }
   .brand-mark { width: 29px; height: 29px; }
   .brand-copy strong { font-size: 12px; letter-spacing: .1em; }
   .brand-copy small { font-size: 12px; }
-  .hero h1 { font-size: 43px; }
+  .hero h1 { font-size: clamp(36px, 10vw, 52px); }
   .leader-card { padding: var(--space-4); }
   .leader-stats { gap: var(--space-4); flex-wrap: wrap; }
   .table-tools { align-items: center; }
@@ -985,6 +1014,8 @@ th.numeric .sort-button { justify-content: flex-end; }
 }
 
 :root[data-theme='dark'] .point-distribution-bar { fill: #7fb0ff; }
+:root[data-theme='dark'] .season-switch-link { border-color: var(--focus); box-shadow: 0 0 0 1px rgba(127, 176, 255, .35), var(--shadow-md); }
+:root[data-theme='dark'] .season-switch-link:hover { border-color: var(--lime); }
 :root[data-theme='dark'] .outcome-tab[aria-selected='true'], :root[data-theme='dark'] .subtab.is-selected { color: #fff; background: var(--selected-surface); }
 :root[data-theme='dark'] .result-bar { background: #26372d; }
 :root[data-theme='dark'] .how-to-read { color: #dfe9e1; background: #26372d; }
