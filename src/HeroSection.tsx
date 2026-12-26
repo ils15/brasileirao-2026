@@ -36,7 +36,6 @@ export function HeroSection({ leader }: { leader: Standing }): JSX.Element {
             <div><strong>{goalDifference > 0 ? `+${goalDifference}` : goalDifference}</strong><span>Saldo</span></div>
             <span className="leader-stat-caption sr-only">Classificação derivada do pacote</span>
           </div>
-          <span className="leader-watermark" aria-hidden="true">26</span>
         </aside>
       </div>
       <div className="hero-foot"><span>20 CLUBES · UM CAMPEÃO</span><span>BRASIL <span aria-hidden="true">✳</span> 2026</span></div>

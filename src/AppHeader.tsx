@@ -1,5 +1,5 @@
 import { Link, NavLink } from 'react-router-dom'
-import type { JSX } from 'react'
+import { useEffect, useState, type JSX } from 'react'
 import { APP_ROUTES } from './navigation'
 import { ShareButton } from './ShareButton'
 import { ThemeToggle } from './ThemeToggle'
@@ -24,8 +24,15 @@ export function BrandMark(): JSX.Element {
  * navegação fica na barra inferior (`MobileNav`).
  */
 export function AppHeader({ themeMode, onThemeChange }: { themeMode: ThemeMode; onThemeChange: (mode: ThemeMode) => void }): JSX.Element {
+  const [isCondensed, setIsCondensed] = useState(false)
+  useEffect(() => {
+    const onScroll = (): void => setIsCondensed(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
   return (
-    <header className="site-header">
+    <header className={isCondensed ? 'site-header is-condensed' : 'site-header'}>
       <Link className="brand" to="/" aria-label="Brasileirão 2026, início">
         <BrandMark />
         <span className="brand-copy"><strong>BRASILEIRÃO</strong><small>SÉRIE A · 2026</small></span>

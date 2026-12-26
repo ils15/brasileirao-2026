@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from '@testing-library/react'
+import { fireEvent, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
@@ -510,6 +510,28 @@ describe('painel do Brasileirão 2026', () => {
     expect(pagination).toHaveTextContent(`${previousPageStart + 1}–${previousPageStart + perPage} de ${scorers.length}`)
     expect(pagination).toHaveTextContent(`Página ${pageCount - 1} de ${pageCount}`)
     expect(next).toBeEnabled()
+  })
+
+  it('integra o Calendário 2027 à barra alinhada e condensa o header ao rolar', () => {
+    const { container } = renderWithRouter(<App />)
+
+    const calendarLink = screen.getByRole('link', { name: 'Calendário 2027' })
+    expect(calendarLink).toHaveAttribute('href', import.meta.env.BASE_URL)
+    expect(calendarLink.closest('.season-switch-bar')).not.toBeNull()
+    expect(calendarLink.closest('.season-switch-bar')?.closest('main')).not.toBeNull()
+    expect(container.querySelector('.leader-watermark')).toBeNull()
+
+    const header = container.querySelector('.site-header')!
+    expect(header).not.toBeNull()
+    expect(header.classList.contains('is-condensed')).toBe(false)
+    Object.defineProperty(window, 'scrollY', { value: 100, configurable: true })
+    try {
+      fireEvent.scroll(window)
+      expect(header.classList.contains('is-condensed')).toBe(true)
+    } finally {
+      Object.defineProperty(window, 'scrollY', { value: 0, configurable: true })
+      fireEvent.scroll(window)
+    }
   })
 
   it('identifica as fontes oficiais e a conferência secundária', () => {

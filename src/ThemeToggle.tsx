@@ -15,6 +15,7 @@ const THEME_OPTIONS: ReadonlyArray<{ value: ThemeMode; label: string; icon: type
 export function ThemeToggle({ value, onChange }: { value: ThemeMode; onChange: (mode: ThemeMode) => void }): JSX.Element {
   return (
     <div className="theme-toggle" role="group" aria-label="Tema de exibição">
+      <span className="theme-toggle-label" aria-hidden="true">Tema</span>
       {THEME_OPTIONS.map(({ value: optionValue, label, icon: Icon }) => (
         <button
           key={optionValue}
