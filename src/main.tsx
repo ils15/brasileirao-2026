@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import App from './App'
 import { AppErrorBoundary } from './AppErrorBoundary'
+import { applyDocumentHead, HEAD_2027 } from './seasonHead'
 import './styles.css'
 
 const PRELOAD_RETRY_KEY = 'br2026-preload-retry'
@@ -35,7 +36,7 @@ const searchParams = new URLSearchParams(window.location.search);
 const is2027Home = window.location.pathname === import.meta.env.BASE_URL && window.location.hash === '' && searchParams.get('temporada') !== '2026';
 
 if (is2027Home) {
-  document.title = 'Brasileirão Série A 2027 — Calendário';
+  applyDocumentHead(HEAD_2027)
 }
 
 ReactDOM.createRoot(document.getElementById('root')!).render(

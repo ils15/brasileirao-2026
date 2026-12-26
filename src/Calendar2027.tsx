@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { clubs2027, fixtures2027, history2027, source2027 } from './seasons';
+import { buildCalendarSummary } from './calendarSummary';
 
 function formatWindow(dates: string[]): string {
   if (dates.length === 0) return 'Data pendente';
@@ -37,6 +38,9 @@ export default function Calendar2027() {
   const total2026 =
     history2027.find((season) => season.year === 2026)?.matches.length ?? 0;
 
+  const summary = useMemo(() => buildCalendarSummary(fixtures2027), []);
+  const maxMonthCount = summary.byMonth.reduce((max, month) => Math.max(max, month.count), 0);
+
   const grouped = useMemo(() => {
     const filtered = fixtures2027.filter((match) => {
       const inRound = round === 'all' || match.round === Number(round);
@@ -70,6 +74,40 @@ export default function Calendar2027() {
           · <a href="?temporada=2026">Arquivo 2026 ({total2026} jogos)</a>
         </p>
       </header>
+
+      <div className="br27-summary">
+        <div className="br27-summary-copy">
+          <p>
+            <strong>Próxima janela:</strong>{' '}
+            {summary.nextWindow
+              ? `${formatWindow([summary.nextWindow.start, summary.nextWindow.end])} (rodada ${summary.nextWindow.round})`
+              : 'Data pendente'}
+          </p>
+          <p>
+            {summary.roundCount} rodadas · {summary.matchesPerRound} jogos por rodada
+          </p>
+        </div>
+        <div className="br27-months">
+          <p className="br27-months-title">Jogos por mês</p>
+          <div
+            className="br27-months-bars"
+            role="img"
+            aria-label={`Jogos por mês: ${summary.byMonth.map((month) => `${month.label} ${month.count}`).join(', ')}`}
+          >
+            {summary.byMonth.map((month) => (
+              <span className="br27-month" key={month.month}>
+                <span className="br27-month-bar" aria-hidden="true">
+                  <span
+                    className="br27-month-fill"
+                    style={{ height: `${maxMonthCount > 0 ? Math.round((month.count / maxMonthCount) * 100) : 0}%` }}
+                  />
+                </span>
+                <span className="br27-month-label" aria-hidden="true">{month.label} {month.count}</span>
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
 
       <p className="br27-notice">
         Tabela básica: as datas são janelas não confirmadas e os horários e

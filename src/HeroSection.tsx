@@ -1,16 +1,38 @@
 import { ArrowDown } from 'lucide-react'
 import { currentClubs } from './projectionData'
+import { buildLeaderForm, type LeaderMatchResult } from './leaderForm'
 import { TeamBadge } from './TeamBadge'
 import type { Standing } from './data'
 import type { JSX } from 'react'
+
+const RESULT_LABEL: Record<LeaderMatchResult, string> = {
+  V: 'vitória',
+  E: 'empate',
+  D: 'derrota',
+}
 
 /**
  * Abertura do painel, exclusiva da rota `/`. Nas outras rotas o espaço vira
  * conteúdo direto: o cabeçalho de cada seção assume o papel de abertura.
  */
 export function HeroSection({ leader }: { leader: Standing }): JSX.Element {
-  const leaderClub = currentClubs[0]!
+  const leaderClub = currentClubs.find((club) => club.club === leader.club) ?? currentClubs[0]!
   const goalDifference = leaderClub.goalsFor - leaderClub.goalsAgainst
+  const form = buildLeaderForm(leaderClub.id)
+  const sparklineCoords = (() => {
+    const byRound = form.byRound
+    if (byRound.length === 0) return []
+    const maxC = Math.max(...byRound.map((entry) => entry.cumulative), 1)
+    return byRound.map((entry, index) => {
+      const x = byRound.length === 1 ? 2 : 2 + (index / (byRound.length - 1)) * 96
+      const y = 30 - (entry.cumulative / maxC) * 26
+      return { x, y }
+    })
+  })()
+  const sparklinePoints = sparklineCoords.map(({ x, y }) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ')
+  const lastSparklinePoint = sparklineCoords[sparklineCoords.length - 1]
+  const finalPoints = form.byRound.length > 0 ? form.byRound[form.byRound.length - 1]!.cumulative : 0
+
   return (
     <section className="hero" id="inicio" aria-labelledby="hero-title">
       <div className="hero-pattern" aria-hidden="true" />
@@ -35,6 +57,38 @@ export function HeroSection({ leader }: { leader: Standing }): JSX.Element {
             <div><strong>{leaderClub.wins}</strong><span>Vitórias</span></div>
             <div><strong>{goalDifference > 0 ? `+${goalDifference}` : goalDifference}</strong><span>Saldo</span></div>
             <span className="leader-stat-caption sr-only">Classificação derivada do pacote</span>
+          </div>
+          <div className="leader-form">
+            <span className="leader-form-label">ÚLTIMOS 5</span>
+            {form.recent.length > 0 ? (
+              <ul className="leader-form-chips" aria-label={`Últimos ${form.recent.length} jogos do líder`}>
+                {form.recent.map((match) => (
+                  <li
+                    key={`${match.round}-${match.opponentId}`}
+                    className={`leader-form-chip leader-form-chip--${match.result.toLowerCase()}`}
+                    aria-label={`Rodada ${match.round}: ${RESULT_LABEL[match.result]}, ${match.points} ${match.points === 1 ? 'ponto' : 'pontos'}`}
+                  >
+                    <span aria-hidden="true">{match.result}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <span className="leader-form-empty">Sem jogos no corte</span>
+            )}
+            {form.byRound.length > 0 && (
+              <svg
+                className="leader-sparkline"
+                viewBox="0 0 100 32"
+                preserveAspectRatio="none"
+                role="img"
+                aria-label={`Pontos acumulados do líder por rodada: ${finalPoints} pontos ao fim de ${form.byRound.length} rodadas`}
+              >
+                <polyline points={sparklinePoints} fill="none" strokeWidth="2.2" vectorEffect="non-scaling-stroke" />
+                {lastSparklinePoint && (
+                  <circle cx={lastSparklinePoint.x} cy={lastSparklinePoint.y} r="2" fill="currentColor" />
+                )}
+              </svg>
+            )}
           </div>
         </aside>
       </div>
