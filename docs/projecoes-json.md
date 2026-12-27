@@ -210,7 +210,17 @@ valida, `ProjectionContext` decide):
 npm run projections:json              # escreve public/projecoes.json
 npm run projections:json -- --dry-run # simula e valida sem escrever (~18 s)
 npm run projections:json -- --out /tmp/p.json
+npm run projections:2027              # escreve public/projecoes-2027.json (~50 s)
+npm run projections:2027 -- --dry-run # pré-temporada 2027 sem escrever
 ```
+
+O artefato 2027 (`public/projecoes-2027.json`) usa o mesmo schema 2, gerado por
+`scripts/generate-projections-2027.mjs` sobre `runProjection2027Raw`: pacote
+`data/serie-a-2027.json` (380 fixtures), treino 2012–2025 + 2026 final,
+`generatedAt` determinístico da captura do pacote e `inputHash` próprio de
+`computeProjection2027InputHash` (não o hash do pacote 2026). O leitor no app
+é o mesmo (`parseProjectionsSnapshotEntry`); divergência de hash cai no worker
+com `{ type: 'run', season: 2027 }`.
 
 O gerador falha alto se o documento não fechar o contrato (soma das posições
 diferente de `simulations`, `scenarioKey` fora de 0–15, `pointsByPosition`

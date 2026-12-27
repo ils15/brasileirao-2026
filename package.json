@@ -19,6 +19,7 @@
     "crosscheck": "node scripts/crosscheck-wikipedia.mjs",
     "update:data": "node scripts/update-data.mjs",
     "projections:json": "node scripts/generate-projections.mjs",
+    "projections:2027": "node scripts/generate-projections-2027.mjs",
     "baseline:predictions": "node scripts/prediction-baseline.mjs",
     "experiments:predictions": "node scripts/prediction-experiments.mjs",
     "fixture:gate": "node scripts/make-gate-fixture.mjs",

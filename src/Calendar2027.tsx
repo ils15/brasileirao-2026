@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { clubs2027, fixtures2027, history2027, source2027 } from './seasons';
 import { buildCalendarSummary } from './calendarSummary';
+import { Projection2027Section } from './Projection2027Section';
 
 function formatWindow(dates: string[]): string {
   if (dates.length === 0) return 'Data pendente';
@@ -177,6 +178,8 @@ export default function Calendar2027() {
           </section>
         ))
       )}
+
+      <Projection2027Section />
     </main>
   );
 }

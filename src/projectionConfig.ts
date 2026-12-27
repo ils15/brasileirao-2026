@@ -158,6 +158,27 @@ export function resolveLibertadoresZones(scenario: LibertadoresScenario): Libert
 }
 
 /**
+ * Atalho canônico para o dropdown G-5…G-9: devolve o menor bitmask que
+ * produz aquela linha (mesma ordem de `LIBERTADORES_LINES`). Para G-6 é o
+ * legado (campeão da Copa do Brasil devolvido); para G-9, as quatro devoluções.
+ */
+const CANONICAL_LINE_SCENARIOS: ReadonlyMap<number, LibertadoresScenario> = new Map(
+  LIBERTADORES_LINES.map((line) => {
+    for (let key = 0; key < 16; key += 1) {
+      const scenario = scenarioFromKey(key)
+      if (resolveLibertadoresZones(scenario).libertadoresTo === line) return [line, scenario] as const
+    }
+    throw new Error(`Nenhuma chave de cenário produz a linha G-${line}`)
+  }),
+)
+
+export function scenarioForLine(line: number): LibertadoresScenario {
+  const scenario = CANONICAL_LINE_SCENARIOS.get(line)
+  if (!scenario) throw new Error(`Linha de corte inválida: G-${line}`)
+  return scenario
+}
+
+/**
  * Fronteiras de zona usadas em toda a aplicação (classificação exibida,
  * contagem por clube na simulação e rótulos). G-6 é o cenário deste painel,
  * não uma conclusão automática por o Palmeiras chegar à final da Copa do
