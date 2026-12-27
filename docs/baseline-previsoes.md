@@ -230,3 +230,10 @@ mexer no modelo de produção.
   (in-sample entre rodadas, como o §18 já registra).
 - O baseline não muda nenhum número publicado no app; `runFeatureBacktest` e
   `runXgBlendAblation` continuam sendo a fonte do painel.
+
+## Resultados P2
+
+Os experimentos E1–E5 foram executados e **nenhum passou o gate comum**; o
+modelo de produção não mudou. Grade completa, vereditos, decisões e custo estão
+em [`experimentos-previsoes.md`](experimentos-previsoes.md)
+(`reports/experimentos-previsoes.json`, `npm run experiments:predictions`).

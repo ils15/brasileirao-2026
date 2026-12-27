@@ -20,6 +20,7 @@
     "update:data": "node scripts/update-data.mjs",
     "projections:json": "node scripts/generate-projections.mjs",
     "baseline:predictions": "node scripts/prediction-baseline.mjs",
+    "experiments:predictions": "node scripts/prediction-experiments.mjs",
     "fixture:gate": "node scripts/make-gate-fixture.mjs",
     "repro:gate": "node scripts/repro-update-gate.mjs"
   },

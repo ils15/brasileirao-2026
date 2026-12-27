@@ -1,0 +1,4004 @@
+{
+  "schemaVersion": 1,
+  "constants": {
+    "cutoffMatches": 300,
+    "bootstrapSeed": 20261226,
+    "bootstrapResamples": 2000,
+    "shrinkageCandidates": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30
+    ],
+    "xgBlendCandidates": [
+      0,
+      0.15,
+      0.25,
+      0.33,
+      0.5,
+      0.67,
+      0.75,
+      1
+    ],
+    "xgBlendWeight": 0.15,
+    "gateRules": {
+      "eceTolerance": 0.002,
+      "minSeasonsNotWorse": 9,
+      "selectionEndYear": 2018
+    }
+  },
+  "baseline": {
+    "matches": 1121,
+    "brier": 0.61604051,
+    "logLoss": 1.02674637,
+    "ece": 0.00634404,
+    "seasons": [
+      {
+        "year": 2012,
+        "matches": 80,
+        "brier": 0.64446437,
+        "logLoss": 1.0632984
+      },
+      {
+        "year": 2013,
+        "matches": 80,
+        "brier": 0.60925287,
+        "logLoss": 1.01307724
+      },
+      {
+        "year": 2014,
+        "matches": 80,
+        "brier": 0.59980181,
+        "logLoss": 1.00758278
+      },
+      {
+        "year": 2015,
+        "matches": 80,
+        "brier": 0.61152978,
+        "logLoss": 1.02037145
+      },
+      {
+        "year": 2016,
+        "matches": 79,
+        "brier": 0.59343192,
+        "logLoss": 0.99124904
+      },
+      {
+        "year": 2017,
+        "matches": 80,
+        "brier": 0.67806929,
+        "logLoss": 1.11078249
+      },
+      {
+        "year": 2018,
+        "matches": 80,
+        "brier": 0.57500679,
+        "logLoss": 0.97624357
+      },
+      {
+        "year": 2019,
+        "matches": 80,
+        "brier": 0.60788746,
+        "logLoss": 1.01581193
+      },
+      {
+        "year": 2020,
+        "matches": 80,
+        "brier": 0.63631243,
+        "logLoss": 1.0526117
+      },
+      {
+        "year": 2021,
+        "matches": 80,
+        "brier": 0.58703094,
+        "logLoss": 0.98579033
+      },
+      {
+        "year": 2022,
+        "matches": 80,
+        "brier": 0.61127161,
+        "logLoss": 1.02653742
+      },
+      {
+        "year": 2023,
+        "matches": 80,
+        "brier": 0.62743038,
+        "logLoss": 1.04265928
+      },
+      {
+        "year": 2024,
+        "matches": 82,
+        "brier": 0.64704975,
+        "logLoss": 1.07197263
+      },
+      {
+        "year": 2025,
+        "matches": 80,
+        "brier": 0.59496986,
+        "logLoss": 0.99488657
+      }
+    ]
+  },
+  "experiments": {
+    "e1Decay": {
+      "candidates": [
+        {
+          "axis": "historicalHalfLifeYears",
+          "value": 1.5,
+          "selected": true,
+          "selection": {
+            "matches": 559,
+            "brier": 0.61531714,
+            "logLoss": 1.02533566
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.61597199,
+            "deltaBrier": -0.00006852,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.02661206,
+            "deltaLogLoss": -0.00013431,
+            "candidateEce": 0.00718488,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00006852,
+              "lower95": -0.00070957,
+              "upper95": 0.00056972,
+              "probabilityBetter": 0.6065
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00013431,
+              "lower95": -0.00107039,
+              "upper95": 0.00079578,
+              "probabilityBetter": 0.6295
+            },
+            "accepted": false
+          },
+          "ece": 0.00718488,
+          "eceBaseline": 0.00634404,
+          "ecePassed": true,
+          "seasonsBetter": 8,
+          "seasonsTotal": 14,
+          "seasonsPassed": false,
+          "validation": {
+            "deltaBrier": 0.00051961,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00051961,
+              "lower95": -0.00057142,
+              "upper95": 0.00160173,
+              "probabilityBetter": 0.1825
+            },
+            "deltaLogLoss": 0.00054084,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00054084,
+              "lower95": -0.00102963,
+              "upper95": 0.00207291,
+              "probabilityBetter": 0.2545
+            },
+            "accepted": false
+          },
+          "passed": false
+        },
+        {
+          "axis": "historicalHalfLifeYears",
+          "value": 2.5,
+          "selected": false,
+          "selection": {
+            "matches": 559,
+            "brier": 0.61597695,
+            "logLoss": 1.02614875
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.61604051,
+            "deltaBrier": 0,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.02674637,
+            "deltaLogLoss": 0,
+            "candidateEce": 0.00634404,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0,
+              "lower95": 0,
+              "upper95": 0,
+              "probabilityBetter": 0
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0,
+              "lower95": 0,
+              "upper95": 0,
+              "probabilityBetter": 0
+            },
+            "accepted": false
+          },
+          "ece": 0.00634404,
+          "eceBaseline": 0.00634404,
+          "ecePassed": true,
+          "seasonsBetter": 14,
+          "seasonsTotal": 14,
+          "seasonsPassed": true,
+          "validation": {
+            "deltaBrier": 0,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0,
+              "lower95": 0,
+              "upper95": 0,
+              "probabilityBetter": 0
+            },
+            "deltaLogLoss": 0,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0,
+              "lower95": 0,
+              "upper95": 0,
+              "probabilityBetter": 0
+            },
+            "accepted": false
+          },
+          "passed": false
+        },
+        {
+          "axis": "historicalHalfLifeYears",
+          "value": 4,
+          "selected": false,
+          "selection": {
+            "matches": 559,
+            "brier": 0.61646761,
+            "logLoss": 1.02676328
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.61621477,
+            "deltaBrier": 0.00017426,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.0270092,
+            "deltaLogLoss": 0.00026283,
+            "candidateEce": 0.00673937,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00017426,
+              "lower95": -0.00025621,
+              "upper95": 0.00062877,
+              "probabilityBetter": 0.2035
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00026283,
+              "lower95": -0.00037467,
+              "upper95": 0.00093315,
+              "probabilityBetter": 0.191
+            },
+            "accepted": false
+          },
+          "ece": 0.00673937,
+          "eceBaseline": 0.00634404,
+          "ecePassed": true,
+          "seasonsBetter": 7,
+          "seasonsTotal": 14,
+          "seasonsPassed": false,
+          "validation": {
+            "deltaBrier": -0.00014045,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00014045,
+              "lower95": -0.00093152,
+              "upper95": 0.00065143,
+              "probabilityBetter": 0.6315
+            },
+            "deltaLogLoss": -0.00008699,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00008699,
+              "lower95": -0.00123535,
+              "upper95": 0.00106384,
+              "probabilityBetter": 0.551
+            },
+            "accepted": false
+          },
+          "passed": false
+        },
+        {
+          "axis": "historicalHalfLifeYears",
+          "value": 6,
+          "selected": false,
+          "selection": {
+            "matches": 559,
+            "brier": 0.61677908,
+            "logLoss": 1.02715607
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.61636951,
+            "deltaBrier": 0.000329,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.02723413,
+            "deltaLogLoss": 0.00048775,
+            "candidateEce": 0.00733091,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.000329,
+              "lower95": -0.00037247,
+              "upper95": 0.00106918,
+              "probabilityBetter": 0.1725
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00048775,
+              "lower95": -0.00055302,
+              "upper95": 0.00158913,
+              "probabilityBetter": 0.1665
+            },
+            "accepted": false
+          },
+          "ece": 0.00733091,
+          "eceBaseline": 0.00634404,
+          "ecePassed": true,
+          "seasonsBetter": 5,
+          "seasonsTotal": 14,
+          "seasonsPassed": false,
+          "validation": {
+            "deltaBrier": -0.00014161,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00014161,
+              "lower95": -0.00145387,
+              "upper95": 0.00111689,
+              "probabilityBetter": 0.5785
+            },
+            "deltaLogLoss": -0.00002904,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00002904,
+              "lower95": -0.00190736,
+              "upper95": 0.00182479,
+              "probabilityBetter": 0.5085
+            },
+            "accepted": false
+          },
+          "passed": false
+        },
+        {
+          "axis": "seasonHalfLifeGames",
+          "value": 5,
+          "selected": false,
+          "selection": {
+            "matches": 559,
+            "brier": 0.62047217,
+            "logLoss": 1.03207246
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.61652849,
+            "deltaBrier": 0.00048798,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.02715662,
+            "deltaLogLoss": 0.00041025,
+            "candidateEce": 0.01311537,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00048798,
+              "lower95": -0.0046944,
+              "upper95": 0.00582177,
+              "probabilityBetter": 0.442
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00041025,
+              "lower95": -0.00716727,
+              "upper95": 0.00813704,
+              "probabilityBetter": 0.4705
+            },
+            "accepted": false
+          },
+          "ece": 0.01311537,
+          "eceBaseline": 0.00634404,
+          "ecePassed": false,
+          "seasonsBetter": 6,
+          "seasonsTotal": 14,
+          "seasonsPassed": false,
+          "validation": {
+            "deltaBrier": -0.00349787,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00349787,
+              "lower95": -0.01101126,
+              "upper95": 0.00382489,
+              "probabilityBetter": 0.8345
+            },
+            "deltaLogLoss": -0.00507378,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00507378,
+              "lower95": -0.01582289,
+              "upper95": 0.00508409,
+              "probabilityBetter": 0.8365
+            },
+            "accepted": false
+          },
+          "passed": false
+        },
+        {
+          "axis": "seasonHalfLifeGames",
+          "value": 10,
+          "selected": false,
+          "selection": {
+            "matches": 559,
+            "brier": 0.61839648,
+            "logLoss": 1.02925883
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.61538762,
+            "deltaBrier": -0.00065289,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.02555388,
+            "deltaLogLoss": -0.00119249,
+            "candidateEce": 0.00959903,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00065289,
+              "lower95": -0.00429578,
+              "upper95": 0.0030592,
+              "probabilityBetter": 0.657
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00119249,
+              "lower95": -0.00644327,
+              "upper95": 0.00421062,
+              "probabilityBetter": 0.683
+            },
+            "accepted": false
+          },
+          "ece": 0.00959903,
+          "eceBaseline": 0.00634404,
+          "ecePassed": false,
+          "seasonsBetter": 6,
+          "seasonsTotal": 14,
+          "seasonsPassed": false,
+          "validation": {
+            "deltaBrier": -0.00370891,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00370891,
+              "lower95": -0.00896995,
+              "upper95": 0.00125902,
+              "probabilityBetter": 0.9285
+            },
+            "deltaLogLoss": -0.00547211,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00547211,
+              "lower95": -0.01310629,
+              "upper95": 0.00177352,
+              "probabilityBetter": 0.934
+            },
+            "accepted": false
+          },
+          "passed": false
+        },
+        {
+          "axis": "seasonHalfLifeGames",
+          "value": 15,
+          "selected": false,
+          "selection": {
+            "matches": 559,
+            "brier": 0.61747676,
+            "logLoss": 1.02803024
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.61514534,
+            "deltaBrier": -0.00089517,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.02524888,
+            "deltaLogLoss": -0.00149749,
+            "candidateEce": 0.00825921,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00089517,
+              "lower95": -0.00360276,
+              "upper95": 0.00190188,
+              "probabilityBetter": 0.7565
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00149749,
+              "lower95": -0.00542088,
+              "upper95": 0.00252349,
+              "probabilityBetter": 0.781
+            },
+            "accepted": false
+          },
+          "ece": 0.00825921,
+          "eceBaseline": 0.00634404,
+          "ecePassed": true,
+          "seasonsBetter": 7,
+          "seasonsTotal": 14,
+          "seasonsPassed": false,
+          "validation": {
+            "deltaBrier": -0.00327736,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00327736,
+              "lower95": -0.00720974,
+              "upper95": 0.00052346,
+              "probabilityBetter": 0.954
+            },
+            "deltaLogLoss": -0.00485843,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00485843,
+              "lower95": -0.01063224,
+              "upper95": 0.00061613,
+              "probabilityBetter": 0.9595
+            },
+            "accepted": false
+          },
+          "passed": false
+        },
+        {
+          "axis": "seasonHalfLifeGames",
+          "value": 20,
+          "selected": false,
+          "selection": {
+            "matches": 559,
+            "brier": 0.61700836,
+            "logLoss": 1.02741305
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.61512952,
+            "deltaBrier": -0.00091099,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.02525818,
+            "deltaLogLoss": -0.00148819,
+            "candidateEce": 0.00966117,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00091099,
+              "lower95": -0.00307206,
+              "upper95": 0.0013512,
+              "probabilityBetter": 0.803
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00148819,
+              "lower95": -0.00464016,
+              "upper95": 0.0017615,
+              "probabilityBetter": 0.828
+            },
+            "accepted": false
+          },
+          "ece": 0.00966117,
+          "eceBaseline": 0.00634404,
+          "ecePassed": false,
+          "seasonsBetter": 7,
+          "seasonsTotal": 14,
+          "seasonsPassed": false,
+          "validation": {
+            "deltaBrier": -0.00284302,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00284302,
+              "lower95": -0.00597857,
+              "upper95": 0.00022756,
+              "probabilityBetter": 0.9665
+            },
+            "deltaLogLoss": -0.00422599,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00422599,
+              "lower95": -0.0088758,
+              "upper95": 0.00011787,
+              "probabilityBetter": 0.9695
+            },
+            "accepted": false
+          },
+          "passed": false
+        },
+        {
+          "axis": "seasonHalfLifeDays",
+          "value": 60,
+          "selected": false,
+          "selection": {
+            "matches": 559,
+            "brier": 0.61830257,
+            "logLoss": 1.02912843
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.61539438,
+            "deltaBrier": -0.00064613,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.02557395,
+            "deltaLogLoss": -0.00117242,
+            "candidateEce": 0.01178921,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00064613,
+              "lower95": -0.00418795,
+              "upper95": 0.00302035,
+              "probabilityBetter": 0.657
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00117242,
+              "lower95": -0.00635789,
+              "upper95": 0.00423355,
+              "probabilityBetter": 0.689
+            },
+            "accepted": false
+          },
+          "ece": 0.01178921,
+          "eceBaseline": 0.00634404,
+          "ecePassed": false,
+          "seasonsBetter": 6,
+          "seasonsTotal": 14,
+          "seasonsPassed": false,
+          "validation": {
+            "deltaBrier": -0.00360201,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00360201,
+              "lower95": -0.00903679,
+              "upper95": 0.00152743,
+              "probabilityBetter": 0.916
+            },
+            "deltaLogLoss": -0.00530235,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00530235,
+              "lower95": -0.01311526,
+              "upper95": 0.00231841,
+              "probabilityBetter": 0.9205
+            },
+            "accepted": false
+          },
+          "passed": false
+        },
+        {
+          "axis": "seasonHalfLifeDays",
+          "value": 120,
+          "selected": false,
+          "selection": {
+            "matches": 559,
+            "brier": 0.61701699,
+            "logLoss": 1.02744847
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.61516768,
+            "deltaBrier": -0.00087283,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.02532063,
+            "deltaLogLoss": -0.00142574,
+            "candidateEce": 0.00922133,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00087283,
+              "lower95": -0.00297735,
+              "upper95": 0.00135377,
+              "probabilityBetter": 0.7955
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00142574,
+              "lower95": -0.00452966,
+              "upper95": 0.00182499,
+              "probabilityBetter": 0.822
+            },
+            "accepted": false
+          },
+          "ece": 0.00922133,
+          "eceBaseline": 0.00634404,
+          "ecePassed": false,
+          "seasonsBetter": 7,
+          "seasonsTotal": 14,
+          "seasonsPassed": false,
+          "validation": {
+            "deltaBrier": -0.00277549,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00277549,
+              "lower95": -0.00611992,
+              "upper95": 0.00041593,
+              "probabilityBetter": 0.9575
+            },
+            "deltaLogLoss": -0.00413666,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00413666,
+              "lower95": -0.00897876,
+              "upper95": 0.00047046,
+              "probabilityBetter": 0.961
+            },
+            "accepted": false
+          },
+          "passed": false
+        },
+        {
+          "axis": "seasonHalfLifeDays",
+          "value": 180,
+          "selected": false,
+          "selection": {
+            "matches": 559,
+            "brier": 0.61660276,
+            "logLoss": 1.0269145
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.61527272,
+            "deltaBrier": -0.00076778,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.02551022,
+            "deltaLogLoss": -0.00123615,
+            "candidateEce": 0.00711501,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00076778,
+              "lower95": -0.00227281,
+              "upper95": 0.00083278,
+              "probabilityBetter": 0.841
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00123615,
+              "lower95": -0.00343968,
+              "upper95": 0.00106082,
+              "probabilityBetter": 0.863
+            },
+            "accepted": false
+          },
+          "ece": 0.00711501,
+          "eceBaseline": 0.00634404,
+          "ecePassed": true,
+          "seasonsBetter": 8,
+          "seasonsTotal": 14,
+          "seasonsPassed": false,
+          "validation": {
+            "deltaBrier": -0.00215394,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00215394,
+              "lower95": -0.0045257,
+              "upper95": 0.00014668,
+              "probabilityBetter": 0.968
+            },
+            "deltaLogLoss": -0.00322738,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00322738,
+              "lower95": -0.00668414,
+              "upper95": 0.00004222,
+              "probabilityBetter": 0.9725
+            },
+            "accepted": false
+          },
+          "passed": false
+        }
+      ],
+      "selected": {
+        "axis": "historicalHalfLifeYears",
+        "value": 1.5
+      },
+      "passed": false
+    },
+    "e2Elo": {
+      "candidates": [
+        {
+          "alpha": 0.05,
+          "selected": false,
+          "selection": {
+            "matches": 559,
+            "brier": 0.61570397,
+            "logLoss": 1.02587231
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.6155071,
+            "deltaBrier": -0.00053341,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.02598523,
+            "deltaLogLoss": -0.00076114,
+            "candidateEce": 0.00678183,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00053341,
+              "lower95": -0.0011137,
+              "upper95": 0.00002625,
+              "probabilityBetter": 0.9655
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00076114,
+              "lower95": -0.00169849,
+              "upper95": 0.0001446,
+              "probabilityBetter": 0.951
+            },
+            "accepted": false
+          },
+          "ece": 0.00678183,
+          "eceBaseline": 0.00634404,
+          "ecePassed": true,
+          "seasonsBetter": 11,
+          "seasonsTotal": 14,
+          "seasonsPassed": true,
+          "validation": {
+            "deltaBrier": -0.00079244,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00079244,
+              "lower95": -0.00166575,
+              "upper95": 0.00004943,
+              "probabilityBetter": 0.9655
+            },
+            "deltaLogLoss": -0.00124325,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00124325,
+              "lower95": -0.00255774,
+              "upper95": 0.00001894,
+              "probabilityBetter": 0.972
+            },
+            "accepted": false
+          },
+          "passed": false
+        },
+        {
+          "alpha": 0.1,
+          "selected": true,
+          "selection": {
+            "matches": 559,
+            "brier": 0.61557552,
+            "logLoss": 1.0258514
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.61512138,
+            "deltaBrier": -0.00091913,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.02547511,
+            "deltaLogLoss": -0.00127126,
+            "candidateEce": 0.00796671,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00091913,
+              "lower95": -0.00207341,
+              "upper95": 0.00019797,
+              "probabilityBetter": 0.9395
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00127126,
+              "lower95": -0.00313621,
+              "upper95": 0.00053333,
+              "probabilityBetter": 0.9125
+            },
+            "accepted": false
+          },
+          "ece": 0.00796671,
+          "eceBaseline": 0.00634404,
+          "ecePassed": true,
+          "seasonsBetter": 11,
+          "seasonsTotal": 14,
+          "seasonsPassed": true,
+          "validation": {
+            "deltaBrier": -0.00143406,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00143406,
+              "lower95": -0.00318154,
+              "upper95": 0.00025521,
+              "probabilityBetter": 0.945
+            },
+            "deltaLogLoss": -0.00223997,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00223997,
+              "lower95": -0.00486094,
+              "upper95": 0.00029532,
+              "probabilityBetter": 0.9535
+            },
+            "accepted": false
+          },
+          "passed": false
+        },
+        {
+          "alpha": 0.2,
+          "selected": false,
+          "selection": {
+            "matches": 559,
+            "brier": 0.61575222,
+            "logLoss": 1.0265544
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.61479298,
+            "deltaBrier": -0.00124752,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.02519745,
+            "deltaLogLoss": -0.00154892,
+            "candidateEce": 0.0067227,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00124752,
+              "lower95": -0.00355825,
+              "upper95": 0.00099593,
+              "probabilityBetter": 0.854
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00154892,
+              "lower95": -0.00524487,
+              "upper95": 0.00204182,
+              "probabilityBetter": 0.7935
+            },
+            "accepted": false
+          },
+          "ece": 0.0067227,
+          "eceBaseline": 0.00634404,
+          "ecePassed": true,
+          "seasonsBetter": 11,
+          "seasonsTotal": 14,
+          "seasonsPassed": true,
+          "validation": {
+            "deltaBrier": -0.00226486,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00226486,
+              "lower95": -0.00574041,
+              "upper95": 0.00112781,
+              "probabilityBetter": 0.892
+            },
+            "deltaLogLoss": -0.00349306,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00349306,
+              "lower95": -0.00876729,
+              "upper95": 0.00159283,
+              "probabilityBetter": 0.9015
+            },
+            "accepted": false
+          },
+          "passed": false
+        },
+        {
+          "alpha": 0.3,
+          "selected": false,
+          "selection": {
+            "matches": 559,
+            "brier": 0.61650705,
+            "logLoss": 1.02822897
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.61505533,
+            "deltaBrier": -0.00098518,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.02590488,
+            "deltaLogLoss": -0.00084149,
+            "candidateEce": 0.01138461,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00098518,
+              "lower95": -0.0044934,
+              "upper95": 0.00238326,
+              "probabilityBetter": 0.719
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00084149,
+              "lower95": -0.0063732,
+              "upper95": 0.00453002,
+              "probabilityBetter": 0.62
+            },
+            "accepted": false
+          },
+          "ece": 0.01138461,
+          "eceBaseline": 0.00634404,
+          "ecePassed": false,
+          "seasonsBetter": 10,
+          "seasonsTotal": 14,
+          "seasonsPassed": true,
+          "validation": {
+            "deltaBrier": -0.00249238,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00249238,
+              "lower95": -0.0076896,
+              "upper95": 0.00263408,
+              "probabilityBetter": 0.8175
+            },
+            "deltaLogLoss": -0.00374761,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00374761,
+              "lower95": -0.01169288,
+              "upper95": 0.00390534,
+              "probabilityBetter": 0.8215
+            },
+            "accepted": false
+          },
+          "passed": false
+        },
+        {
+          "alpha": 0.5,
+          "selected": false,
+          "selection": {
+            "matches": 559,
+            "brier": 0.6197511,
+            "logLoss": 1.03448069
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.61735221,
+            "deltaBrier": 0.00131171,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.03033613,
+            "deltaLogLoss": 0.00358975,
+            "candidateEce": 0.01243147,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00131171,
+              "lower95": -0.00444736,
+              "upper95": 0.00692955,
+              "probabilityBetter": 0.3015
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00358975,
+              "lower95": -0.00564981,
+              "upper95": 0.0126515,
+              "probabilityBetter": 0.2065
+            },
+            "accepted": false
+          },
+          "ece": 0.01243147,
+          "eceBaseline": 0.00634404,
+          "ecePassed": false,
+          "seasonsBetter": 6,
+          "seasonsTotal": 14,
+          "seasonsPassed": false,
+          "validation": {
+            "deltaBrier": -0.0011376,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.0011376,
+              "lower95": -0.00978069,
+              "upper95": 0.00752131,
+              "probabilityBetter": 0.591
+            },
+            "deltaLogLoss": -0.00112712,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00112712,
+              "lower95": -0.01457851,
+              "upper95": 0.01204453,
+              "probabilityBetter": 0.557
+            },
+            "accepted": false
+          },
+          "passed": false
+        }
+      ],
+      "selected": {
+        "alpha": 0.1
+      },
+      "passed": false
+    },
+    "e3Promoted": {
+      "candidates": [
+        {
+          "multiplier": 0.9,
+          "extraPriorMatches": 0,
+          "promotedMatches": 383,
+          "selected": false,
+          "selection": {
+            "matches": 559,
+            "brier": 0.61592459,
+            "logLoss": 1.0260617
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.61627353,
+            "deltaBrier": 0.00023303,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.02714602,
+            "deltaLogLoss": 0.00039965,
+            "candidateEce": 0.00659263,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00023303,
+              "lower95": -0.00030303,
+              "upper95": 0.00078083,
+              "probabilityBetter": 0.207
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00039965,
+              "lower95": -0.00041258,
+              "upper95": 0.0012192,
+              "probabilityBetter": 0.1775
+            },
+            "accepted": false
+          },
+          "ece": 0.00659263,
+          "eceBaseline": 0.00634404,
+          "ecePassed": true,
+          "seasonsBetter": 5,
+          "seasonsTotal": 14,
+          "seasonsPassed": false,
+          "validation": {
+            "deltaBrier": 0.00051688,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00051688,
+              "lower95": -0.00030252,
+              "upper95": 0.0013432,
+              "probabilityBetter": 0.1015
+            },
+            "deltaLogLoss": 0.00088375,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00088375,
+              "lower95": -0.00032755,
+              "upper95": 0.00212405,
+              "probabilityBetter": 0.07
+            },
+            "accepted": false
+          },
+          "passed": false,
+          "promotedComparison": {
+            "referenceBrier": 0.61593481,
+            "candidateBrier": 0.61661686,
+            "deltaBrier": 0.00068204,
+            "referenceLogLoss": 1.02741931,
+            "candidateLogLoss": 1.02858904,
+            "deltaLogLoss": 0.00116973,
+            "candidateEce": 0.0138559,
+            "referenceEce": 0.01227054,
+            "brierBootstrap": {
+              "matches": 383,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00068204,
+              "lower95": -0.00089462,
+              "upper95": 0.0022604,
+              "probabilityBetter": 0.1975
+            },
+            "logLossBootstrap": {
+              "matches": 383,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00116973,
+              "lower95": -0.00116619,
+              "upper95": 0.00357187,
+              "probabilityBetter": 0.171
+            },
+            "accepted": false
+          }
+        },
+        {
+          "multiplier": 0.95,
+          "extraPriorMatches": 0,
+          "promotedMatches": 383,
+          "selected": false,
+          "selection": {
+            "matches": 559,
+            "brier": 0.61593733,
+            "logLoss": 1.02608349
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.61613682,
+            "deltaBrier": 0.00009631,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.02691619,
+            "deltaLogLoss": 0.00016981,
+            "candidateEce": 0.00746407,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00009631,
+              "lower95": -0.00016697,
+              "upper95": 0.00036227,
+              "probabilityBetter": 0.2485
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00016981,
+              "lower95": -0.00022826,
+              "upper95": 0.00057449,
+              "probabilityBetter": 0.2075
+            },
+            "accepted": false
+          },
+          "ece": 0.00746407,
+          "eceBaseline": 0.00634404,
+          "ecePassed": true,
+          "seasonsBetter": 5,
+          "seasonsTotal": 14,
+          "seasonsPassed": false,
+          "validation": {
+            "deltaBrier": 0.00023152,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00023152,
+              "lower95": -0.00016938,
+              "upper95": 0.00063539,
+              "probabilityBetter": 0.122
+            },
+            "deltaLogLoss": 0.00040363,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00040363,
+              "lower95": -0.00019317,
+              "upper95": 0.00101317,
+              "probabilityBetter": 0.084
+            },
+            "accepted": false
+          },
+          "passed": false,
+          "promotedComparison": {
+            "referenceBrier": 0.61593481,
+            "candidateBrier": 0.61621672,
+            "deltaBrier": 0.0002819,
+            "referenceLogLoss": 1.02741931,
+            "candidateLogLoss": 1.02791634,
+            "deltaLogLoss": 0.00049703,
+            "candidateEce": 0.00749977,
+            "referenceEce": 0.01227054,
+            "brierBootstrap": {
+              "matches": 383,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.0002819,
+              "lower95": -0.00049064,
+              "upper95": 0.00105585,
+              "probabilityBetter": 0.2385
+            },
+            "logLossBootstrap": {
+              "matches": 383,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00049703,
+              "lower95": -0.00065056,
+              "upper95": 0.00167277,
+              "probabilityBetter": 0.201
+            },
+            "accepted": false
+          }
+        },
+        {
+          "multiplier": 1,
+          "extraPriorMatches": 0,
+          "promotedMatches": 383,
+          "selected": false,
+          "selection": {
+            "matches": 559,
+            "brier": 0.61597695,
+            "logLoss": 1.02614875
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.61604051,
+            "deltaBrier": 0,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.02674637,
+            "deltaLogLoss": 0,
+            "candidateEce": 0.00634404,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0,
+              "lower95": 0,
+              "upper95": 0,
+              "probabilityBetter": 0
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0,
+              "lower95": 0,
+              "upper95": 0,
+              "probabilityBetter": 0
+            },
+            "accepted": false
+          },
+          "ece": 0.00634404,
+          "eceBaseline": 0.00634404,
+          "ecePassed": true,
+          "seasonsBetter": 14,
+          "seasonsTotal": 14,
+          "seasonsPassed": true,
+          "validation": {
+            "deltaBrier": 0,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0,
+              "lower95": 0,
+              "upper95": 0,
+              "probabilityBetter": 0
+            },
+            "deltaLogLoss": 0,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0,
+              "lower95": 0,
+              "upper95": 0,
+              "probabilityBetter": 0
+            },
+            "accepted": false
+          },
+          "passed": false,
+          "promotedComparison": {
+            "referenceBrier": 0.61593481,
+            "candidateBrier": 0.61593481,
+            "deltaBrier": 0,
+            "referenceLogLoss": 1.02741931,
+            "candidateLogLoss": 1.02741931,
+            "deltaLogLoss": 0,
+            "candidateEce": 0.01227054,
+            "referenceEce": 0.01227054,
+            "brierBootstrap": {
+              "matches": 383,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0,
+              "lower95": 0,
+              "upper95": 0,
+              "probabilityBetter": 0
+            },
+            "logLossBootstrap": {
+              "matches": 383,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0,
+              "lower95": 0,
+              "upper95": 0,
+              "probabilityBetter": 0
+            },
+            "accepted": false
+          }
+        },
+        {
+          "multiplier": 1.05,
+          "extraPriorMatches": 0,
+          "promotedMatches": 383,
+          "selected": false,
+          "selection": {
+            "matches": 559,
+            "brier": 0.61604016,
+            "logLoss": 1.0262528
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.61597988,
+            "deltaBrier": -0.00006063,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.02663034,
+            "deltaLogLoss": -0.00011604,
+            "candidateEce": 0.00674163,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00006063,
+              "lower95": -0.00031728,
+              "upper95": 0.00019365,
+              "probabilityBetter": 0.6675
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00011604,
+              "lower95": -0.00051087,
+              "upper95": 0.00026486,
+              "probabilityBetter": 0.714
+            },
+            "accepted": false
+          },
+          "ece": 0.00674163,
+          "eceBaseline": 0.00634404,
+          "ecePassed": true,
+          "seasonsBetter": 10,
+          "seasonsTotal": 14,
+          "seasonsPassed": true,
+          "validation": {
+            "deltaBrier": -0.00018382,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00018382,
+              "lower95": -0.00057029,
+              "upper95": 0.00019819,
+              "probabilityBetter": 0.833
+            },
+            "deltaLogLoss": -0.00033495,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00033495,
+              "lower95": -0.00092214,
+              "upper95": 0.00024017,
+              "probabilityBetter": 0.8815
+            },
+            "accepted": false
+          },
+          "passed": false,
+          "promotedComparison": {
+            "referenceBrier": 0.61593481,
+            "candidateBrier": 0.61575735,
+            "deltaBrier": -0.00017746,
+            "referenceLogLoss": 1.02741931,
+            "candidateLogLoss": 1.02707969,
+            "deltaLogLoss": -0.00033962,
+            "candidateEce": 0.01006556,
+            "referenceEce": 0.01227054,
+            "brierBootstrap": {
+              "matches": 383,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00017746,
+              "lower95": -0.00092061,
+              "upper95": 0.00056573,
+              "probabilityBetter": 0.686
+            },
+            "logLossBootstrap": {
+              "matches": 383,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00033962,
+              "lower95": -0.00147573,
+              "upper95": 0.00077256,
+              "probabilityBetter": 0.7235
+            },
+            "accepted": false
+          }
+        },
+        {
+          "multiplier": 1.1,
+          "extraPriorMatches": 0,
+          "promotedMatches": 383,
+          "selected": false,
+          "selection": {
+            "matches": 559,
+            "brier": 0.61612411,
+            "logLoss": 1.02639152
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.61595082,
+            "deltaBrier": -0.00008969,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.02656258,
+            "deltaLogLoss": -0.0001838,
+            "candidateEce": 0.00460487,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00008969,
+              "lower95": -0.00059155,
+              "upper95": 0.00041018,
+              "probabilityBetter": 0.622
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.0001838,
+              "lower95": -0.00096186,
+              "upper95": 0.00056501,
+              "probabilityBetter": 0.67
+            },
+            "accepted": false
+          },
+          "ece": 0.00460487,
+          "eceBaseline": 0.00634404,
+          "ecePassed": true,
+          "seasonsBetter": 10,
+          "seasonsTotal": 14,
+          "seasonsPassed": true,
+          "validation": {
+            "deltaBrier": -0.00032527,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00032527,
+              "lower95": -0.00108255,
+              "upper95": 0.00042627,
+              "probabilityBetter": 0.809
+            },
+            "deltaLogLoss": -0.00060809,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00060809,
+              "lower95": -0.00175908,
+              "upper95": 0.00052181,
+              "probabilityBetter": 0.8605
+            },
+            "accepted": false
+          },
+          "passed": false,
+          "promotedComparison": {
+            "referenceBrier": 0.61593481,
+            "candidateBrier": 0.6156723,
+            "deltaBrier": -0.00026251,
+            "referenceLogLoss": 1.02741931,
+            "candidateLogLoss": 1.02688136,
+            "deltaLogLoss": -0.00053795,
+            "candidateEce": 0.0180926,
+            "referenceEce": 0.01227054,
+            "brierBootstrap": {
+              "matches": 383,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00026251,
+              "lower95": -0.00172567,
+              "upper95": 0.00119725,
+              "probabilityBetter": 0.6405
+            },
+            "logLossBootstrap": {
+              "matches": 383,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00053795,
+              "lower95": -0.00276801,
+              "upper95": 0.00165898,
+              "probabilityBetter": 0.69
+            },
+            "accepted": false
+          }
+        },
+        {
+          "multiplier": 1,
+          "extraPriorMatches": 10,
+          "promotedMatches": 383,
+          "selected": false,
+          "selection": {
+            "matches": 559,
+            "brier": 0.61585253,
+            "logLoss": 1.02605227
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.61602301,
+            "deltaBrier": -0.0000175,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.02673576,
+            "deltaLogLoss": -0.00001061,
+            "candidateEce": 0.00680254,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.0000175,
+              "lower95": -0.00026281,
+              "upper95": 0.00022737,
+              "probabilityBetter": 0.551
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00001061,
+              "lower95": -0.00038952,
+              "upper95": 0.0003515,
+              "probabilityBetter": 0.514
+            },
+            "accepted": false
+          },
+          "ece": 0.00680254,
+          "eceBaseline": 0.00634404,
+          "ecePassed": true,
+          "seasonsBetter": 8,
+          "seasonsTotal": 14,
+          "seasonsPassed": false,
+          "validation": {
+            "deltaBrier": 0.00008885,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00008885,
+              "lower95": -0.00029757,
+              "upper95": 0.00049256,
+              "probabilityBetter": 0.337
+            },
+            "deltaLogLoss": 0.0000748,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.0000748,
+              "lower95": -0.00054573,
+              "upper95": 0.00068484,
+              "probabilityBetter": 0.403
+            },
+            "accepted": false
+          },
+          "passed": false,
+          "promotedComparison": {
+            "referenceBrier": 0.61593481,
+            "candidateBrier": 0.61588359,
+            "deltaBrier": -0.00005122,
+            "referenceLogLoss": 1.02741931,
+            "candidateLogLoss": 1.02738825,
+            "deltaLogLoss": -0.00003106,
+            "candidateEce": 0.00976884,
+            "referenceEce": 0.01227054,
+            "brierBootstrap": {
+              "matches": 383,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00005122,
+              "lower95": -0.00073766,
+              "upper95": 0.00062985,
+              "probabilityBetter": 0.5455
+            },
+            "logLossBootstrap": {
+              "matches": 383,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00003106,
+              "lower95": -0.00106041,
+              "upper95": 0.00097982,
+              "probabilityBetter": 0.5135
+            },
+            "accepted": false
+          }
+        },
+        {
+          "multiplier": 1,
+          "extraPriorMatches": 20,
+          "promotedMatches": 383,
+          "selected": true,
+          "selection": {
+            "matches": 559,
+            "brier": 0.6157853,
+            "logLoss": 1.02600656
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.61603218,
+            "deltaBrier": -0.00000833,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.02675772,
+            "deltaLogLoss": 0.00001134,
+            "candidateEce": 0.00650147,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00000833,
+              "lower95": -0.00041768,
+              "upper95": 0.00039821,
+              "probabilityBetter": 0.5065
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00001134,
+              "lower95": -0.00061034,
+              "upper95": 0.00060444,
+              "probabilityBetter": 0.4815
+            },
+            "accepted": false
+          },
+          "ece": 0.00650147,
+          "eceBaseline": 0.00634404,
+          "ecePassed": true,
+          "seasonsBetter": 6,
+          "seasonsTotal": 14,
+          "seasonsPassed": false,
+          "validation": {
+            "deltaBrier": 0.00017401,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00017401,
+              "lower95": -0.00047164,
+              "upper95": 0.00084875,
+              "probabilityBetter": 0.307
+            },
+            "deltaLogLoss": 0.00016405,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00016405,
+              "lower95": -0.00087365,
+              "upper95": 0.00117562,
+              "probabilityBetter": 0.3775
+            },
+            "accepted": false
+          },
+          "passed": false,
+          "promotedComparison": {
+            "referenceBrier": 0.61593481,
+            "candidateBrier": 0.61591043,
+            "deltaBrier": -0.00002438,
+            "referenceLogLoss": 1.02741931,
+            "candidateLogLoss": 1.02745251,
+            "deltaLogLoss": 0.0000332,
+            "candidateEce": 0.00996767,
+            "referenceEce": 0.01227054,
+            "brierBootstrap": {
+              "matches": 383,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00002438,
+              "lower95": -0.00116901,
+              "upper95": 0.00110531,
+              "probabilityBetter": 0.51
+            },
+            "logLossBootstrap": {
+              "matches": 383,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.0000332,
+              "lower95": -0.0016636,
+              "upper95": 0.00170315,
+              "probabilityBetter": 0.4785
+            },
+            "accepted": false
+          }
+        }
+      ],
+      "selected": {
+        "multiplier": 1,
+        "extraPriorMatches": 20,
+        "promotedMatches": 383
+      },
+      "passed": false
+    },
+    "e4Shrinkage": {
+      "candidates": [
+        {
+          "kind": "fixed",
+          "k": 0,
+          "value": 0,
+          "shrinkageByYear": {
+            "2012": 0,
+            "2013": 0,
+            "2014": 0,
+            "2015": 0,
+            "2016": 0,
+            "2017": 0,
+            "2018": 0,
+            "2019": 0,
+            "2020": 0,
+            "2021": 0,
+            "2022": 0,
+            "2023": 0,
+            "2024": 0,
+            "2025": 0
+          },
+          "selected": false,
+          "selection": {
+            "matches": 559,
+            "brier": 0.62717845,
+            "logLoss": 1.04875103
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.63202146,
+            "deltaBrier": 0.01598095,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.05540404,
+            "deltaLogLoss": 0.02865766,
+            "candidateEce": 0.04309973,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.01598095,
+              "lower95": 0.00873405,
+              "upper95": 0.02362298,
+              "probabilityBetter": 0
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.02865766,
+              "lower95": 0.01657383,
+              "upper95": 0.04149657,
+              "probabilityBetter": 0
+            },
+            "accepted": false
+          },
+          "ece": 0.04309973,
+          "eceBaseline": 0.00634404,
+          "ecePassed": false,
+          "seasonsBetter": 4,
+          "seasonsTotal": 14,
+          "seasonsPassed": false,
+          "validation": {
+            "deltaBrier": 0.02073489,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.02073489,
+              "lower95": 0.00895981,
+              "upper95": 0.03337271,
+              "probabilityBetter": 0.0005
+            },
+            "deltaLogLoss": 0.03468072,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.03468072,
+              "lower95": 0.01626573,
+              "upper95": 0.0540195,
+              "probabilityBetter": 0
+            },
+            "accepted": false
+          },
+          "passed": false
+        },
+        {
+          "kind": "fixed",
+          "k": 2,
+          "value": 2,
+          "shrinkageByYear": {
+            "2012": 2,
+            "2013": 2,
+            "2014": 2,
+            "2015": 2,
+            "2016": 2,
+            "2017": 2,
+            "2018": 2,
+            "2019": 2,
+            "2020": 2,
+            "2021": 2,
+            "2022": 2,
+            "2023": 2,
+            "2024": 2,
+            "2025": 2
+          },
+          "selected": false,
+          "selection": {
+            "matches": 559,
+            "brier": 0.62221699,
+            "logLoss": 1.03861309
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.62611399,
+            "deltaBrier": 0.01007348,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.04425141,
+            "deltaLogLoss": 0.01750503,
+            "candidateEce": 0.02979928,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.01007348,
+              "lower95": 0.00450589,
+              "upper95": 0.01586245,
+              "probabilityBetter": 0
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.01750503,
+              "lower95": 0.008598,
+              "upper95": 0.02706836,
+              "probabilityBetter": 0
+            },
+            "accepted": false
+          },
+          "ece": 0.02979928,
+          "eceBaseline": 0.00634404,
+          "ecePassed": false,
+          "seasonsBetter": 4,
+          "seasonsTotal": 14,
+          "seasonsPassed": false,
+          "validation": {
+            "deltaBrier": 0.01388645,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.01388645,
+              "lower95": 0.00466967,
+              "upper95": 0.02374512,
+              "probabilityBetter": 0.001
+            },
+            "deltaLogLoss": 0.02251882,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.02251882,
+              "lower95": 0.0083865,
+              "upper95": 0.03736564,
+              "probabilityBetter": 0.0005
+            },
+            "accepted": false
+          },
+          "passed": false
+        },
+        {
+          "kind": "fixed",
+          "k": 4,
+          "value": 4,
+          "shrinkageByYear": {
+            "2012": 4,
+            "2013": 4,
+            "2014": 4,
+            "2015": 4,
+            "2016": 4,
+            "2017": 4,
+            "2018": 4,
+            "2019": 4,
+            "2020": 4,
+            "2021": 4,
+            "2022": 4,
+            "2023": 4,
+            "2024": 4,
+            "2025": 4
+          },
+          "selected": false,
+          "selection": {
+            "matches": 559,
+            "brier": 0.61915894,
+            "logLoss": 1.0327438
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.62228413,
+            "deltaBrier": 0.00624362,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.03742178,
+            "deltaLogLoss": 0.01067541,
+            "candidateEce": 0.0213441,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00624362,
+              "lower95": 0.002054,
+              "upper95": 0.01068153,
+              "probabilityBetter": 0.002
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.01067541,
+              "lower95": 0.00409957,
+              "upper95": 0.01787214,
+              "probabilityBetter": 0.0005
+            },
+            "accepted": false
+          },
+          "ece": 0.0213441,
+          "eceBaseline": 0.00634404,
+          "ecePassed": false,
+          "seasonsBetter": 5,
+          "seasonsTotal": 14,
+          "seasonsPassed": false,
+          "validation": {
+            "deltaBrier": 0.00928891,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00928891,
+              "lower95": 0.00206179,
+              "upper95": 0.01699403,
+              "probabilityBetter": 0.0065
+            },
+            "deltaLogLoss": 0.01473398,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.01473398,
+              "lower95": 0.0037965,
+              "upper95": 0.02615152,
+              "probabilityBetter": 0.006
+            },
+            "accepted": false
+          },
+          "passed": false
+        },
+        {
+          "kind": "fixed",
+          "k": 6,
+          "value": 6,
+          "shrinkageByYear": {
+            "2012": 6,
+            "2013": 6,
+            "2014": 6,
+            "2015": 6,
+            "2016": 6,
+            "2017": 6,
+            "2018": 6,
+            "2019": 6,
+            "2020": 6,
+            "2021": 6,
+            "2022": 6,
+            "2023": 6,
+            "2024": 6,
+            "2025": 6
+          },
+          "selected": false,
+          "selection": {
+            "matches": 559,
+            "brier": 0.61726484,
+            "logLoss": 1.0292135
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.61974972,
+            "deltaBrier": 0.00370921,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.03306126,
+            "deltaLogLoss": 0.00631489,
+            "candidateEce": 0.01477489,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00370921,
+              "lower95": 0.00060833,
+              "upper95": 0.0070059,
+              "probabilityBetter": 0.0135
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00631489,
+              "lower95": 0.00149222,
+              "upper95": 0.01152966,
+              "probabilityBetter": 0.005
+            },
+            "accepted": false
+          },
+          "ece": 0.01477489,
+          "eceBaseline": 0.00634404,
+          "ecePassed": false,
+          "seasonsBetter": 5,
+          "seasonsTotal": 14,
+          "seasonsPassed": false,
+          "validation": {
+            "deltaBrier": 0.00611761,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00611761,
+              "lower95": 0.00053888,
+              "upper95": 0.01200686,
+              "probabilityBetter": 0.0135
+            },
+            "deltaLogLoss": 0.00954768,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00954768,
+              "lower95": 0.00123476,
+              "upper95": 0.01815998,
+              "probabilityBetter": 0.0145
+            },
+            "accepted": false
+          },
+          "passed": false
+        },
+        {
+          "kind": "fixed",
+          "k": 8,
+          "value": 8,
+          "shrinkageByYear": {
+            "2012": 8,
+            "2013": 8,
+            "2014": 8,
+            "2015": 8,
+            "2016": 8,
+            "2017": 8,
+            "2018": 8,
+            "2019": 8,
+            "2020": 8,
+            "2021": 8,
+            "2022": 8,
+            "2023": 8,
+            "2024": 8,
+            "2025": 8
+          },
+          "selected": false,
+          "selection": {
+            "matches": 559,
+            "brier": 0.6161084,
+            "logLoss": 1.02707259
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.61805389,
+            "deltaBrier": 0.00201339,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.03021152,
+            "deltaLogLoss": 0.00346515,
+            "candidateEce": 0.01035028,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00201339,
+              "lower95": -0.00020786,
+              "upper95": 0.00443729,
+              "probabilityBetter": 0.041
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00346515,
+              "lower95": -0.00004917,
+              "upper95": 0.00728428,
+              "probabilityBetter": 0.027
+            },
+            "accepted": false
+          },
+          "ece": 0.01035028,
+          "eceBaseline": 0.00634404,
+          "ecePassed": false,
+          "seasonsBetter": 5,
+          "seasonsTotal": 14,
+          "seasonsPassed": false,
+          "validation": {
+            "deltaBrier": 0.00388528,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00388528,
+              "lower95": -0.00032383,
+              "upper95": 0.00829984,
+              "probabilityBetter": 0.035
+            },
+            "deltaLogLoss": 0.0059929,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.0059929,
+              "lower95": -0.00019936,
+              "upper95": 0.01236226,
+              "probabilityBetter": 0.0295
+            },
+            "accepted": false
+          },
+          "passed": false
+        },
+        {
+          "kind": "fixed",
+          "k": 10,
+          "value": 10,
+          "shrinkageByYear": {
+            "2012": 10,
+            "2013": 10,
+            "2014": 10,
+            "2015": 10,
+            "2016": 10,
+            "2017": 10,
+            "2018": 10,
+            "2019": 10,
+            "2020": 10,
+            "2021": 10,
+            "2022": 10,
+            "2023": 10,
+            "2024": 10,
+            "2025": 10
+          },
+          "selected": false,
+          "selection": {
+            "matches": 559,
+            "brier": 0.6154318,
+            "logLoss": 1.02579743
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.61691685,
+            "deltaBrier": 0.00087634,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.02832921,
+            "deltaLogLoss": 0.00158284,
+            "candidateEce": 0.00734557,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00087634,
+              "lower95": -0.00073407,
+              "upper95": 0.00257417,
+              "probabilityBetter": 0.1525
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00158284,
+              "lower95": -0.00087833,
+              "upper95": 0.00420466,
+              "probabilityBetter": 0.1115
+            },
+            "accepted": false
+          },
+          "ece": 0.00734557,
+          "eceBaseline": 0.00634404,
+          "ecePassed": true,
+          "seasonsBetter": 7,
+          "seasonsTotal": 14,
+          "seasonsPassed": false,
+          "validation": {
+            "deltaBrier": 0.00229025,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00229025,
+              "lower95": -0.00079337,
+              "upper95": 0.00550015,
+              "probabilityBetter": 0.073
+            },
+            "deltaLogLoss": 0.00350667,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00350667,
+              "lower95": -0.00109765,
+              "upper95": 0.00821998,
+              "probabilityBetter": 0.067
+            },
+            "accepted": false
+          },
+          "passed": false
+        },
+        {
+          "kind": "fixed",
+          "k": 12,
+          "value": 12,
+          "shrinkageByYear": {
+            "2012": 12,
+            "2013": 12,
+            "2014": 12,
+            "2015": 12,
+            "2016": 12,
+            "2017": 12,
+            "2018": 12,
+            "2019": 12,
+            "2020": 12,
+            "2021": 12,
+            "2022": 12,
+            "2023": 12,
+            "2024": 12,
+            "2025": 12
+          },
+          "selected": false,
+          "selection": {
+            "matches": 559,
+            "brier": 0.61507335,
+            "logLoss": 1.02507961
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.6161608,
+            "deltaBrier": 0.0001203,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.02708748,
+            "deltaLogLoss": 0.00034111,
+            "candidateEce": 0.00651385,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.0001203,
+              "lower95": -0.00104283,
+              "upper95": 0.00128706,
+              "probabilityBetter": 0.4015
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00034111,
+              "lower95": -0.00136185,
+              "upper95": 0.00209774,
+              "probabilityBetter": 0.3445
+            },
+            "accepted": false
+          },
+          "ece": 0.00651385,
+          "eceBaseline": 0.00634404,
+          "ecePassed": true,
+          "seasonsBetter": 9,
+          "seasonsTotal": 14,
+          "seasonsPassed": true,
+          "validation": {
+            "deltaBrier": 0.00113872,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00113872,
+              "lower95": -0.00104351,
+              "upper95": 0.00338768,
+              "probabilityBetter": 0.15
+            },
+            "deltaLogLoss": 0.00174383,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00174383,
+              "lower95": -0.00149378,
+              "upper95": 0.00512148,
+              "probabilityBetter": 0.1445
+            },
+            "accepted": false
+          },
+          "passed": false
+        },
+        {
+          "kind": "fixed",
+          "k": 15,
+          "value": 15,
+          "shrinkageByYear": {
+            "2012": 15,
+            "2013": 15,
+            "2014": 15,
+            "2015": 15,
+            "2016": 15,
+            "2017": 15,
+            "2018": 15,
+            "2019": 15,
+            "2020": 15,
+            "2021": 15,
+            "2022": 15,
+            "2023": 15,
+            "2024": 15,
+            "2025": 15
+          },
+          "selected": true,
+          "selection": {
+            "matches": 559,
+            "brier": 0.61491398,
+            "logLoss": 1.02465133
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.61549736,
+            "deltaBrier": -0.00054315,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.02599716,
+            "deltaLogLoss": -0.00074922,
+            "candidateEce": 0.00573619,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00054315,
+              "lower95": -0.00148003,
+              "upper95": 0.00040521,
+              "probabilityBetter": 0.864
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00074922,
+              "lower95": -0.00214487,
+              "upper95": 0.00061038,
+              "probabilityBetter": 0.854
+            },
+            "accepted": false
+          },
+          "ece": 0.00573619,
+          "eceBaseline": 0.00634404,
+          "ecePassed": true,
+          "seasonsBetter": 10,
+          "seasonsTotal": 14,
+          "seasonsPassed": true,
+          "validation": {
+            "deltaBrier": -0.0000261,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.0000261,
+              "lower95": -0.00125973,
+              "upper95": 0.00126846,
+              "probabilityBetter": 0.518
+            },
+            "deltaLogLoss": -0.00000501,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00000501,
+              "lower95": -0.00182171,
+              "upper95": 0.00192927,
+              "probabilityBetter": 0.509
+            },
+            "accepted": false
+          },
+          "passed": false
+        },
+        {
+          "kind": "fixed",
+          "k": 20,
+          "value": 20,
+          "shrinkageByYear": {
+            "2012": 20,
+            "2013": 20,
+            "2014": 20,
+            "2015": 20,
+            "2016": 20,
+            "2017": 20,
+            "2018": 20,
+            "2019": 20,
+            "2020": 20,
+            "2021": 20,
+            "2022": 20,
+            "2023": 20,
+            "2024": 20,
+            "2025": 20
+          },
+          "selected": false,
+          "selection": {
+            "matches": 559,
+            "brier": 0.61519209,
+            "logLoss": 1.02485643
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.61511565,
+            "deltaBrier": -0.00092485,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.02534132,
+            "deltaLogLoss": -0.00140506,
+            "candidateEce": 0.01320889,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00092485,
+              "lower95": -0.00250995,
+              "upper95": 0.00065992,
+              "probabilityBetter": 0.8725
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00140506,
+              "lower95": -0.0036933,
+              "upper95": 0.00085009,
+              "probabilityBetter": 0.889
+            },
+            "accepted": false
+          },
+          "ece": 0.01320889,
+          "eceBaseline": 0.00634404,
+          "ecePassed": false,
+          "seasonsBetter": 9,
+          "seasonsTotal": 14,
+          "seasonsPassed": true,
+          "validation": {
+            "deltaBrier": -0.00106411,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00106411,
+              "lower95": -0.00265015,
+              "upper95": 0.00041565,
+              "probabilityBetter": 0.92
+            },
+            "deltaLogLoss": -0.0015172,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.0015172,
+              "lower95": -0.00376475,
+              "upper95": 0.00063763,
+              "probabilityBetter": 0.9195
+            },
+            "accepted": false
+          },
+          "passed": false
+        },
+        {
+          "kind": "fixed",
+          "k": 25,
+          "value": 25,
+          "shrinkageByYear": {
+            "2012": 25,
+            "2013": 25,
+            "2014": 25,
+            "2015": 25,
+            "2016": 25,
+            "2017": 25,
+            "2018": 25,
+            "2019": 25,
+            "2020": 25,
+            "2021": 25,
+            "2022": 25,
+            "2023": 25,
+            "2024": 25,
+            "2025": 25
+          },
+          "selected": false,
+          "selection": {
+            "matches": 559,
+            "brier": 0.61576567,
+            "logLoss": 1.02556332
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.61518557,
+            "deltaBrier": -0.00085494,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.02539629,
+            "deltaLogLoss": -0.00135008,
+            "candidateEce": 0.01463101,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00085494,
+              "lower95": -0.00311059,
+              "upper95": 0.0014523,
+              "probabilityBetter": 0.771
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00135008,
+              "lower95": -0.00463041,
+              "upper95": 0.00188285,
+              "probabilityBetter": 0.788
+            },
+            "accepted": false
+          },
+          "ece": 0.01463101,
+          "eceBaseline": 0.00634404,
+          "ecePassed": false,
+          "seasonsBetter": 4,
+          "seasonsTotal": 14,
+          "seasonsPassed": false,
+          "validation": {
+            "deltaBrier": -0.00149516,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00149516,
+              "lower95": -0.00415225,
+              "upper95": 0.00101258,
+              "probabilityBetter": 0.8855
+            },
+            "deltaLogLoss": -0.00211065,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00211065,
+              "lower95": -0.00596928,
+              "upper95": 0.00147215,
+              "probabilityBetter": 0.8915
+            },
+            "accepted": false
+          },
+          "passed": false
+        },
+        {
+          "kind": "fixed",
+          "k": 30,
+          "value": 30,
+          "shrinkageByYear": {
+            "2012": 30,
+            "2013": 30,
+            "2014": 30,
+            "2015": 30,
+            "2016": 30,
+            "2017": 30,
+            "2018": 30,
+            "2019": 30,
+            "2020": 30,
+            "2021": 30,
+            "2022": 30,
+            "2023": 30,
+            "2024": 30,
+            "2025": 30
+          },
+          "selected": false,
+          "selection": {
+            "matches": 559,
+            "brier": 0.61643215,
+            "logLoss": 1.02643949
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.61545507,
+            "deltaBrier": -0.00058544,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.02576211,
+            "deltaLogLoss": -0.00098426,
+            "candidateEce": 0.01411969,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00058544,
+              "lower95": -0.00338615,
+              "upper95": 0.00231459,
+              "probabilityBetter": 0.6515
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00098426,
+              "lower95": -0.00512269,
+              "upper95": 0.00310025,
+              "probabilityBetter": 0.678
+            },
+            "accepted": false
+          },
+          "ece": 0.01411969,
+          "eceBaseline": 0.00634404,
+          "ecePassed": false,
+          "seasonsBetter": 4,
+          "seasonsTotal": 14,
+          "seasonsPassed": false,
+          "validation": {
+            "deltaBrier": -0.00162052,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00162052,
+              "lower95": -0.00519323,
+              "upper95": 0.00176294,
+              "probabilityBetter": 0.8295
+            },
+            "deltaLogLoss": -0.00225247,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00225247,
+              "lower95": -0.00729714,
+              "upper95": 0.00262808,
+              "probabilityBetter": 0.826
+            },
+            "accepted": false
+          },
+          "passed": false
+        },
+        {
+          "kind": "kSample",
+          "k": null,
+          "value": 7.92857143,
+          "shrinkageByYear": {
+            "2012": 8,
+            "2013": 8,
+            "2014": 8,
+            "2015": 8,
+            "2016": 8,
+            "2017": 8,
+            "2018": 8,
+            "2019": 8,
+            "2020": 8,
+            "2021": 8,
+            "2022": 8,
+            "2023": 8,
+            "2024": 7,
+            "2025": 8
+          },
+          "selected": false,
+          "selection": {
+            "matches": 559,
+            "brier": 0.6161084,
+            "logLoss": 1.02707259
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.61810184,
+            "deltaBrier": 0.00206133,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.03028526,
+            "deltaLogLoss": 0.00353889,
+            "candidateEce": 0.0109894,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00206133,
+              "lower95": -0.00022475,
+              "upper95": 0.00451033,
+              "probabilityBetter": 0.0385
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00353889,
+              "lower95": -0.00001244,
+              "upper95": 0.00744711,
+              "probabilityBetter": 0.026
+            },
+            "accepted": false
+          },
+          "ece": 0.0109894,
+          "eceBaseline": 0.00634404,
+          "ecePassed": false,
+          "seasonsBetter": 5,
+          "seasonsTotal": 14,
+          "seasonsPassed": false,
+          "validation": {
+            "deltaBrier": 0.00398092,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00398092,
+              "lower95": -0.00031616,
+              "upper95": 0.00848197,
+              "probabilityBetter": 0.036
+            },
+            "deltaLogLoss": 0.00613998,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00613998,
+              "lower95": -0.00018657,
+              "upper95": 0.01257587,
+              "probabilityBetter": 0.029
+            },
+            "accepted": false
+          },
+          "passed": false
+        },
+        {
+          "kind": "kEarly",
+          "k": null,
+          "value": 11.92857143,
+          "shrinkageByYear": {
+            "2012": 9,
+            "2013": 12,
+            "2014": 12,
+            "2015": 8,
+            "2016": 9,
+            "2017": 8,
+            "2018": 12,
+            "2019": 12,
+            "2020": 9,
+            "2021": 12,
+            "2022": 16,
+            "2023": 16,
+            "2024": 16,
+            "2025": 16
+          },
+          "selected": false,
+          "selection": {
+            "matches": 559,
+            "brier": 0.61633556,
+            "logLoss": 1.02690509
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.61677353,
+            "deltaBrier": 0.00073302,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.02794568,
+            "deltaLogLoss": 0.0011993,
+            "candidateEce": 0.00499565,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00073302,
+              "lower95": -0.00016611,
+              "upper95": 0.00163288,
+              "probabilityBetter": 0.0525
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.0011993,
+              "lower95": -0.00012625,
+              "upper95": 0.00254,
+              "probabilityBetter": 0.0385
+            },
+            "accepted": false
+          },
+          "ece": 0.00499565,
+          "eceBaseline": 0.00634404,
+          "ecePassed": true,
+          "seasonsBetter": 5,
+          "seasonsTotal": 14,
+          "seasonsPassed": false,
+          "validation": {
+            "deltaBrier": 0.00110543,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00110543,
+              "lower95": -0.00021803,
+              "upper95": 0.00253798,
+              "probabilityBetter": 0.0485
+            },
+            "deltaLogLoss": 0.0016399,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.0016399,
+              "lower95": -0.00030554,
+              "upper95": 0.00369174,
+              "probabilityBetter": 0.044
+            },
+            "accepted": false
+          },
+          "passed": false
+        }
+      ],
+      "selected": {
+        "kind": "fixed",
+        "k": 15,
+        "value": 15,
+        "shrinkageByYear": {
+          "2012": 15,
+          "2013": 15,
+          "2014": 15,
+          "2015": 15,
+          "2016": 15,
+          "2017": 15,
+          "2018": 15,
+          "2019": 15,
+          "2020": 15,
+          "2021": 15,
+          "2022": 15,
+          "2023": 15,
+          "2024": 15,
+          "2025": 15
+        }
+      },
+      "passed": false
+    },
+    "e4XgWeight": {
+      "candidates": [
+        {
+          "weight": 0,
+          "selected": false,
+          "selection": {
+            "matches": 370,
+            "brier": 0.61324137,
+            "logLoss": 1.02062613
+          },
+          "comparison": {
+            "referenceBrier": 0.61221797,
+            "candidateBrier": 0.61324137,
+            "deltaBrier": 0.0010234,
+            "referenceLogLoss": 1.01969477,
+            "candidateLogLoss": 1.02062613,
+            "deltaLogLoss": 0.00093136,
+            "candidateEce": 0.01972504,
+            "referenceEce": 0.01343704,
+            "brierBootstrap": {
+              "matches": 370,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.0010234,
+              "lower95": -0.00119444,
+              "upper95": 0.00317807,
+              "probabilityBetter": 0.1755
+            },
+            "logLossBootstrap": {
+              "matches": 370,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00093136,
+              "lower95": -0.00221864,
+              "upper95": 0.00405624,
+              "probabilityBetter": 0.2815
+            },
+            "accepted": false
+          },
+          "accepted": false
+        },
+        {
+          "weight": 0.25,
+          "selected": false,
+          "selection": {
+            "matches": 370,
+            "brier": 0.61189171,
+            "logLoss": 1.01959072
+          },
+          "comparison": {
+            "referenceBrier": 0.61221797,
+            "candidateBrier": 0.61189171,
+            "deltaBrier": -0.00032626,
+            "referenceLogLoss": 1.01969477,
+            "candidateLogLoss": 1.01959072,
+            "deltaLogLoss": -0.00010404,
+            "candidateEce": 0.01306551,
+            "referenceEce": 0.01343704,
+            "brierBootstrap": {
+              "matches": 370,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00032626,
+              "lower95": -0.0017676,
+              "upper95": 0.00115911,
+              "probabilityBetter": 0.663
+            },
+            "logLossBootstrap": {
+              "matches": 370,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00010404,
+              "lower95": -0.00215564,
+              "upper95": 0.00195018,
+              "probabilityBetter": 0.54
+            },
+            "accepted": false
+          },
+          "accepted": false
+        },
+        {
+          "weight": 0.33,
+          "selected": true,
+          "selection": {
+            "matches": 370,
+            "brier": 0.61184068,
+            "logLoss": 1.01980109
+          },
+          "comparison": {
+            "referenceBrier": 0.61221797,
+            "candidateBrier": 0.61184068,
+            "deltaBrier": -0.00037729,
+            "referenceLogLoss": 1.01969477,
+            "candidateLogLoss": 1.01980109,
+            "deltaLogLoss": 0.00010633,
+            "candidateEce": 0.01613003,
+            "referenceEce": 0.01343704,
+            "brierBootstrap": {
+              "matches": 370,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00037729,
+              "lower95": -0.00296243,
+              "upper95": 0.00230737,
+              "probabilityBetter": 0.6135
+            },
+            "logLossBootstrap": {
+              "matches": 370,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00010633,
+              "lower95": -0.00354243,
+              "upper95": 0.00377407,
+              "probabilityBetter": 0.479
+            },
+            "accepted": false
+          },
+          "accepted": false
+        },
+        {
+          "weight": 0.5,
+          "selected": false,
+          "selection": {
+            "matches": 370,
+            "brier": 0.61236584,
+            "logLoss": 1.02110756
+          },
+          "comparison": {
+            "referenceBrier": 0.61221797,
+            "candidateBrier": 0.61236584,
+            "deltaBrier": 0.00014787,
+            "referenceLogLoss": 1.01969477,
+            "candidateLogLoss": 1.02110756,
+            "deltaLogLoss": 0.0014128,
+            "candidateEce": 0.02306693,
+            "referenceEce": 0.01343704,
+            "brierBootstrap": {
+              "matches": 370,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00014787,
+              "lower95": -0.00486973,
+              "upper95": 0.00536479,
+              "probabilityBetter": 0.4815
+            },
+            "logLossBootstrap": {
+              "matches": 370,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.0014128,
+              "lower95": -0.00561142,
+              "upper95": 0.0085419,
+              "probabilityBetter": 0.35
+            },
+            "accepted": false
+          },
+          "accepted": false
+        },
+        {
+          "weight": 0.67,
+          "selected": false,
+          "selection": {
+            "matches": 370,
+            "brier": 0.6137723,
+            "logLoss": 1.02357997
+          },
+          "comparison": {
+            "referenceBrier": 0.61221797,
+            "candidateBrier": 0.6137723,
+            "deltaBrier": 0.00155433,
+            "referenceLogLoss": 1.01969477,
+            "candidateLogLoss": 1.02357997,
+            "deltaLogLoss": 0.0038852,
+            "candidateEce": 0.0170369,
+            "referenceEce": 0.01343704,
+            "brierBootstrap": {
+              "matches": 370,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00155433,
+              "lower95": -0.00598773,
+              "upper95": 0.00936933,
+              "probabilityBetter": 0.3455
+            },
+            "logLossBootstrap": {
+              "matches": 370,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.0038852,
+              "lower95": -0.00653551,
+              "upper95": 0.01455065,
+              "probabilityBetter": 0.231
+            },
+            "accepted": false
+          },
+          "accepted": false
+        },
+        {
+          "weight": 0.75,
+          "selected": false,
+          "selection": {
+            "matches": 370,
+            "brier": 0.61474472,
+            "logLoss": 1.02514865
+          },
+          "comparison": {
+            "referenceBrier": 0.61221797,
+            "candidateBrier": 0.61474472,
+            "deltaBrier": 0.00252675,
+            "referenceLogLoss": 1.01969477,
+            "candidateLogLoss": 1.02514865,
+            "deltaLogLoss": 0.00545388,
+            "candidateEce": 0.01487281,
+            "referenceEce": 0.01343704,
+            "brierBootstrap": {
+              "matches": 370,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00252675,
+              "lower95": -0.00622678,
+              "upper95": 0.01152503,
+              "probabilityBetter": 0.2915
+            },
+            "logLossBootstrap": {
+              "matches": 370,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00545388,
+              "lower95": -0.00655254,
+              "upper95": 0.01766702,
+              "probabilityBetter": 0.188
+            },
+            "accepted": false
+          },
+          "accepted": false
+        },
+        {
+          "weight": 1,
+          "selected": false,
+          "selection": {
+            "matches": 370,
+            "brier": 0.61908341,
+            "logLoss": 1.03174906
+          },
+          "comparison": {
+            "referenceBrier": 0.61221797,
+            "candidateBrier": 0.61908341,
+            "deltaBrier": 0.00686544,
+            "referenceLogLoss": 1.01969477,
+            "candidateLogLoss": 1.03174906,
+            "deltaLogLoss": 0.01205429,
+            "candidateEce": 0.0194343,
+            "referenceEce": 0.01343704,
+            "brierBootstrap": {
+              "matches": 370,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00686544,
+              "lower95": -0.00551398,
+              "upper95": 0.01931303,
+              "probabilityBetter": 0.132
+            },
+            "logLossBootstrap": {
+              "matches": 370,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.01205429,
+              "lower95": -0.00486058,
+              "upper95": 0.02925529,
+              "probabilityBetter": 0.0755
+            },
+            "accepted": false
+          },
+          "accepted": false
+        }
+      ],
+      "selected": {
+        "weight": 0.33
+      },
+      "passed": false
+    },
+    "e5DixonColes": {
+      "candidates": [
+        {
+          "kind": "fixed",
+          "rho": -0.1,
+          "rhoByYear": {
+            "2012": -0.1,
+            "2013": -0.1,
+            "2014": -0.1,
+            "2015": -0.1,
+            "2016": -0.1,
+            "2017": -0.1,
+            "2018": -0.1,
+            "2019": -0.1,
+            "2020": -0.1,
+            "2021": -0.1,
+            "2022": -0.1,
+            "2023": -0.1,
+            "2024": -0.1,
+            "2025": -0.1
+          },
+          "selected": true,
+          "selection": {
+            "matches": 559,
+            "brier": 0.61545429,
+            "logLoss": 1.02510088
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.61695375,
+            "deltaBrier": 0.00091325,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.02819272,
+            "deltaLogLoss": 0.00144634,
+            "candidateEce": 0.01153786,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00091325,
+              "lower95": -0.00095162,
+              "upper95": 0.00279537,
+              "probabilityBetter": 0.177
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00144634,
+              "lower95": -0.00167129,
+              "upper95": 0.00462561,
+              "probabilityBetter": 0.185
+            },
+            "accepted": false
+          },
+          "ece": 0.01153786,
+          "eceBaseline": 0.00634404,
+          "ecePassed": false,
+          "seasonsBetter": 6,
+          "seasonsTotal": 14,
+          "seasonsPassed": false,
+          "validation": {
+            "deltaBrier": 0.00234149,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00234149,
+              "lower95": -0.00038651,
+              "upper95": 0.00491797,
+              "probabilityBetter": 0.0425
+            },
+            "deltaLogLoss": 0.00392724,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00392724,
+              "lower95": -0.00058804,
+              "upper95": 0.00818818,
+              "probabilityBetter": 0.0435
+            },
+            "accepted": false
+          },
+          "passed": false
+        },
+        {
+          "kind": "fixed",
+          "rho": -0.05,
+          "rhoByYear": {
+            "2012": -0.05,
+            "2013": -0.05,
+            "2014": -0.05,
+            "2015": -0.05,
+            "2016": -0.05,
+            "2017": -0.05,
+            "2018": -0.05,
+            "2019": -0.05,
+            "2020": -0.05,
+            "2021": -0.05,
+            "2022": -0.05,
+            "2023": -0.05,
+            "2024": -0.05,
+            "2025": -0.05
+          },
+          "selected": false,
+          "selection": {
+            "matches": 559,
+            "brier": 0.61550221,
+            "logLoss": 1.02523537
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.61627733,
+            "deltaBrier": 0.00023682,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.02709272,
+            "deltaLogLoss": 0.00034635,
+            "candidateEce": 0.01076788,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00023682,
+              "lower95": -0.00069592,
+              "upper95": 0.00117687,
+              "probabilityBetter": 0.3255
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00034635,
+              "lower95": -0.001229,
+              "upper95": 0.00195547,
+              "probabilityBetter": 0.3535
+            },
+            "accepted": false
+          },
+          "ece": 0.01076788,
+          "eceBaseline": 0.00634404,
+          "ecePassed": false,
+          "seasonsBetter": 6,
+          "seasonsTotal": 14,
+          "seasonsPassed": false,
+          "validation": {
+            "deltaBrier": 0.00094458,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00094458,
+              "lower95": -0.00041906,
+              "upper95": 0.00223031,
+              "probabilityBetter": 0.085
+            },
+            "deltaLogLoss": 0.00159935,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00159935,
+              "lower95": -0.00068233,
+              "upper95": 0.00375544,
+              "probabilityBetter": 0.084
+            },
+            "accepted": false
+          },
+          "passed": false
+        },
+        {
+          "kind": "fixed",
+          "rho": 0,
+          "rhoByYear": {
+            "2012": 0,
+            "2013": 0,
+            "2014": 0,
+            "2015": 0,
+            "2016": 0,
+            "2017": 0,
+            "2018": 0,
+            "2019": 0,
+            "2020": 0,
+            "2021": 0,
+            "2022": 0,
+            "2023": 0,
+            "2024": 0,
+            "2025": 0
+          },
+          "selected": false,
+          "selection": {
+            "matches": 559,
+            "brier": 0.61597695,
+            "logLoss": 1.02614875
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.61604051,
+            "deltaBrier": 0,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.02674637,
+            "deltaLogLoss": 0,
+            "candidateEce": 0.00634404,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0,
+              "lower95": 0,
+              "upper95": 0,
+              "probabilityBetter": 0
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0,
+              "lower95": 0,
+              "upper95": 0,
+              "probabilityBetter": 0
+            },
+            "accepted": false
+          },
+          "ece": 0.00634404,
+          "eceBaseline": 0.00634404,
+          "ecePassed": true,
+          "seasonsBetter": 14,
+          "seasonsTotal": 14,
+          "seasonsPassed": true,
+          "validation": {
+            "deltaBrier": 0,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0,
+              "lower95": 0,
+              "upper95": 0,
+              "probabilityBetter": 0
+            },
+            "deltaLogLoss": 0,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0,
+              "lower95": 0,
+              "upper95": 0,
+              "probabilityBetter": 0
+            },
+            "accepted": false
+          },
+          "passed": false
+        },
+        {
+          "kind": "fixed",
+          "rho": 0.05,
+          "rhoByYear": {
+            "2012": 0.05,
+            "2013": 0.05,
+            "2014": 0.05,
+            "2015": 0.05,
+            "2016": 0.05,
+            "2017": 0.05,
+            "2018": 0.05,
+            "2019": 0.05,
+            "2020": 0.05,
+            "2021": 0.05,
+            "2022": 0.05,
+            "2023": 0.05,
+            "2024": 0.05,
+            "2025": 0.05
+          },
+          "selected": false,
+          "selection": {
+            "matches": 559,
+            "brier": 0.61687852,
+            "logLoss": 1.02787971
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.61624329,
+            "deltaBrier": 0.00020279,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.02718939,
+            "deltaLogLoss": 0.00044302,
+            "candidateEce": 0.00762405,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00020279,
+              "lower95": -0.0007351,
+              "upper95": 0.00113617,
+              "probabilityBetter": 0.333
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00044302,
+              "lower95": -0.00120957,
+              "upper95": 0.00205289,
+              "probabilityBetter": 0.29
+            },
+            "accepted": false
+          },
+          "ece": 0.00762405,
+          "eceBaseline": 0.00634404,
+          "ecePassed": true,
+          "seasonsBetter": 7,
+          "seasonsTotal": 14,
+          "seasonsPassed": false,
+          "validation": {
+            "deltaBrier": -0.00049227,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00049227,
+              "lower95": -0.00177284,
+              "upper95": 0.00087209,
+              "probabilityBetter": 0.766
+            },
+            "deltaLogLoss": -0.00083805,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00083805,
+              "lower95": -0.00304254,
+              "upper95": 0.00149486,
+              "probabilityBetter": 0.7585
+            },
+            "accepted": false
+          },
+          "passed": false
+        },
+        {
+          "kind": "estimated",
+          "rho": null,
+          "rhoByYear": {
+            "2012": -0.115,
+            "2013": -0.08,
+            "2014": -0.04,
+            "2015": 0,
+            "2016": 0.015,
+            "2017": 0.045,
+            "2018": 0.02,
+            "2019": 0.03,
+            "2020": 0.02,
+            "2021": 0.015,
+            "2022": 0.01,
+            "2023": 0.01,
+            "2024": 0.01,
+            "2025": 0.015
+          },
+          "selected": false,
+          "selection": {
+            "matches": 559,
+            "brier": 0.61600745,
+            "logLoss": 1.02612005
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.6159623,
+            "deltaBrier": -0.0000782,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.02658584,
+            "deltaLogLoss": -0.00016054,
+            "candidateEce": 0.00953074,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.0000782,
+              "lower95": -0.00095057,
+              "upper95": 0.00072973,
+              "probabilityBetter": 0.5625
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00016054,
+              "lower95": -0.00169266,
+              "upper95": 0.00120644,
+              "probabilityBetter": 0.5685
+            },
+            "accepted": false
+          },
+          "ece": 0.00953074,
+          "eceBaseline": 0.00634404,
+          "ecePassed": false,
+          "seasonsBetter": 9,
+          "seasonsTotal": 14,
+          "seasonsPassed": true,
+          "validation": {
+            "deltaBrier": -0.00018633,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00018633,
+              "lower95": -0.00061422,
+              "upper95": 0.00027021,
+              "probabilityBetter": 0.781
+            },
+            "deltaLogLoss": -0.00029167,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": -0.00029167,
+              "lower95": -0.00105041,
+              "upper95": 0.00047277,
+              "probabilityBetter": 0.7605
+            },
+            "accepted": false
+          },
+          "passed": false
+        }
+      ],
+      "selected": {
+        "kind": "fixed",
+        "rho": -0.1,
+        "rhoByYear": {
+          "2012": -0.1,
+          "2013": -0.1,
+          "2014": -0.1,
+          "2015": -0.1,
+          "2016": -0.1,
+          "2017": -0.1,
+          "2018": -0.1,
+          "2019": -0.1,
+          "2020": -0.1,
+          "2021": -0.1,
+          "2022": -0.1,
+          "2023": -0.1,
+          "2024": -0.1,
+          "2025": -0.1
+        }
+      },
+      "passed": false
+    },
+    "e5Calibration": {
+      "candidates": [
+        {
+          "method": "platt",
+          "temperatureByYear": {
+            "2012": 1,
+            "2013": 1.4,
+            "2014": 1.1,
+            "2015": 1.05,
+            "2016": 1.1,
+            "2017": 1.05,
+            "2018": 1.1,
+            "2019": 1.1,
+            "2020": 1.05,
+            "2021": 1.05,
+            "2022": 1,
+            "2023": 1,
+            "2024": 1,
+            "2025": 1.05
+          },
+          "selected": true,
+          "selection": {
+            "matches": 559,
+            "brier": 0.61726965,
+            "logLoss": 1.02798764
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.61696319,
+            "deltaBrier": 0.00092268,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.02805544,
+            "deltaLogLoss": 0.00130906,
+            "candidateEce": 0.01154675,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00092268,
+              "lower95": -0.00044525,
+              "upper95": 0.00232866,
+              "probabilityBetter": 0.0945
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00130906,
+              "lower95": -0.00064594,
+              "upper95": 0.00332188,
+              "probabilityBetter": 0.0955
+            },
+            "accepted": false
+          },
+          "ece": 0.01154675,
+          "eceBaseline": 0.00634404,
+          "ecePassed": false,
+          "seasonsBetter": 7,
+          "seasonsTotal": 14,
+          "seasonsPassed": false,
+          "validation": {
+            "deltaBrier": 0.00055464,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00055464,
+              "lower95": -0.00046104,
+              "upper95": 0.00149341,
+              "probabilityBetter": 0.1355
+            },
+            "deltaLogLoss": 0.00078206,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00078206,
+              "lower95": -0.00064787,
+              "upper95": 0.00212147,
+              "probabilityBetter": 0.143
+            },
+            "accepted": false
+          },
+          "passed": false,
+          "eceStrict": false
+        },
+        {
+          "method": "isotonic",
+          "temperatureByYear": null,
+          "selected": false,
+          "selection": {
+            "matches": 559,
+            "brier": 0.63488445,
+            "logLoss": 1.73198281
+          },
+          "comparison": {
+            "referenceBrier": 0.61604051,
+            "candidateBrier": 0.62840153,
+            "deltaBrier": 0.01236102,
+            "referenceLogLoss": 1.02674637,
+            "candidateLogLoss": 1.46803538,
+            "deltaLogLoss": 0.441289,
+            "candidateEce": 0.01672809,
+            "referenceEce": 0.00634404,
+            "brierBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.01236102,
+              "lower95": 0.00628321,
+              "upper95": 0.0184303,
+              "probabilityBetter": 0
+            },
+            "logLossBootstrap": {
+              "matches": 1121,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.441289,
+              "lower95": 0.23417438,
+              "upper95": 0.66938092,
+              "probabilityBetter": 0
+            },
+            "accepted": false
+          },
+          "ece": 0.01672809,
+          "eceBaseline": 0.00634404,
+          "ecePassed": false,
+          "seasonsBetter": 5,
+          "seasonsTotal": 14,
+          "seasonsPassed": false,
+          "validation": {
+            "deltaBrier": 0.00584949,
+            "brierBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.00584949,
+              "lower95": -0.00037423,
+              "upper95": 0.01203375,
+              "probabilityBetter": 0.0295
+            },
+            "deltaLogLoss": 0.17815611,
+            "logLossBootstrap": {
+              "matches": 562,
+              "resamples": 2000,
+              "seed": 20261226,
+              "delta": 0.17815611,
+              "lower95": 0.00470907,
+              "upper95": 0.40898231,
+              "probabilityBetter": 0.006
+            },
+            "accepted": false
+          },
+          "passed": false,
+          "eceStrict": false
+        }
+      ],
+      "selected": {
+        "method": "platt",
+        "temperatureByYear": {
+          "2012": 1,
+          "2013": 1.4,
+          "2014": 1.1,
+          "2015": 1.05,
+          "2016": 1.1,
+          "2017": 1.05,
+          "2018": 1.1,
+          "2019": 1.1,
+          "2020": 1.05,
+          "2021": 1.05,
+          "2022": 1,
+          "2023": 1,
+          "2024": 1,
+          "2025": 1.05
+        }
+      },
+      "passed": false
+    }
+  }
+}

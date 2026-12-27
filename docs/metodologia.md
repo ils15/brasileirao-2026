@@ -105,6 +105,7 @@ listados em um disclosure. Cobertura parcial nunca é apresentada como completa.
 ## Leitura complementar
 
 - [Baseline de previsões (P1)](baseline-previsoes.md) — Brier H/E/F, log-loss e reliability do walk-forward; comparador pareado para experimentos P2.
+- [Experimentos de previsão (P2)](experimentos-previsoes.md) — E1–E5 (decaimento, Elo, promovidos, k/peso xG, Dixon-Coles e calibração) testados e não adotados contra o gate comum; custo OpenCode da rodada.
 - [Auditoria de cálculos](auditoria-calculos.md) — fórmulas duplicadas removidas, guardas e efeito nas grandezas publicadas.
 - [Dicionário de dados](dicionario-dados.md)
 - [Histórico da Série A 2003–2011](historico-2003-2011.md)
