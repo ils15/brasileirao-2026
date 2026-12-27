@@ -4,15 +4,15 @@ export interface SeasonHead {
 }
 
 export const HEAD_2027: SeasonHead = {
-  title: 'Brasileirão Série A 2027 — Calendário',
+  title: 'Painel Brasileirão — Série A 2027 em números',
   description:
-    'Calendário da Série A 2027 com as janelas da tabela básica da CBF e o painel do Brasileirão 2026, com classificação, projeções e auditoria de dados.',
+    'Série A 2027 em números: calendário da tabela básica CBF, projeções Monte Carlo, elencos, estatísticas e comparação de jogadores — pré-temporada com base 2026; o painel 2026 fica no arquivo histórico.',
 }
 
 export const HEAD_2026: SeasonHead = {
-  title: 'Brasileirão 2026 — Painel da Série A',
+  title: 'Painel Brasileirão — Arquivo Série A 2026',
   description:
-    'Classificação, probabilidades de vagas, simulador de cenários e auditoria de dados do Brasileirão Série A 2026 — atualizado automaticamente após cada rodada.',
+    'Arquivo histórico da Série A 2026: classificação final, probabilidades de vagas, simulador de cenários, auditoria de dados e artilharia — a temporada corrente é 2027.',
 }
 
 function upsertMeta(doc: Document, attribute: 'name' | 'property', value: string, content: string): void {

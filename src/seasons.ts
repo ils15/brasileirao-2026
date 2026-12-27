@@ -1,4 +1,4 @@
-import data from '../data/serie-a-2027.json'
+import { clubs2027, fixtures2027, meta2027, source2027, validateSchedule } from './serieA2027'
 import legacy from '../data/legacy-2026.json'
 import type { CurrentSeasonMatch } from './currentSeasonResults'
 
@@ -28,14 +28,7 @@ const currentSeasonResults: CurrentSeasonMatch[] = legacy.matches
 import { cbfOfficialSchedule } from './cbfOfficialSchedule'
 import { historicalSeasons, type HistoricalSeason } from './historicalSeasons'
 import { filterAtOrBeforeAnalyticalCutoff } from './sourceMetadata'
-import { validateScheduleRows } from './scheduleValidation'
-export const clubs2027: Record<string, string> = data.clubs
-export const fixtures2027 = data.fixtures
-export const source2027 = data.url
-export function validateSchedule(rows: typeof fixtures2027): void {
-  validateScheduleRows(rows, clubs2027)
-}
-validateSchedule(fixtures2027)
+export { clubs2027, fixtures2027, meta2027, source2027, validateSchedule }
 export const legacy2026 = (() => {
   const rows = filterAtOrBeforeAnalyticalCutoff(currentSeasonResults)
   const official = new Set(cbfOfficialSchedule.map(([, , home, away]) => `${home}>${away}`))

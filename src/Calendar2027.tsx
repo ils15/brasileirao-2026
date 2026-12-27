@@ -1,92 +1,63 @@
-import { useMemo, useState } from 'react';
-import { clubs2027, fixtures2027, history2027, source2027 } from './seasons';
-import { buildCalendarSummary } from './calendarSummary';
-import { EmptyState } from './EmptyState';
-import { Projection2027Section } from './Projection2027Section';
-
-function formatWindow(dates: string[]): string {
-  if (dates.length === 0) return 'Data pendente';
-  const format = (iso: string) => {
-    const [year, month, day] = iso.split('-').map(Number);
-    if (!year || !month || !day) return iso;
-    return new Intl.DateTimeFormat('pt-BR', {
-      timeZone: 'UTC',
-      day: '2-digit',
-      month: 'short',
-      year: 'numeric',
-    }).format(new Date(Date.UTC(year, month - 1, day)));
-  };
-  const first = dates[0];
-  const last = dates[dates.length - 1];
-  if (!first || !last || dates.length === 1) return first ? format(first) : 'Data pendente';
-  return `${format(first)} – ${format(last)}`;
-}
+import { useMemo, useState, type JSX } from 'react'
+import { clubs2027, fixtures2027 } from './seasons'
+import { buildCalendarSummary, formatCalendarWindow } from './calendarSummary'
+import { EmptyState } from './EmptyState'
 
 interface Calendar2027Props {
-  fixtures?: typeof fixtures2027;
+  fixtures?: typeof fixtures2027
 }
 
-export default function Calendar2027({ fixtures = fixtures2027 }: Calendar2027Props) {
-  const [round, setRound] = useState('1');
-  const [club, setClub] = useState('all');
+/**
+ * Calendário da Série A 2027 (tabela básica CBF): resumo derivado (próxima
+ * janela, rodadas, jogos por mês), aviso de janela provisória, filtros de
+ * rodada e clube e os jogos agrupados por rodada. Corpo da aba Jogos &
+ * Calendário (o invólucro com título e navegação vive em `Jogos2027Tab`).
+ */
+export default function Calendar2027({ fixtures = fixtures2027 }: Calendar2027Props): JSX.Element {
+  const [round, setRound] = useState('1')
+  const [club, setClub] = useState('all')
 
   const maxRound = useMemo(
     () => fixtures.reduce((max, match) => Math.max(max, match.round), 0),
     [fixtures],
-  );
+  )
   const clubOptions = useMemo(
     () =>
       Object.entries(clubs2027).sort((a, b) =>
         a[1].localeCompare(b[1], 'pt-BR'),
       ),
     [],
-  );
-  const total2026 =
-    history2027.find((season) => season.year === 2026)?.matches.length ?? 0;
+  )
 
-  const summary = useMemo(() => buildCalendarSummary(fixtures), [fixtures]);
-  const maxMonthCount = summary.byMonth.reduce((max, month) => Math.max(max, month.count), 0);
+  const summary = useMemo(() => buildCalendarSummary(fixtures), [fixtures])
+  const maxMonthCount = summary.byMonth.reduce((max, month) => Math.max(max, month.count), 0)
 
   const grouped = useMemo(() => {
     const filtered = fixtures.filter((match) => {
-      const inRound = round === 'all' || match.round === Number(round);
+      const inRound = round === 'all' || match.round === Number(round)
       const inClub =
-        club === 'all' || match.home === club || match.away === club;
-      return inRound && inClub;
-    });
-    const byRound = new Map<number, typeof filtered>();
+        club === 'all' || match.home === club || match.away === club
+      return inRound && inClub
+    })
+    const byRound = new Map<number, typeof filtered>()
     for (const match of filtered) {
-      const list = byRound.get(match.round) ?? [];
-      list.push(match);
-      byRound.set(match.round, list);
+      const list = byRound.get(match.round) ?? []
+      list.push(match)
+      byRound.set(match.round, list)
     }
-    return [...byRound.entries()].sort((a, b) => a[0] - b[0]);
-  }, [round, club, fixtures]);
+    return [...byRound.entries()].sort((a, b) => a[0] - b[0])
+  }, [round, club, fixtures])
 
-  const clubName = (code: string) => clubs2027[code] ?? code;
+  const clubName = (code: string) => clubs2027[code] ?? code
 
   return (
-    <main className="br27">
-      <header className="br27-hero">
-        <p className="br27-eyebrow">CBF · Tabela básica</p>
-        <h1>Brasileirão Série A 2027</h1>
-        <p>
-          {Object.keys(clubs2027).length} clubes · {fixtures.length} jogos
-        </p>
-        <p>
-          <a href={source2027} target="_blank" rel="noreferrer">
-            Fonte: CBF
-          </a>{' '}
-          · <a href="?temporada=2026">Arquivo 2026 ({total2026} jogos)</a>
-        </p>
-      </header>
-
+    <div className="br27-scope calendar-2027">
       <div className="br27-summary">
         <div className="br27-summary-copy">
           <p>
             <strong>Próxima janela:</strong>{' '}
             {summary.nextWindow
-              ? `${formatWindow([summary.nextWindow.start, summary.nextWindow.end])} (rodada ${summary.nextWindow.round})`
+              ? `${formatCalendarWindow([summary.nextWindow.start, summary.nextWindow.end])} (rodada ${summary.nextWindow.round})`
               : 'Data pendente'}
           </p>
           <p>
@@ -119,7 +90,7 @@ export default function Calendar2027({ fixtures = fixtures2027 }: Calendar2027Pr
 
       <p className="br27-notice">
         Tabela básica: as datas são janelas não confirmadas e os horários e
-        locais ainda estão pendentes.
+        locais ainda estão pendentes. Nenhum resultado de 2027 foi atribuído.
       </p>
 
       <form
@@ -135,12 +106,12 @@ export default function Calendar2027({ fixtures = fixtures2027 }: Calendar2027Pr
           >
             <option value="all">Todas</option>
             {Array.from({ length: maxRound }, (_, index) => {
-              const value = index + 1;
+              const value = index + 1
               return (
                 <option key={value} value={value}>
                   {value}
                 </option>
-              );
+              )
             })}
           </select>
         </label>
@@ -150,8 +121,8 @@ export default function Calendar2027({ fixtures = fixtures2027 }: Calendar2027Pr
             id="br27-club"
             value={club}
             onChange={(event) => {
-              setClub(event.target.value);
-              setRound('all');
+              setClub(event.target.value)
+              setRound('all')
             }}
           >
             <option value="all">Todos</option>
@@ -172,7 +143,7 @@ export default function Calendar2027({ fixtures = fixtures2027 }: Calendar2027Pr
       ) : (
         grouped.map(([roundNumber, matches]) => (
           <section className="br27-round" key={roundNumber} aria-labelledby={`br27-r${roundNumber}`}>
-            <h2 id={`br27-r${roundNumber}`}>Rodada {roundNumber}</h2>
+            <h3 id={`br27-r${roundNumber}`}>Rodada {roundNumber}</h3>
             <ul>
               {matches.map((match) => (
                 <li className="br27-match" key={match.ref}>
@@ -180,7 +151,7 @@ export default function Calendar2027({ fixtures = fixtures2027 }: Calendar2027Pr
                     {clubName(match.home)} × {clubName(match.away)}
                   </strong>
                   <span>
-                    {formatWindow(match.dates)}
+                    {formatCalendarWindow(match.dates)}
                   </span>
                 </li>
               ))}
@@ -188,8 +159,6 @@ export default function Calendar2027({ fixtures = fixtures2027 }: Calendar2027Pr
           </section>
         ))
       )}
-
-      <Projection2027Section />
-    </main>
-  );
+    </div>
+  )
 }

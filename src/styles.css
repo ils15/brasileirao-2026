@@ -1666,3 +1666,70 @@ table th, table td, thead th, tbody th, tbody td,
 @media (max-width: 640px) {
   .cmp-scroll-hint { display: block; }
 }
+
+/* Painel 2027 (rota /) — paridade visual com o painel 2026, usando o shell
+   (hero, kpi-strip, panels, tabelas) e o escopo de tokens `.br27-scope` para
+   os componentes 2027 herdados (calendário e projeções). */
+.br27-scope { --surface:#f5f7fb; --paper:#ffffff; --ink:#0a1633; --text:#22314f; --border:#d3dbe8; --bar:#245b3b; }
+html[data-theme="dark"] .br27-scope { --surface:#101c33; --paper:#081120; --ink:#ffffff; --text:#e3ebf8; --border:#2c3d5f; --bar:#7fb0ff; }
+.season-switch-bar { align-items: center; gap: 12px; flex-wrap: wrap; }
+.season-switch-note { margin: 0 auto 0 0; color: var(--text-secondary); font-size: 13px; line-height: 1.5; }
+.leader-next-window { margin: 0 0 var(--space-2); color: var(--leader-text); font: 600 13px/1.4 var(--mono); }
+.br27-round h3 { margin: 0; padding-bottom: .35rem; border-bottom: .25rem solid #b7e62e; color: var(--ink); font: 800 1.25rem/1.2 var(--display); }
+
+.calendar-preview { display: grid; gap: 8px; align-content: start; min-width: 0; padding: 25px; }
+.calendar-preview-body { min-width: 0; }
+.calendar-preview .br27-summary { flex-direction: column; align-items: stretch; gap: .35rem; margin: 8px 0; }
+.calendar-preview .br27-summary-copy { flex: none; }
+.calendar-preview .br27-months { flex: none; max-width: none; margin-left: 0; }
+.calendar-preview .br27-months-bars { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .35rem .4rem; }
+.calendar-preview .br27-month-bar { height: 22px; }
+.calendar-preview .br27-month-label { font-size: .68rem; line-height: 1.2; }
+.calendar-preview-subtitle { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 10px 0 4px; color: var(--ink); font: 800 16px/1.2 var(--display); }
+.calendar-preview-window { color: var(--text-muted); font: 600 12px var(--mono); }
+.calendar-preview-list { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.calendar-preview-list li { padding: 6px 0; border-bottom: 1px solid var(--border-soft); color: var(--ink); font-size: 13px; line-height: 1.35; }
+.calendar-preview .br27-notice { margin: 10px 0; }
+.club-card-note { margin-left: auto; padding: 2px 6px; border: 1px solid var(--border-strong); border-radius: var(--radius-pill); color: var(--text-secondary); font: 600 11px var(--mono); white-space: nowrap; }
+
+.tabelas-panel { margin-bottom: 22px; padding: 25px; min-width: 0; }
+.tabelas-lead { max-width: 66rem; margin: 12px 0 4px; color: var(--text); font-size: 15px; line-height: 1.55; }
+.tabelas-empty { margin: 16px 0 0; }
+.table-note--lead { color: var(--text); font-size: 14px; line-height: 1.55; }
+.projected-standings-table { min-width: 800px; }
+.projected-standings-table thead th { white-space: nowrap; }
+.table-scroll-hint { display: none; margin: 0 0 6px; color: var(--text-muted); font-size: 12px; font-weight: 600; }
+.base-2026-table { min-width: 720px; }
+.base-2026-table tbody td, .base-2026-table tbody th { font-size: 14px; }
+.base-2026-table .club-cell { gap: 8px; }
+.base-2026-table .team-badge { width: 26px; height: 26px; font-size: 11px; }
+
+.jogos2027-panel { margin-bottom: 22px; padding: 25px; min-width: 0; }
+.jogos2027-lead { max-width: 66rem; margin: 12px 0 4px; color: var(--text); font-size: 15px; line-height: 1.55; }
+.calendar-2027 { min-width: 0; }
+.calendar-2027 ul { margin: 0; padding: 0; list-style: none; }
+.calendar-2027 select { width: 100%; min-height: 2.75rem; min-width: 0; padding: .25rem .5rem; border: 1px solid var(--border); background: var(--paper); color: var(--text); font: inherit; }
+.calendar-2027 .br27-summary { margin: .75rem 0; }
+.calendar-2027 .br27-notice { margin: 1rem 0; }
+.calendar-2027 .br27-filters { margin: 0 0 1.5rem; }
+.calendar-2027 .br27-round { padding: 0 0 1rem; }
+.calendar-2027 .empty-state-card { margin: .75rem 0 2rem; }
+
+.projecoes-2027-tab .br27-projections { margin: 0 0 24px; }
+
+.metodologia-2027 { padding: 25px; min-width: 0; }
+.metodologia-lead { max-width: 66rem; margin: 12px 0 12px; color: var(--text); font-size: 15px; line-height: 1.55; }
+.metodologia-2027 .projection-block > p { margin: 10px 0; color: var(--text); font-size: 14px; line-height: 1.65; }
+.audit-facts { display: grid; gap: 10px; margin: 12px 0; }
+.audit-facts > div { display: grid; gap: 4px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-soft); }
+.audit-facts dt { color: var(--ink); font-size: 13px; font-weight: 700; }
+.audit-facts dd { margin: 0; color: var(--text); font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; }
+.audit-hash { font-family: var(--mono); font-size: 12px; word-break: break-all; }
+.promoted-2027-table { min-width: 520px; }
+
+@media (max-width: 640px) {
+  .season-switch-note { flex: 1 1 100%; }
+  .calendar-preview, .tabelas-panel, .jogos2027-panel, .metodologia-2027 { padding: 16px 12px; }
+  .projected-standings-table { min-width: 740px; }
+  .table-scroll-hint { display: block; }
+}

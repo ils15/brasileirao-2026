@@ -1,4 +1,4 @@
-import { fixtures2027 } from './seasons'
+import { fixtures2027 } from './serieA2027'
 
 export interface CalendarFixtureLike {
   round: number
@@ -26,6 +26,28 @@ export interface CalendarSummary {
 }
 
 const MONTH_LABELS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'] as const
+
+/**
+ * Janela de datas das fixtures em pt-BR (ex.: "27 de jan. de 2027 – 28 de jan.
+ * de 2027"); uma data só não vira intervalo.
+ */
+export function formatCalendarWindow(dates: readonly string[]): string {
+  if (dates.length === 0) return 'Data pendente'
+  const format = (iso: string): string => {
+    const [year, month, day] = iso.split('-').map(Number)
+    if (!year || !month || !day) return iso
+    return new Intl.DateTimeFormat('pt-BR', {
+      timeZone: 'UTC',
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+    }).format(new Date(Date.UTC(year, month - 1, day)))
+  }
+  const first = dates[0]
+  const last = dates[dates.length - 1]
+  if (!first || !last || dates.length === 1) return first ? format(first) : 'Data pendente'
+  return `${format(first)} – ${format(last)}`
+}
 
 /**
  * Resumo leve do calendário 2027, derivado das fixtures: total, rodadas,

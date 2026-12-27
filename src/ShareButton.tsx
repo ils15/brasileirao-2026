@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type JSX } from 'react'
 import { Check, Share2 } from 'lucide-react'
 
-const SITE_TITLE = 'Brasileirão 2026 — Painel da Série A'
+const SITE_TITLE = 'Painel Brasileirão'
 const COPIED_RESET_MS = 2_400
 
 /**

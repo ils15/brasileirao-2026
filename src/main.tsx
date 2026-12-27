@@ -3,7 +3,6 @@ import ReactDOM from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import App from './App'
 import { AppErrorBoundary } from './AppErrorBoundary'
-import { applyDocumentHead, HEAD_2027 } from './seasonHead'
 import './styles.css'
 
 const PRELOAD_RETRY_KEY = 'br2026-preload-retry'
@@ -30,15 +29,6 @@ window.addEventListener('vite:preloadError', (event) => {
   if (shouldRetryPreload()) window.location.reload()
 })
 
-const Calendar2027 = React.lazy(() => import('./Calendar2027'));
-
-const searchParams = new URLSearchParams(window.location.search);
-const is2027Home = window.location.pathname === import.meta.env.BASE_URL && window.location.hash === '' && searchParams.get('temporada') !== '2026';
-
-if (is2027Home) {
-  applyDocumentHead(HEAD_2027)
-}
-
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <AppErrorBoundary>
@@ -49,13 +39,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
         emitida no build com GITHUB_PAGES=true).
       */}
       <BrowserRouter basename={import.meta.env.BASE_URL}>
-        {is2027Home ? (
-          <React.Suspense fallback={<p>Carregando…</p>}>
-            <Calendar2027 />
-          </React.Suspense>
-        ) : (
-          <App />
-        )}
+        <App />
       </BrowserRouter>
     </AppErrorBoundary>
   </React.StrictMode>,
