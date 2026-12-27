@@ -36,7 +36,7 @@ import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
-const DEFAULT_URL = 'https://ils15.github.io/brasileirao-2026/'
+const DEFAULT_URL = 'https://ils15.github.io/painel-brasileirao/'
 const DEFAULT_BACKOFF_MS = [15_000, 30_000]
 const FETCH_TIMEOUT_MS = 20_000
 

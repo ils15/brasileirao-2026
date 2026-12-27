@@ -32,7 +32,7 @@ describe('README não crava dado que a coleta regenera', () => {
   const readme = readFileSync(join(ROOT, 'README.md'), 'utf8')
 
   it('o arquivo lido é o README do projeto', () => {
-    expect(readme).toContain('brasileirao-2026')
+    expect(readme).toContain('painel-brasileirao')
     expect(readme).toContain('docs/atualizacoes.md')
     expect(readme.length).toBeGreaterThan(1000)
   })

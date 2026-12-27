@@ -56,7 +56,7 @@ function pages404Fallback(): Plugin {
 }
 
 export default defineConfig({
-  base: process.env.GITHUB_PAGES === 'true' ? '/brasileirao-2026/' : '/',
+  base: process.env.GITHUB_PAGES === 'true' ? '/painel-brasileirao/' : '/',
   plugins: [react(), pages404Fallback()],
   define: {
     __APP_VERSION__: JSON.stringify(packageVersion),

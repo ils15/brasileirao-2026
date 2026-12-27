@@ -2,7 +2,7 @@ import { spawnSync } from 'node:child_process'
 import { readFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 
-const basePath = '/brasileirao-2026/'
+const basePath = '/painel-brasileirao/'
 const outputDirectory = resolve('dist')
 
 // Rebuild in the same invocation: a pre-existing dist/ may come from a build
@@ -35,7 +35,7 @@ for (const assetPath of assetPaths) {
 
 // SPA fallback do Pages: o 404.html é a cópia do index.html emitida pelo
 // plugin `pages-404-fallback`. Sem ele, deep links do router (ex.
-// /brasileirao-2026/projecoes) devolvem o 404 do GitHub em vez do painel.
+// /painel-brasileirao/projecoes) devolvem o 404 do GitHub em vez do painel.
 let notFoundHtml
 try {
   notFoundHtml = await readFile(join(outputDirectory, '404.html'), 'utf8')

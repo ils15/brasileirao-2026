@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { AppErrorBoundary } from './AppErrorBoundary'
 
 /** O repositório é a rota de fuga quando a própria app não renderiza. */
-const REPOSITORY_URL = 'https://github.com/ils15/brasileirao-2026'
+const REPOSITORY_URL = 'https://github.com/ils15/painel-brasileirao'
 
 function BrokenPanel(): never {
   throw new Error('chunk lazy indisponível')

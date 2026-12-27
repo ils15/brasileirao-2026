@@ -380,7 +380,7 @@ inválido). Sem `--strict` o script é o alarme de sempre: sai 0, escreve
    incluindo o sentinela de dados — no gate final.
 2. `npm run build` — `tsc -b` + Vite; o build não pode depender de dado de rede.
 3. `npm run smoke:pages` — rebuilda com `GITHUB_PAGES=true` e valida assets e o
-   worker sob `/brasileirao-2026/`.
+   worker sob `/painel-brasileirao/`.
 4. Provar o gate `changed` em clone descartável: rodar o updater, conferir
    `before != after` com dado novo e `changed=false` na segunda execução.
 5. `npm run repro:gate` — prova offline os dois cenários do gate (vermelho com

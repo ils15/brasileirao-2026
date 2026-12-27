@@ -1,9 +1,9 @@
-# brasileirao-2026
+# painel-brasileirao
 
 Painel analítico e preditivo da Série A do Campeonato Brasileiro 2026: classificação por recorte, confrontos, projeções Monte Carlo e simulador de resultados.
 
-[![CI](https://github.com/ils15/brasileirao-2026/actions/workflows/pages.yml/badge.svg)](https://github.com/ils15/brasileirao-2026/actions/workflows/pages.yml)
-[![Demo](https://img.shields.io/badge/demo-online-brightgreen)](https://ils15.github.io/brasileirao-2026/)
+[![CI](https://github.com/ils15/painel-brasileirao/actions/workflows/pages.yml/badge.svg)](https://github.com/ils15/painel-brasileirao/actions/workflows/pages.yml)
+[![Demo](https://img.shields.io/badge/demo-online-brightgreen)](https://ils15.github.io/painel-brasileirao/)
 [![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-green)](LICENSE)
 ![Node](https://img.shields.io/badge/Node-24-339933?logo=node.js&logoColor=white)
 
@@ -23,7 +23,7 @@ Detalhes do modelo em [docs/metodologia.md](docs/metodologia.md). Demais documen
 
 ## Demo
 
-https://ils15.github.io/brasileirao-2026/
+https://ils15.github.io/painel-brasileirao/
 
 Publicado pelo workflow `.github/workflows/pages.yml` a cada push em `main`; o
 commit do atualizador automático é publicado por `update-data.yml`. Ambos usam o
@@ -34,8 +34,8 @@ mesmo build/deploy reutilizável, `.github/workflows/_pages-build-deploy.yml`.
 Requer Node 24 (versão usada no CI) e npm.
 
 ```bash
-git clone https://github.com/ils15/brasileirao-2026.git
-cd brasileirao-2026
+git clone https://github.com/ils15/painel-brasileirao.git
+cd painel-brasileirao
 npm ci
 ```
 
@@ -58,7 +58,7 @@ npm run crosscheck     # valida o histórico 2003–2011 contra a Wikipédia
 npm run update:data    # atualiza snapshots de placares e reexecuta a conciliação
 ```
 
-Para build idêntico ao do Pages (base `/brasileirao-2026/`):
+Para build idêntico ao do Pages (base `/painel-brasileirao/`):
 
 ```bash
 GITHUB_PAGES=true npm run build && npm run smoke:pages

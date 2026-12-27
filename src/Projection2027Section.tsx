@@ -23,7 +23,7 @@ import type { ProbabilityInterval } from './pointsDistribution'
  * o `projection.worker.ts` recalcula a temporada 2027 no navegador.
  */
 
-/** Caminho sob o base path do Pages (`/brasileirao-2026/projecoes-2027.json`). */
+/** Caminho sob o base path do Pages (`/painel-brasileirao/projecoes-2027.json`). */
 export const PROJECTION_2027_SNAPSHOT_URL = `${import.meta.env.BASE_URL}projecoes-2027.json`
 const SNAPSHOT_FETCH_TIMEOUT_MS = 5_000
 

@@ -2,7 +2,7 @@
  * O head do `index.html` é o primeiro contato com o navegador e não tem teste
  * de componente: favicon, cartão social e canonical vivem só no HTML estático.
  * Este teste lê o arquivo como texto e nomeia cada tag ausente, para que o
- * 404 de `/favicon.ico` (inclusive sob `/brasileirao-2026/`) não volte sem
+ * 404 de `/favicon.ico` (inclusive sob `/painel-brasileirao/`) não volte sem
  * ninguém notar.
  */
 
@@ -11,7 +11,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 const HTML = readFileSync(join(process.cwd(), 'index.html'), 'utf8')
-const PAGES_URL = 'https://ils15.github.io/brasileirao-2026/'
+const PAGES_URL = 'https://ils15.github.io/painel-brasileirao/'
 
 const LINK_TAGS = [...HTML.matchAll(/<link\b[^>]*>/g)].map((match) => match[0])
 const META_TAGS = [...HTML.matchAll(/<meta\b[^>]*>/g)].map((match) => match[0])

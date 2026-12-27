@@ -43,7 +43,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <AppErrorBoundary>
       {/*
-        `BASE_URL` carrega o base path do Pages (`/brasileirao-2026/`) no build
+        `BASE_URL` carrega o base path do Pages (`/painel-brasileirao/`) no build
         de publicação: rotas profundas como /projecoes funcionam no subdiretório.
         Deep links diretos são servidos pelo 404.html (cópia do index.html
         emitida no build com GITHUB_PAGES=true).

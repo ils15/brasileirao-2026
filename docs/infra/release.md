@@ -76,11 +76,11 @@ GITHUB_PAGES=true npm run build && npm run smoke:pages
 # 3. Commit do bump em main (o Pages publica esse commit)
 git add package.json CHANGELOG.md
 git commit -m "chore(release): vX.Y.Z"
-git push git@github.com:ils15/brasileirao-2026.git HEAD:main
+git push git@github.com:ils15/painel-brasileirao.git HEAD:main
 
 # 4. Tag anotada; o push dela dispara o workflow Release
 git tag -a vX.Y.Z -m "vX.Y.Z — <resumo do marco>"
-git push git@github.com:ils15/brasileirao-2026.git vX.Y.Z
+git push git@github.com:ils15/painel-brasileirao.git vX.Y.Z
 
 # 5. Acompanhar e conferir
 gh run list --workflow=release.yml --limit 1 --json databaseId,status,conclusion

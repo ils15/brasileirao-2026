@@ -51,7 +51,7 @@ export const SNAPSHOT_FETCH_TIMEOUT_MS = 5_000
 
 /**
  * `BASE_URL` mantém o caminho certo sob o subdiretório do Pages
- * (`/brasileirao-2026/`). O cache HTTP pode ficar com documento velho sem
+ * (`/painel-brasileirao/`). O cache HTTP pode ficar com documento velho sem
  * problema: toda adoção exige `inputHash` igual ao pacote deste build, então
  * um artefato desatualizado é descartado pelo hash — não exibido.
  */
