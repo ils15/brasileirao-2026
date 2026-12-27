@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type JSX } from 'react'
 import { AsyncStatus, SIMULATIONS_LOADING, SIMULATIONS_UNAVAILABLE } from './AsyncStatus'
+import { EmptyState } from './EmptyState'
 import { EXPECTED_SIMULATION_COUNT, PROJECTION_TIMEOUT_MS } from './ProjectionContext'
 import { parseProjectionsSnapshotEntry } from './projectionsSnapshot'
 import type { RawProjectionResult } from './projectionDerived'
@@ -269,48 +270,57 @@ export function Projection2027Section(): JSX.Element {
 
       {result && (
         <>
-          <p className="br27-proj-scroll-hint">Deslize a tabela para o lado para ver as probabilidades →</p>
-          <div
-            className="table-scroll br27-proj-scroll"
-            role="region"
-            aria-label="Projeções 2027 por clube; role para rolagem horizontal em telas pequenas"
-            tabIndex={0}
-          >
-            <table className="br27-proj-table">
-              <thead>
-                <tr>
-                  <th scope="col">Clube</th>
-                  <th scope="col" className="numeric">Pts esperados</th>
-                  <th scope="col" className="numeric">Título</th>
-                  <th scope="col" className="numeric">Libertadores <span className="sr-only">(1º–{effectiveZones.libertadoresTo}º)</span></th>
-                  <th scope="col" className="numeric">Sul-Americana</th>
-                  <th scope="col" className="numeric">Rebaixamento</th>
-                </tr>
-              </thead>
-              <tbody>
-                {sortedClubs.map((club) => (
-                  <tr key={club.id}>
-                    <th scope="row">
-                      {club.club}
-                      {club.promoted && (
-                        <span
-                          className="br27-badge"
-                          title={`${club.club} — promovido sem 2026 na Série A; ${priorDescription(club)}`}
-                        >
-                          Promovido
-                        </span>
-                      )}
-                    </th>
-                    <td className="numeric">{points.format(club.expectedPoints)}</td>
-                    <ProbabilityCell interval={club.titleInterval} label="Título" />
-                    <ProbabilityCell interval={club.libertadoresInterval} label={`Libertadores 1º–${effectiveZones.libertadoresTo}º`} />
-                    <ProbabilityCell interval={club.sudamericanaInterval} label="Sul-Americana" />
-                    <ProbabilityCell interval={club.relegationInterval} label="Rebaixamento" />
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          {sortedClubs.length === 0 ? (
+            <EmptyState
+              title="Nenhum clube na projeção 2027"
+              description="O artefato não trouxe clubes; use Tentar novamente para recalcular no navegador."
+            />
+          ) : (
+            <>
+              <p className="br27-proj-scroll-hint">Deslize a tabela para o lado para ver as probabilidades →</p>
+              <div
+                className="table-scroll br27-proj-scroll"
+                role="region"
+                aria-label="Projeções 2027 por clube; role para rolagem horizontal em telas pequenas"
+                tabIndex={0}
+              >
+                <table className="br27-proj-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Clube</th>
+                      <th scope="col" className="numeric">Pts esperados</th>
+                      <th scope="col" className="numeric">Título</th>
+                      <th scope="col" className="numeric">Libertadores <span className="sr-only">(1º–{effectiveZones.libertadoresTo}º)</span></th>
+                      <th scope="col" className="numeric">Sul-Americana</th>
+                      <th scope="col" className="numeric">Rebaixamento</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {sortedClubs.map((club) => (
+                      <tr key={club.id}>
+                        <th scope="row">
+                          {club.club}
+                          {club.promoted && (
+                            <span
+                              className="br27-badge"
+                              title={`${club.club} — promovido sem 2026 na Série A; ${priorDescription(club)}`}
+                            >
+                              Promovido
+                            </span>
+                          )}
+                        </th>
+                        <td className="numeric">{points.format(club.expectedPoints)}</td>
+                        <ProbabilityCell interval={club.titleInterval} label="Título" />
+                        <ProbabilityCell interval={club.libertadoresInterval} label={`Libertadores 1º–${effectiveZones.libertadoresTo}º`} />
+                        <ProbabilityCell interval={club.sudamericanaInterval} label="Sul-Americana" />
+                        <ProbabilityCell interval={club.relegationInterval} label="Rebaixamento" />
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          )}
 
           <p className="br27-proj-promoted-note">
             <strong>Promovidos (sem 2026 na Série A):</strong>{' '}

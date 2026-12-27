@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { clubs2027, fixtures2027, history2027, source2027 } from './seasons';
 import { buildCalendarSummary } from './calendarSummary';
+import { EmptyState } from './EmptyState';
 import { Projection2027Section } from './Projection2027Section';
 
 function formatWindow(dates: string[]): string {
@@ -21,13 +22,17 @@ function formatWindow(dates: string[]): string {
   return `${format(first)} – ${format(last)}`;
 }
 
-export default function Calendar2027() {
+interface Calendar2027Props {
+  fixtures?: typeof fixtures2027;
+}
+
+export default function Calendar2027({ fixtures = fixtures2027 }: Calendar2027Props) {
   const [round, setRound] = useState('1');
   const [club, setClub] = useState('all');
 
   const maxRound = useMemo(
-    () => fixtures2027.reduce((max, match) => Math.max(max, match.round), 0),
-    [],
+    () => fixtures.reduce((max, match) => Math.max(max, match.round), 0),
+    [fixtures],
   );
   const clubOptions = useMemo(
     () =>
@@ -39,11 +44,11 @@ export default function Calendar2027() {
   const total2026 =
     history2027.find((season) => season.year === 2026)?.matches.length ?? 0;
 
-  const summary = useMemo(() => buildCalendarSummary(fixtures2027), []);
+  const summary = useMemo(() => buildCalendarSummary(fixtures), [fixtures]);
   const maxMonthCount = summary.byMonth.reduce((max, month) => Math.max(max, month.count), 0);
 
   const grouped = useMemo(() => {
-    const filtered = fixtures2027.filter((match) => {
+    const filtered = fixtures.filter((match) => {
       const inRound = round === 'all' || match.round === Number(round);
       const inClub =
         club === 'all' || match.home === club || match.away === club;
@@ -56,7 +61,7 @@ export default function Calendar2027() {
       byRound.set(match.round, list);
     }
     return [...byRound.entries()].sort((a, b) => a[0] - b[0]);
-  }, [round, club]);
+  }, [round, club, fixtures]);
 
   const clubName = (code: string) => clubs2027[code] ?? code;
 
@@ -66,7 +71,7 @@ export default function Calendar2027() {
         <p className="br27-eyebrow">CBF · Tabela básica</p>
         <h1>Brasileirão Série A 2027</h1>
         <p>
-          {Object.keys(clubs2027).length} clubes · {fixtures2027.length} jogos
+          {Object.keys(clubs2027).length} clubes · {fixtures.length} jogos
         </p>
         <p>
           <a href={source2027} target="_blank" rel="noreferrer">
@@ -88,26 +93,28 @@ export default function Calendar2027() {
             {summary.roundCount} rodadas · {summary.matchesPerRound} jogos por rodada
           </p>
         </div>
-        <div className="br27-months">
-          <p className="br27-months-title">Jogos por mês</p>
-          <div
-            className="br27-months-bars"
-            role="img"
-            aria-label={`Jogos por mês: ${summary.byMonth.map((month) => `${month.label} ${month.count}`).join(', ')}`}
-          >
-            {summary.byMonth.map((month) => (
-              <span className="br27-month" key={month.month}>
-                <span className="br27-month-bar" aria-hidden="true">
-                  <span
-                    className="br27-month-fill"
-                    style={{ height: `${maxMonthCount > 0 ? Math.round((month.count / maxMonthCount) * 100) : 0}%` }}
-                  />
+        {summary.byMonth.length > 0 && (
+          <div className="br27-months">
+            <p className="br27-months-title">Jogos por mês</p>
+            <div
+              className="br27-months-bars"
+              role="img"
+              aria-label={`Jogos por mês: ${summary.byMonth.map((month) => `${month.label} ${month.count}`).join(', ')}`}
+            >
+              {summary.byMonth.map((month) => (
+                <span className="br27-month" key={month.month}>
+                  <span className="br27-month-bar" aria-hidden="true">
+                    <span
+                      className="br27-month-fill"
+                      style={{ height: `${maxMonthCount > 0 ? Math.round((month.count / maxMonthCount) * 100) : 0}%` }}
+                    />
+                  </span>
+                  <span className="br27-month-label" aria-hidden="true">{month.label} {month.count}</span>
                 </span>
-                <span className="br27-month-label" aria-hidden="true">{month.label} {month.count}</span>
-              </span>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
       <p className="br27-notice">
@@ -158,7 +165,10 @@ export default function Calendar2027() {
       </form>
 
       {grouped.length === 0 ? (
-        <p className="br27-empty">Nenhum jogo para este filtro.</p>
+        <EmptyState
+          title="Nenhum jogo para este filtro"
+          description="Ajuste a rodada ou selecione “Todos” em Clube para ver os 380 jogos da tabela básica 2027."
+        />
       ) : (
         grouped.map(([roundNumber, matches]) => (
           <section className="br27-round" key={roundNumber} aria-labelledby={`br27-r${roundNumber}`}>

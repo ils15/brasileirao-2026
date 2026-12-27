@@ -34,6 +34,18 @@ describe('Calendar2027', () => {
   });
 
 
+  it('mostra estado vazio e omite os meses quando não há jogos', () => {
+    render(<Calendar2027 fixtures={[]} />);
+
+    const status = screen.getByText('Nenhum jogo para este filtro').closest('.empty-state-card');
+    expect(status).toHaveAttribute('role', 'status');
+    expect(status).toHaveTextContent(
+      'Ajuste a rodada ou selecione “Todos” em Clube para ver os 380 jogos da tabela básica 2027.',
+    );
+    expect(screen.queryAllByRole('listitem')).toHaveLength(0);
+    expect(screen.queryByRole('img', { name: /Jogos por mês/ })).not.toBeInTheDocument();
+  });
+
   it('seleciona outra rodada e filtra um clube em todas as rodadas', () => {
     render(<Calendar2027 />);
 

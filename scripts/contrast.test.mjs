@@ -173,7 +173,7 @@ function resolveColor(reference, scope) {
 /**
  * Pares que carregam informação. `fg`/`bg` são tokens do tema ou uma
  * declaração real de regra; a ordem espelha o CSS, inclusive nos chips de
- * zona, cujo fundo vem do token `*-text` e o texto do token `*-bg`.
+ * zona, cujo texto vem do token `*-text` e o fundo do token `*-bg`.
  */
 const PAIRS = [
   // texto corrente sobre as superfícies base
@@ -192,10 +192,15 @@ const PAIRS = [
   { id: 'variação neutra sobre surface-tint', fg: target('--text-secondary'), bg: target('--surface-tint') },
   { id: 'badge não verificado sobre surface-alt', fg: target('--text'), bg: target('--surface-alt') },
   // chips de zona da classificação (`.zone-chip--*`)
-  { id: 'chip Libertadores', fg: target('--zone-lib-bg'), bg: target('--zone-lib-text') },
-  { id: 'chip Sul-Americana', fg: target('--zone-sula-bg'), bg: target('--zone-sula-text') },
-  { id: 'chip zona intermediária', fg: target('--zone-middle-bg'), bg: target('--zone-middle-text') },
-  { id: 'chip rebaixamento', fg: target('--zone-relegation-bg'), bg: target('--zone-relegation-text') },
+  { id: 'chip Libertadores', fg: target('--zone-lib-text'), bg: target('--zone-lib-bg') },
+  { id: 'chip Sul-Americana', fg: target('--zone-sula-text'), bg: target('--zone-sula-bg') },
+  { id: 'chip zona intermediária', fg: target('--zone-middle-text'), bg: target('--zone-middle-bg') },
+  { id: 'chip rebaixamento', fg: target('--zone-relegation-text'), bg: target('--zone-relegation-bg') },
+  // borda dos chips de zona: componente de UI, limiar 3:1
+  { id: 'borda chip Libertadores', fg: target('--zone-libertadores'), bg: target('--zone-lib-bg'), size: 'ui' },
+  { id: 'borda chip Sul-Americana', fg: target('--zone-sudamericana'), bg: target('--zone-sula-bg'), size: 'ui' },
+  { id: 'borda chip zona intermediária', fg: target('--zone-middle'), bg: target('--zone-middle-bg'), size: 'ui' },
+  { id: 'borda chip rebaixamento', fg: target('--zone-relegation'), bg: target('--zone-relegation-bg'), size: 'ui' },
   // sequência de forma (`.form-dot`): letra branca sobre a cor do resultado
   { id: 'forma vitória', fg: fromRule('.form-dot'), bg: target('--success-badge') },
   { id: 'forma empate', fg: fromRule('.form-dot'), bg: target('--neutral-badge') },
