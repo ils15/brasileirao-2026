@@ -26,8 +26,10 @@ export const DATA_PATHS = [
   'src/sourceMetadata.ts',
   'src/advancedStats2026.ts',
   'src/scorers2026.ts',
+  'src/season2027Results.ts',
   'data/source-snapshots/',
   'docs/atualizacoes.md',
+  'docs/atualizacoes-2027.md',
   'public/projecoes.json',
 ]
 

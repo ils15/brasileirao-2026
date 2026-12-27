@@ -16,6 +16,8 @@
     "test:watch": "vitest",
     "smoke:pages": "node scripts/check-pages-build.mjs",
     "pack:history": "node scripts/pack-history.mjs",
+    "collect-season": "node scripts/collect-season.mjs --check",
+    "collect:2027": "node scripts/collect-2027-table.mjs",
     "crosscheck": "node scripts/crosscheck-wikipedia.mjs",
     "update:data": "node scripts/update-data.mjs",
     "projections:json": "node scripts/generate-projections.mjs",

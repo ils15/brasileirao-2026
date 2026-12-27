@@ -55,7 +55,7 @@ jobs:
           # detecta mudança é a comparação do HEAD antes/depois. Falha do
           # updater aborta o run: módulos podem ter sido escritos, mas nada é
           # commitado nem publicado sem o gate completo do step seguinte.
-          data_paths='src/currentSeasonResults.ts src/projectionData.ts src/sourceMetadata.ts src/advancedStats2026.ts src/scorers2026.ts data/source-snapshots docs/atualizacoes.md public/projecoes.json'
+          data_paths='src/currentSeasonResults.ts src/projectionData.ts src/sourceMetadata.ts src/advancedStats2026.ts src/scorers2026.ts src/season2027Results.ts data/source-snapshots docs/atualizacoes.md docs/atualizacoes-2027.md public/projecoes.json'
           before=$(git rev-parse HEAD)
           force_args=()
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force }}" = "true" ]; then

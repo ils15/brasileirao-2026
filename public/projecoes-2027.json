@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-23T00:00:00Z",
+  "generatedAt": "2026-12-27T00:00:00Z",
   "simulations": 500000,
   "seed": 20261104,
   "backtestSimulations": 5000,
   "analyticalCutoffUtc": "2026-12-03T15:17:03Z",
-  "inputHash": "ac952f732d45858f",
+  "inputHash": "2ba337e3aefc757b",
   "model": {
     "leagueAverageGoals": {
       "home": 1.4213197969543148,
