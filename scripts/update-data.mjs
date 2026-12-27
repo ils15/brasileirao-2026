@@ -59,6 +59,8 @@ import {
   validateIntegrity,
 } from './lib/dataPipeline.mjs'
 import { renderUpdateLog, updateLogTotals } from './lib/updateLog.mjs'
+import { resolveActiveSeason, resultDateRange } from './lib/seasonCalendar.mjs'
+import { loadSeason2027Context, runSeason2027Update } from './update-data-2027.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const srcDir = join(root, 'src')
@@ -77,8 +79,10 @@ const DATA_PATHS = [
   'src/sourceMetadata.ts',
   'src/advancedStats2026.ts',
   'src/scorers2026.ts',
+  'src/season2027Results.ts',
   'data/source-snapshots',
   'docs/atualizacoes.md',
+  'docs/atualizacoes-2027.md',
   'public/projecoes.json',
 ]
 
@@ -240,6 +244,28 @@ async function main() {
   const schedule = loadCbfSchedule(srcDir)
   const currentResultsSource = readFileSync(join(srcDir, 'currentSeasonResults.ts'), 'utf8')
   const existingResults = parsePackagedResults(currentResultsSource)
+  const today = options.today ?? new Date().toISOString().slice(0, 10)
+  runContext.today = today
+
+  // Virada de temporada: com a tabela básica 2027 publicada, a temporada ativa
+  // passa a ser 2027 entre o fim de 2026 e o fim de 2027. O ramo 2027 tem
+  // contrato próprio (módulo/commit 2027) e a pré-temporada é no-op sem rede.
+  const context2027 = loadSeason2027Context(root)
+  if (context2027) {
+    const activeSeason = resolveActiveSeason({
+      today,
+      seasons: [
+        { year: 2026, ...resultDateRange(existingResults) },
+        { year: 2027, ...context2027.range },
+      ],
+    })
+    if (activeSeason.year === 2027) {
+      const result = await runSeason2027Update({ root, options, today, phase: activeSeason.phase })
+      process.exitCode = result.exitCode
+      return
+    }
+  }
+
   // pacote final: nada a coletar
   // 380/380 sem pendentes é estado terminal (D03=A): o cron de 2h continua,
   // mas o updater sai aqui, antes de qualquer fetch, para não reescrever
@@ -258,7 +284,6 @@ async function main() {
   }
   const cutoffUtc = options.cutoff ?? readCurrentCutoff(readFileSync(join(srcDir, 'sourceMetadata.ts'), 'utf8'))
   const lastCutoffDate = utcDateOf(cutoffUtc)
-  const today = options.today ?? new Date().toISOString().slice(0, 10)
   runContext.cutoff = cutoffUtc
   runContext.today = today
   if (options.cutoff !== null) {

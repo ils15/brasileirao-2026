@@ -24,6 +24,20 @@ CBF calendário (380 jogos)  ─┘        │                     src/sourceMet
   `runProjectionRaw` do worker com as constantes de produção), roda a suíte e
   **commita** o pacote. Ele não faz push nem deploy: isso é do workflow. O
   contrato do arquivo de projeções está em `docs/projecoes-json.md`.
+- **Temporada ativa e 2027**: `scripts/lib/seasonCalendar.mjs` decide a
+  temporada a partir de `today` e das janelas de datas (2026 pelos kickoffs
+  empacotados; 2027 pela tabela básica). Depois do fim de 2026, o updater
+  delega para `scripts/update-data-2027.mjs`: em pré-temporada (antes de
+  2027-01-27) sai 0 com `::notice::PRÉ-TEMPORADA 2027` sem fetch nem escrita;
+  em temporada coleta Football-Data/ESPN com o calendário de
+  `data/serie-a-2027.json`, valida os 380 jogos e grava
+  `src/season2027Results.ts` + `docs/atualizacoes-2027.md` (fontes secundárias
+  e projeções 2027 ficam de fora nesta rodada — ver `docs/ingestao-2027.md`).
+  A Tabela Básica 2027 é conferida por `npm run collect:2027`
+  (`scripts/collect-2027-table.mjs`): compara SHA-256 do PDF do CMS CBF com o
+  snapshot, atualiza só `url`/`collected` em reedição idêntica e falha alto se
+  o conteúdo mudar; a Tabela Detalhada futura tem caminho/validator prontos em
+  `scripts/lib/season2027Table.mjs` e `docs/ingestao-2027.md`.
 - Fontes secundárias (`scripts/backfill-xg-cards.mjs` → 365scores,
   `scripts/refresh-espn-scorers.mjs` → eventos de partida da ESPN para a artilharia)
   rodam sempre que há rede. O xG/cartões regrava quando `shouldRefreshSecondary`
@@ -103,7 +117,8 @@ Push do commit de dados: até 3 tentativas com `git fetch origin main` +
 
 Caminhos que contam como dado: `src/currentSeasonResults.ts`, `src/projectionData.ts`,
 `src/sourceMetadata.ts`, `src/advancedStats2026.ts`, `src/scorers2026.ts`,
-`data/source-snapshots`, `docs/atualizacoes.md`, `public/projecoes.json`.
+`src/season2027Results.ts`, `data/source-snapshots`, `docs/atualizacoes.md`,
+`docs/atualizacoes-2027.md`, `public/projecoes.json`.
 
 ### 2.2. Publicação — um único workflow reutilizável
 
@@ -155,9 +170,9 @@ Allowlist — idêntica a `data_paths` do step de coleta em
 divergência:
 
 - `src/currentSeasonResults.ts`, `src/projectionData.ts`, `src/sourceMetadata.ts`,
-  `src/advancedStats2026.ts`, `src/scorers2026.ts`
+  `src/advancedStats2026.ts`, `src/scorers2026.ts`, `src/season2027Results.ts`
 - prefixo `data/source-snapshots/`
-- `docs/atualizacoes.md`, `public/projecoes.json`
+- `docs/atualizacoes.md`, `docs/atualizacoes-2027.md`, `public/projecoes.json`
 
 - O commit interno do updater (`scripts/update-data.mjs`) cai em `data-only`: é o
   mesmo contrato que ele já roda antes de commitar, então o hook não repete a

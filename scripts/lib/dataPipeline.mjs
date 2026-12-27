@@ -50,14 +50,18 @@ const TEAM_SLUGS = {
   'Cruzeiro': 'cruzeiro',
   'Flamengo RJ': 'flamengo',
   'Fluminense': 'fluminense',
+  'Fortaleza': 'fortaleza',
   'Gremio': 'gremio',
   'Internacional': 'internacional',
+  'Juventude': 'juventude',
   'Mirassol': 'mirassol',
+  'Novorizontino': 'novorizontino',
   'Palmeiras': 'palmeiras',
   'Remo': 'remo',
   'Santos': 'santos',
   'Sao Paulo': 'sao-paulo',
   'Vasco': 'vasco',
+  'Vila Nova': 'vila-nova',
   'Vitoria': 'vitoria',
 }
 
@@ -96,6 +100,10 @@ export const ESPN_NAME_SLUGS = {
   'Grêmio': 'gremio',
   'Remo': 'remo',
   'Chapecoense': 'chapecoense',
+  'Fortaleza': 'fortaleza',
+  'Juventude': 'juventude',
+  'Novorizontino': 'novorizontino',
+  'Vila Nova': 'vila-nova',
 }
 
 function csvSlug(name) {
@@ -199,7 +207,7 @@ export function parseEspnScoreboard(jsonText, { cutoffUtc }) {
  * - par já presente é ignorado (precedência do empacotamento anterior);
  * - devolve também os novos efetivamente incorporados.
  */
-export function mergeResults({ schedule, existing, incoming }) {
+export function mergeResults({ schedule, existing, incoming, seasonLabel = '2026' }) {
   const byPair = new Map(schedule.map(({ home, away }) => [`${home}:${away}`, { home, away }]))
   const existingPairs = new Set(existing.map((match) => `${match.home}:${match.away}`))
   const merged = [...existing]
@@ -207,7 +215,7 @@ export function mergeResults({ schedule, existing, incoming }) {
   const rejected = []
   for (const match of incoming) {
     if (!byPair.has(`${match.home}:${match.away}`)) {
-      rejected.push({ match, reason: 'par fora do calendário CBF 2026' })
+      rejected.push({ match, reason: `par fora do calendário CBF ${seasonLabel}` })
       continue
     }
     if (existingPairs.has(`${match.home}:${match.away}`)) continue

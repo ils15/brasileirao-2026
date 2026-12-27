@@ -12,7 +12,7 @@ Carlo da projeção 2026, com o λ congelado no modelo vigente ao fim de 2026.
 
 | Item | Valor |
 |---|---|
-| Pacote 2027 | `data/serie-a-2027.json` — tabela básica CBF, `sha256` `b5706aefcd4bc7a0fb8cfa47750a74555987db3042bb1e398856c826edddef20`, emitida em 2026-12-19, coletada em 2026-12-23 |
+| Pacote 2027 | `data/serie-a-2027.json` — tabela básica CBF, `sha256` `b5706aefcd4bc7a0fb8cfa47750a74555987db3042bb1e398856c826edddef20`, emitida em 2026-12-19, coletada em 2026-12-27 (reedição CBF de 22/12, mesmo PDF/`sha256`; `url` atualizada para `…_1_f2b73b09d5.pdf`) |
 | Clubes | 20 |
 | Partidas | 380 (ida e volta; pares ordenados casa–fora únicos validados em `seasons.ts`) |
 | Resultados 2027 | nenhum — clubes iniciam com 0 pontos, 0 jogos, 0 vitórias, 0 gols; H2H inicial vazio |
@@ -95,12 +95,15 @@ não tem resultado algum de 2027.
 
 - Gerado por `npm run projections:2027` (≈ 50 s): `public/projecoes-2027.json`,
   150,7 KB, `schemaVersion` 2 (mesmo contrato de `public/projecoes.json`),
-  `sha256` do arquivo `f36f2a03fe90af6e8cb1a7fa85e8a035596972a664a1d96f2ca4059850741adf`.
-- `inputHash` = `ac952f732d45858f` (`computeProjection2027InputHash`, FNV-1a de
+  `sha256` do arquivo `175f01cf0b70420badd82e7bb8e5dbb7531121e02db7be601e423aad91af6908`.
+- `inputHash` = `2ba337e3aefc757b` (`computeProjection2027InputHash`, FNV-1a de
   64 bits sobre pacote 2027 + treino 2026 + corte + captura de xG).
-- `generatedAt` = `2026-12-23T00:00:00Z` (data de captura do pacote 2027),
+- `generatedAt` = `2026-12-27T00:00:00Z` (data de captura do pacote 2027,
+  atualizada pela reedição da tabela básica em 22/12 — mesmo conteúdo),
   nunca o relógio: duas execuções reais de 500 mil simulações produziram o
-  mesmo sha256 (`f36f2a03…`), verificado por `cmp`/sha256 após `--out` avulso.
+  mesmo sha256 (`175f01cf…`, verificado por `cmp`/sha256 após `--out` avulso;
+  a geração anterior, pacote coletado em 2026-12-23, era `f36f2a03…` com
+  `inputHash` `ac952f732d45858f`).
 - O cliente valida forma com `parseProjectionsSnapshotEntry` e hash com
   `computeProjection2027InputHash`; divergência cai no Web Worker
   (`{ type: 'run', season: 2027 }`), que roda o mesmo motor.
