@@ -238,7 +238,7 @@ interface TeamState extends SimulationClub {
   drawOrder: number
 }
 
-interface SimulationClub {
+export interface SimulationClub {
   id: string
   club: string
   position: number
@@ -975,29 +975,44 @@ export interface ProjectionRunOptions {
   fixtures?: readonly RemainingFixture[]
 }
 
-export function runProjectionRaw(
-  options: ProjectionRunOptions = {},
+export interface ProjectionSeasonPackage {
+  clubs: readonly SimulationClub[]
+  fixtures: readonly RemainingFixture[]
+  expectedGoals: readonly ExpectedGoals[]
+  initialHeadToHead: HeadToHeadMatrix
+  leagueAverageGoals: { home: number; away: number }
+  trainingGoalAverages: { home: number; away: number }
+  backtest: BacktestSummary
+  featureBacktest: FeatureBacktest
+}
+
+/**
+ * Motor Monte Carlo comum às temporadas. Recebe o pacote já resolvido
+ * (clubes, confrontos, λ por confronto, H2H inicial e metadados de treino) e
+ * devolve o resultado bruto independente de cenário — a projeção 2026 chama
+ * com o pacote corrente; a pré-temporada 2027 reutiliza exatamente este loop
+ * com clubes zerados e as 380 fixtures da tabela básica.
+ */
+export function runMonteCarloProjection(
+  simulations: number,
+  seed: number,
+  season: ProjectionSeasonPackage,
 ): RawProjectionResult {
-  const simulations = options.simulations ?? SIMULATION_COUNT
-  const seed = options.seed ?? SIMULATION_SEED
-  const fixtures = options.fixtures ?? remainingFixtures
   if (!Number.isInteger(simulations) || simulations < 1) throw new Error('O número de simulações deve ser um inteiro positivo.')
+  const { clubs, fixtures, expectedGoals, initialHeadToHead } = season
 
   const random = createRandom(seed)
-  const expectedGoals = createExpectedGoals(fixtures)
-  const initialHeadToHead = buildCurrentSeasonHeadToHead()
   // Um histograma de posições por clube basta para derivar as 16 combinações
   // e as zonas de qualquer cenário: a posição de cada temporada simulada é
   // contada uma única vez e o cenário ativo vira soma na main thread.
-  const positionCounts = new Map(currentClubs.map((club) => [club.id, createPositionHistogram()]))
+  const positionCounts = new Map(clubs.map((club) => [club.id, createPositionHistogram()]))
   const pointCurveAccumulator = new PointOutcomeCurveAccumulator(simulations)
   const pointsByPosition = new Map<number, number[]>()
-  const pointsDistribution = new PointsDistributionAccumulator(currentClubs.map(({ id }) => id), simulations)
-  const featureBacktest = runFeatureBacktest()
+  const pointsDistribution = new PointsDistributionAccumulator(clubs.map(({ id }) => id), simulations)
 
   for (let simulation = 0; simulation < simulations; simulation += 1) {
-    const season = simulateSeason(random, currentClubs, fixtures, expectedGoals, initialHeadToHead)
-    for (const club of season.table) {
+    const playedSeason = simulateSeason(random, clubs, fixtures, expectedGoals, initialHeadToHead)
+    for (const club of playedSeason.table) {
       const positions = positionCounts.get(club.id)!
       positions[club.position] = positions[club.position]! + 1
       pointCurveAccumulator.add({ simulation, club: club.id, points: club.points, position: club.position })
@@ -1012,7 +1027,7 @@ export function runProjectionRaw(
   return {
     simulations,
     seed,
-    clubs: currentClubs.map((club) => ({
+    clubs: clubs.map((club) => ({
       id: club.id,
       club: club.club,
       currentPosition: club.position,
@@ -1022,11 +1037,31 @@ export function runProjectionRaw(
     })),
     pointCurve: pointCurveAccumulator.snapshot(),
     pointsByPosition: pointsRows(pointsByPosition),
+    leagueAverageGoals: season.leagueAverageGoals,
+    trainingGoalAverages: season.trainingGoalAverages,
+    backtest: season.backtest,
+    featureBacktest: season.featureBacktest,
+  }
+}
+
+export function runProjectionRaw(
+  options: ProjectionRunOptions = {},
+): RawProjectionResult {
+  const simulations = options.simulations ?? SIMULATION_COUNT
+  const seed = options.seed ?? SIMULATION_SEED
+  const fixtures = options.fixtures ?? remainingFixtures
+  if (!Number.isInteger(simulations) || simulations < 1) throw new Error('O número de simulações deve ser um inteiro positivo.')
+
+  return runMonteCarloProjection(simulations, seed, {
+    clubs: currentClubs,
+    fixtures,
+    expectedGoals: createExpectedGoals(fixtures),
+    initialHeadToHead: buildCurrentSeasonHeadToHead(),
     leagueAverageGoals: fullHistoryGoalAverages,
     trainingGoalAverages: historicalGoalAverages(productionTrainingMatches),
     backtest: runTemporalBacktest({ tableSimulations: options.backtestSimulations }),
-    featureBacktest,
-  }
+    featureBacktest: runFeatureBacktest(),
+  })
 }
 
 export function runProjection(

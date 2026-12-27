@@ -102,8 +102,47 @@ listados em um disclosure. Cobertura parcial nunca é apresentada como completa.
   modelo de gols. A publicação é monotônica: uma coleta com menos partidas que a
   anterior não substitui o módulo.
 
+## Projeções pré-temporada 2027
+
+A rota `/` (calendário 2027) expõe a projeção completa dos 380 jogos de
+`data/serie-a-2027.json` antes de qualquer resultado: os 20 clubes começam com
+0 pontos, 0 jogos e H2H vazio, e o motor Monte Carlo é o mesmo da temporada
+2026 (`runMonteCarloProjection` em `src/projection.ts`, chamado por
+`src/projection2027.ts`): `SIMULATION_COUNT` = 500.000, semente fixa
+`SIMULATION_SEED`, histograma de posições 1–20 e as 16 combinações
+`lineCounts` derivadas por `deriveProjectionResult` — os cenários G-5…G-9 são
+premissa selecionável, sem re-simular.
+
+O λ de cada confronto é congelado no modelo vigente ao fim de 2026:
+
+$$\lambda_{\text{2027}}(casa, fora) = \text{expectedGoalsHomeAway}(casa, fora;\ \text{base } 2012\text{–}2025 + 2026,\ \text{ano de referência } 2026,\ k)$$
+
+com `k = runFeatureBacktest().productionShrinkageMatches` (walk-forward) e
+`variant = 'home-away'` enquanto `productionUsesH2H` for `false`. A referência
+é o último ano encerrado — não 2027, que não tem partidas e encolheria o prior
+histórico pela meia-vida. O blend xG de peso `XG_BLEND_WEIGHT` (0,15) é
+aplicado **onde há cobertura**: apenas quando a ablação `runXgBlendAblation`
+está elegível e os **dois** clubes do confronto têm ao menos uma partida 2026
+com xG em `productionXgMatches`; os demais confrontos ficam no modelo de gols.
+
+**Promovidos (sem 2026 na Série A)** são derivados de `history2027` (não de
+lista literal) e destacados na UI. Como não têm partidas na temporada
+encerrada, o λ deles usa só o prior: `historicalPriorRate` (peso `0,5^(idade/2,5)`,
+regularização de 20 jogos) para quem tem histórico modelável 2012–2025
+(Fortaleza, Juventude) e a média da liga para quem não tem (Novorizontino,
+Vila Nova), com o mesmo encolhimento `k`. O artefato publicado é
+`public/projecoes-2027.json` (mesmo schema 2 de `public/projecoes.json`,
+`inputHash` próprio via `computeProjection2027InputHash` e `generatedAt`
+determinístico da captura do pacote), gerado por `npm run projections:2027`;
+a UI lê o artefato após validar hash e, em falha ou divergência, cai no worker
+`{ type: 'run', season: 2027 }`. Datas provisórias, horários e locais
+pendentes da tabela básica acompanham aviso de janela provisória junto à
+seção, em claro e escuro. Detalhes e números em
+[Projeções 2027](projecoes-2027.md).
+
 ## Leitura complementar
 
+- [Projeções pré-temporada 2027 (Q1)](projecoes-2027.md) — 380 jogos da tabela básica 2027, λ congelado em 2026, promovidos/prior, artefato determinístico e custo da rodada.
 - [Baseline de previsões (P1)](baseline-previsoes.md) — Brier H/E/F, log-loss e reliability do walk-forward; comparador pareado para experimentos P2.
 - [Experimentos de previsão (P2)](experimentos-previsoes.md) — E1–E5 (decaimento, Elo, promovidos, k/peso xG, Dixon-Coles e calibração) testados e não adotados contra o gate comum; custo OpenCode da rodada.
 - [Auditoria de cálculos](auditoria-calculos.md) — fórmulas duplicadas removidas, guardas e efeito nas grandezas publicadas.
