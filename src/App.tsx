@@ -27,6 +27,7 @@ import { applyDocumentHead, HEAD_2026 } from './seasonHead'
  */
 const ClassificacoesTab = lazy(() => import('./ClassificacoesTab').then((module) => ({ default: module.ClassificacoesTab })))
 const JogosTab = lazy(() => import('./JogosTab').then((module) => ({ default: module.JogosTab })))
+const ElencosTab = lazy(() => import('./ElencosTab').then((module) => ({ default: module.ElencosTab })))
 const ProjecoesTab = lazy(() => import('./ProjecoesTab').then((module) => ({ default: module.ProjecoesTab })))
 const MetodologiaTab = lazy(() => import('./MetodologiaTab').then((module) => ({ default: module.MetodologiaTab })))
 
@@ -44,6 +45,8 @@ const LEGACY_HASH_ROUTES: Record<string, { path: string; search?: string }> = {
   '#calendario': { path: '/jogos' },
   '#resultados': { path: '/jogos' },
   '#confrontos': { path: '/jogos' },
+  '#elencos': { path: '/elencos' },
+  '#comparador': { path: '/elencos', search: 'vista=comparador' },
   '#projecoes': { path: '/projecoes' },
   '#simulador': { path: '/projecoes', search: 'vista=simulador' },
   '#probabilidades-time': { path: '/projecoes' },
@@ -390,6 +393,15 @@ function App(): JSX.Element {
               </Suspense>
             )}
             <div id="painel-confrontos" hidden={activeRoute !== 'jogos'} />
+          </section>
+
+          <section id="painel-elencos" aria-busy={isRouteBusy('elencos')} hidden={activeRoute !== 'elencos'}>
+            {isRouteMounted('elencos') && (
+              <Suspense fallback={<TabLoading label="elencos e comparador" />}>
+                <ElencosTab />
+                <RouteReady route="elencos" onReady={markRouteReady} />
+              </Suspense>
+            )}
           </section>
 
           <section id="painel-projecoes" aria-busy={isRouteBusy('projecoes')} hidden={activeRoute !== 'projecoes'}>

@@ -84,6 +84,10 @@ export default defineConfig({
             // pelo worker. Sem grupo próprio, o Rolldown o promove ao chunk
             // inicial por ser dependência comum; aqui ele vira chunk sob demanda.
             { name: 'historical-data', test: /[\\/]src[\\/]historicalSeasons\.ts$/ },
+            // Mapas de jogadores (≈240 KB de fonte) só existem na rota lazy
+            // /elencos; em grupo próprio o chunk da aba fica abaixo do limite
+            // de aviso do Vite e os mapas continuam fora do boot.
+            { name: 'player-maps-data', test: /[\\/]src[\\/]playerMaps2027\.ts$/ },
           ],
         },
       },

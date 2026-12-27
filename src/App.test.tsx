@@ -114,14 +114,14 @@ describe('painel do Brasileirão 2026', () => {
     expect(document.documentElement).toHaveAttribute('data-theme', 'light')
   })
 
-  it('organiza o painel em cinco rotas acessíveis com links navegáveis por clique e teclado', async () => {
+  it('organiza o painel em seis rotas acessíveis com links navegáveis por clique e teclado', async () => {
     const user = userEvent.setup()
     renderWithRouter(<App />)
 
     const nav = screen.getByRole('navigation', { name: 'Navegação principal' })
     const links = within(nav).getAllByRole('link')
     expect(links.map((link) => link.textContent)).toEqual([
-      'Visão Geral', 'Classificações & Análises', 'Jogos & Confrontos', 'Projeções & Simulador', 'Metodologia & Auditoria',
+      'Visão Geral', 'Classificações & Análises', 'Jogos & Confrontos', 'Elencos & Comparador', 'Projeções & Simulador', 'Metodologia & Auditoria',
     ])
 
     // Rota inicial: Visão Geral visível e marcada como página atual; as demais ocultas.
@@ -130,6 +130,7 @@ describe('painel do Brasileirão 2026', () => {
     expect(document.getElementById('painel-visao-geral')).toBeVisible()
     expect(document.getElementById('painel-classificacoes')!.hidden).toBe(true)
     expect(document.getElementById('painel-jogos')!.hidden).toBe(true)
+    expect(document.getElementById('painel-elencos')!.hidden).toBe(true)
     expect(document.getElementById('painel-projecoes')!.hidden).toBe(true)
     expect(document.getElementById('painel-metodologia')!.hidden).toBe(true)
 
@@ -153,13 +154,20 @@ describe('painel do Brasileirão 2026', () => {
     expect(within(nav).getByRole('link', { name: 'Metodologia & Auditoria' })).toHaveAttribute('aria-current', 'page')
     expect(document.getElementById('painel-metodologia')).toBeVisible()
 
+    // Rota Elencos: o chunk lazy carrega e a seção declara o título próprio.
+    await user.click(within(nav).getByRole('link', { name: 'Elencos & Comparador' }))
+    expect(within(nav).getByRole('link', { name: 'Elencos & Comparador' })).toHaveAttribute('aria-current', 'page')
+    expect(document.getElementById('painel-elencos')).toBeVisible()
+    expect(document.getElementById('painel-metodologia')!.hidden).toBe(true)
+    expect(await screen.findByRole('heading', { name: 'Elencos & Comparador' }, { timeout: LAZY_TIMEOUT })).toBeVisible()
+
     // A barra inferior (mobile) replica os mesmos destinos.
     const mobileNav = screen.getByRole('navigation', { name: 'Navegação inferior' })
     const mobileLinks = within(mobileNav).getAllByRole('link')
     expect(mobileLinks.map((link) => link.textContent)).toEqual([
-      'Início', 'Tabelas', 'Jogos', 'Projeções', 'Metodologia',
+      'Início', 'Tabelas', 'Jogos', 'Elencos', 'Projeções', 'Método',
     ])
-    expect(within(mobileNav).getByRole('link', { name: 'Metodologia' })).toHaveAttribute('aria-current', 'page')
+    expect(within(mobileNav).getByRole('link', { name: 'Elencos' })).toHaveAttribute('aria-current', 'page')
   })
 
   it('mantém aria-busy na section enquanto o chunk lazy da rota não monta', async () => {

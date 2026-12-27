@@ -1,12 +1,12 @@
 import type { LucideIcon } from 'lucide-react'
-import { CalendarDays, ChartLine, LayoutDashboard, ListOrdered, ShieldCheck } from 'lucide-react'
+import { CalendarDays, ChartLine, LayoutDashboard, ListOrdered, ShieldCheck, Users } from 'lucide-react'
 
 /**
  * Rotas do react-router e seus metadados de navegação. Header (desktop) e
  * barra inferior (mobile) consumem a mesma lista — os destinos nunca divergem.
  */
 
-export type RouteId = 'visao-geral' | 'classificacoes' | 'jogos' | 'projecoes' | 'metodologia'
+export type RouteId = 'visao-geral' | 'classificacoes' | 'jogos' | 'elencos' | 'projecoes' | 'metodologia'
 
 export interface AppRoute {
   id: RouteId
@@ -23,8 +23,9 @@ export const APP_ROUTES: readonly AppRoute[] = [
   { id: 'visao-geral', path: '/', label: 'Visão Geral', shortLabel: 'Início', icon: LayoutDashboard },
   { id: 'classificacoes', path: '/classificacoes', label: 'Classificações & Análises', shortLabel: 'Tabelas', icon: ListOrdered },
   { id: 'jogos', path: '/jogos', label: 'Jogos & Confrontos', shortLabel: 'Jogos', icon: CalendarDays },
+  { id: 'elencos', path: '/elencos', label: 'Elencos & Comparador', shortLabel: 'Elencos', icon: Users },
   { id: 'projecoes', path: '/projecoes', label: 'Projeções & Simulador', shortLabel: 'Projeções', icon: ChartLine },
-  { id: 'metodologia', path: '/metodologia', label: 'Metodologia & Auditoria', shortLabel: 'Metodologia', icon: ShieldCheck },
+  { id: 'metodologia', path: '/metodologia', label: 'Metodologia & Auditoria', shortLabel: 'Método', icon: ShieldCheck },
 ]
 
 /** Deriva a rota ativa do pathname, tolerando barra final. */

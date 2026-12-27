@@ -1,0 +1,334 @@
+{
+ "clubId": "mirassol",
+ "clubName": "Mirassol",
+ "teamId": 163782,
+ "teamName": "Mirassol",
+ "sourceUrl": "https://www.fotmob.com/en-GB/teams/163782/mirassol",
+ "fetchedAt": "2026-12-27T20:01:25.124Z",
+ "htmlSha256": "6dc3ad95c88bbdf71601c4f2c2b3fffdcca9029420a66ea6682386ffa44393f3",
+ "leagueSeasons": [
+  {
+   "league": "B",
+   "season": "2023",
+   "seasonId": "18983",
+   "name": "Série B 2023"
+  },
+  {
+   "league": "B",
+   "season": "2024",
+   "seasonId": "23001",
+   "name": "Série B 2024"
+  },
+  {
+   "league": "A",
+   "season": "2025",
+   "seasonId": "25077",
+   "name": "Série A 2025"
+  },
+  {
+   "league": "A",
+   "season": "2026",
+   "seasonId": "1000000388",
+   "name": "Série A 2026"
+  }
+ ],
+ "players": [
+  {
+   "id": 450003,
+   "name": "Georgemy",
+   "shirt": 1,
+   "group": "GK",
+   "positionCodes": "GK",
+   "age": 31,
+   "birthDate": "1995-08-15",
+   "nationality": "BRA",
+   "heightCm": 198
+  },
+  {
+   "id": 449785,
+   "name": "Walter",
+   "shirt": 22,
+   "group": "GK",
+   "positionCodes": "GK",
+   "age": 39,
+   "birthDate": "1987-11-18",
+   "nationality": "BRA",
+   "heightCm": 188
+  },
+  {
+   "id": 467733,
+   "name": "Alex Muralha",
+   "shirt": 23,
+   "group": "GK",
+   "positionCodes": "GK",
+   "age": 37,
+   "birthDate": "1989-11-10",
+   "nationality": "BRA",
+   "heightCm": 188
+  },
+  {
+   "id": 268225,
+   "name": "Thomazella",
+   "shirt": 90,
+   "group": "GK",
+   "positionCodes": "GK",
+   "age": 36,
+   "birthDate": "1990-08-15",
+   "nationality": "BRA",
+   "heightCm": 191
+  },
+  {
+   "id": 952235,
+   "name": "Lucas Oliveira",
+   "shirt": 2,
+   "group": "DEF",
+   "positionCodes": "CB",
+   "age": 30,
+   "birthDate": "1996-02-02",
+   "nationality": "BRA",
+   "heightCm": 187
+  },
+  {
+   "id": 1379296,
+   "name": "Willian Machado",
+   "shirt": 3,
+   "group": "DEF",
+   "positionCodes": "CB",
+   "age": 30,
+   "birthDate": "1996-11-13",
+   "nationality": "BRA",
+   "heightCm": 186
+  },
+  {
+   "id": 306512,
+   "name": "Reinaldo",
+   "shirt": 6,
+   "group": "DEF",
+   "positionCodes": "LB,LM,LWB",
+   "age": 37,
+   "birthDate": "1989-09-28",
+   "nationality": "BRA",
+   "heightCm": 178
+  },
+  {
+   "id": 388503,
+   "name": "Victor Luís",
+   "shirt": 12,
+   "group": "DEF",
+   "positionCodes": "LB",
+   "age": 33,
+   "birthDate": "1993-06-23",
+   "nationality": "BRA",
+   "heightCm": 180
+  },
+  {
+   "id": 850353,
+   "name": "Elias",
+   "shirt": 18,
+   "group": "DEF",
+   "positionCodes": "RB",
+   "age": 27,
+   "birthDate": "1999-07-16",
+   "nationality": "BRA",
+   "heightCm": 181
+  },
+  {
+   "id": 464982,
+   "name": "Daniel Borges",
+   "shirt": 20,
+   "group": "DEF",
+   "positionCodes": "RB",
+   "age": 33,
+   "birthDate": "1993-03-23",
+   "nationality": "BRA",
+   "heightCm": 174
+  },
+  {
+   "id": 1116482,
+   "name": "Igor Formiga",
+   "shirt": 32,
+   "group": "DEF",
+   "positionCodes": "RB,RM,RWB",
+   "age": 27,
+   "birthDate": "1999-01-08",
+   "nationality": "BRA",
+   "heightCm": 177
+  },
+  {
+   "id": 816015,
+   "name": "João Victor",
+   "shirt": 34,
+   "group": "DEF",
+   "positionCodes": "CB",
+   "age": 29,
+   "birthDate": "1997-09-02",
+   "nationality": "BRA",
+   "heightCm": 188
+  },
+  {
+   "id": 1463482,
+   "name": "Gabriel Knesowitsch",
+   "shirt": 44,
+   "group": "DEF",
+   "positionCodes": "CB",
+   "age": 23,
+   "birthDate": "2003-10-18",
+   "nationality": "BRA",
+   "heightCm": 185
+  },
+  {
+   "id": 1570656,
+   "name": "Japa",
+   "shirt": 5,
+   "group": "MID",
+   "positionCodes": "CM,CDM",
+   "age": 22,
+   "birthDate": "2004-01-02",
+   "nationality": "BRA",
+   "heightCm": 186
+  },
+  {
+   "id": 844427,
+   "name": "Shaylon",
+   "shirt": 7,
+   "group": "MID",
+   "positionCodes": "CAM,RW,CM,RM",
+   "age": 29,
+   "birthDate": "1997-04-27",
+   "nationality": "BRA",
+   "heightCm": 180
+  },
+  {
+   "id": 1340247,
+   "name": "Denilson",
+   "shirt": 8,
+   "group": "MID",
+   "positionCodes": "CDM,CM",
+   "age": 25,
+   "birthDate": "2001-03-23",
+   "nationality": "BRA",
+   "heightCm": 180
+  },
+  {
+   "id": 642494,
+   "name": "Chico",
+   "shirt": 10,
+   "group": "MID",
+   "positionCodes": "CM,CDM,LW",
+   "age": 35,
+   "birthDate": "1991-05-16",
+   "nationality": "BRA",
+   "heightCm": 174
+  },
+  {
+   "id": 1069975,
+   "name": "José Aldo",
+   "shirt": 21,
+   "group": "MID",
+   "positionCodes": "CDM,CM",
+   "age": 28,
+   "birthDate": "1998-07-25",
+   "nationality": "BRA",
+   "heightCm": 174
+  },
+  {
+   "id": 872394,
+   "name": "Gustavo Cazonatti",
+   "shirt": 55,
+   "group": "MID",
+   "positionCodes": "CM,CDM",
+   "age": 30,
+   "birthDate": "1996-07-03",
+   "nationality": "BRA",
+   "heightCm": 178
+  },
+  {
+   "id": 1388142,
+   "name": "Wallisson",
+   "shirt": 80,
+   "group": "MID",
+   "positionCodes": "CDM,CM",
+   "age": 29,
+   "birthDate": "1997-09-23",
+   "nationality": "BRA",
+   "heightCm": 184
+  },
+  {
+   "id": 1355858,
+   "name": "Negueba",
+   "shirt": 11,
+   "group": "ATT",
+   "positionCodes": "RW,LW",
+   "age": 27,
+   "birthDate": "1999-12-03",
+   "nationality": "BRA",
+   "heightCm": 160
+  },
+  {
+   "id": 813039,
+   "name": "Fernandinho",
+   "shirt": 17,
+   "group": "ATT",
+   "positionCodes": "LW,ST,LM",
+   "age": 29,
+   "birthDate": "1997-07-19",
+   "nationality": "BRA",
+   "heightCm": 174
+  },
+  {
+   "id": 816000,
+   "name": "Gustavo Silva",
+   "shirt": 19,
+   "group": "ATT",
+   "positionCodes": "ST,CAM,RW",
+   "age": 29,
+   "birthDate": "1997-09-07",
+   "nationality": "BRA",
+   "heightCm": 169
+  },
+  {
+   "id": 1121567,
+   "name": "Bruno Santos",
+   "shirt": 30,
+   "group": "ATT",
+   "positionCodes": "ST",
+   "age": 30,
+   "birthDate": "1996-11-18",
+   "nationality": "BRA",
+   "heightCm": 185
+  },
+  {
+   "id": 966413,
+   "name": "Alesson",
+   "shirt": 77,
+   "group": "ATT",
+   "positionCodes": "LW,ST",
+   "age": 27,
+   "birthDate": "1999-02-16",
+   "nationality": "BRA",
+   "heightCm": 171
+  },
+  {
+   "id": 1032785,
+   "name": "Edson Carioca",
+   "shirt": 95,
+   "group": "ATT",
+   "positionCodes": "RW,ST,LW",
+   "age": 29,
+   "birthDate": "1997-07-04",
+   "nationality": "BRA",
+   "heightCm": 178
+  },
+  {
+   "id": 535592,
+   "name": "Zé Roberto",
+   "shirt": 99,
+   "group": "ATT",
+   "positionCodes": "ST",
+   "age": 33,
+   "birthDate": "1993-09-14",
+   "nationality": "BRA",
+   "heightCm": 184
+  }
+ ]
+}
