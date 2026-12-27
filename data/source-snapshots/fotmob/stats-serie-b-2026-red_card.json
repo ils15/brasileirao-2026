@@ -1,0 +1,1507 @@
+{
+  "TopLists": [
+    {
+      "StatName": "red_card",
+      "Title": "Red cards",
+      "Subtitle": "Yellow cards",
+      "LocalizedTitleId": "red_cards",
+      "LocalizedSubtitleId": "yellow_cards",
+      "StatList": [
+        {
+          "ParticipantName": "Jhonatan",
+          "ParticiantId": 1215655,
+          "TeamId": 1221604,
+          "TeamColor": "#000000",
+          "StatValue": 2.0,
+          "SubStatValue": 7.0,
+          "MinutesPlayed": 2616,
+          "MatchesPlayed": 31,
+          "StatValueCount": 2,
+          "Rank": 1,
+          "TeamName": "Athletic Club MG",
+          "Positions": [
+            34
+          ]
+        },
+        {
+          "ParticipantName": "José Cuenú",
+          "ParticiantId": 1280824,
+          "TeamId": 197429,
+          "TeamColor": "#101010",
+          "StatValue": 2.0,
+          "SubStatValue": 7.0,
+          "MinutesPlayed": 2419,
+          "MatchesPlayed": 27,
+          "StatValueCount": 2,
+          "Rank": 1,
+          "TeamName": "Operário-PR",
+          "Positions": [
+            34
+          ]
+        },
+        {
+          "ParticipantName": "Sergio Palacios",
+          "ParticiantId": 1532951,
+          "TeamId": 8630,
+          "TeamColor": "#111111",
+          "StatValue": 2.0,
+          "SubStatValue": 6.0,
+          "MinutesPlayed": 1838,
+          "MatchesPlayed": 22,
+          "StatValueCount": 2,
+          "Rank": 3,
+          "TeamName": "Ponte Preta",
+          "Positions": [
+            33,
+            32
+          ]
+        },
+        {
+          "ParticipantName": "Ian Luccas",
+          "ParticiantId": 1459547,
+          "TeamId": 1221604,
+          "TeamColor": "#000000",
+          "StatValue": 2.0,
+          "SubStatValue": 4.0,
+          "MinutesPlayed": 1321,
+          "MatchesPlayed": 17,
+          "StatValueCount": 2,
+          "Rank": 4,
+          "TeamName": "Athletic Club MG",
+          "Positions": [
+            74,
+            64,
+            105,
+            85
+          ]
+        },
+        {
+          "ParticipantName": "Benevenuto",
+          "ParticiantId": 492254,
+          "TeamId": 6305,
+          "TeamColor": "#C80018",
+          "StatValue": 2.0,
+          "SubStatValue": 3.0,
+          "MinutesPlayed": 2324,
+          "MatchesPlayed": 28,
+          "StatValueCount": 2,
+          "Rank": 5,
+          "TeamName": "Sport Recife",
+          "Positions": [
+            34
+          ]
+        },
+        {
+          "ParticipantName": "Juan Miritello",
+          "ParticiantId": 1107747,
+          "TeamId": 8287,
+          "TeamColor": "#314FAF",
+          "StatValue": 2.0,
+          "SubStatValue": 3.0,
+          "MinutesPlayed": 1809,
+          "MatchesPlayed": 25,
+          "StatValueCount": 2,
+          "Rank": 5,
+          "TeamName": "Fortaleza",
+          "Positions": [
+            105
+          ]
+        },
+        {
+          "ParticipantName": "Lucas Lima",
+          "ParticiantId": 1357756,
+          "TeamId": 231931,
+          "TeamColor": "#e19c00",
+          "StatValue": 2.0,
+          "SubStatValue": 3.0,
+          "MinutesPlayed": 1424,
+          "MatchesPlayed": 27,
+          "StatValueCount": 2,
+          "Rank": 5,
+          "TeamName": "São Bernardo",
+          "Positions": [
+            64,
+            74
+          ]
+        },
+        {
+          "ParticipantName": "Pedro Romano",
+          "ParticiantId": 1521407,
+          "TeamId": 109706,
+          "TeamColor": "#A80202",
+          "StatValue": 2.0,
+          "SubStatValue": 3.0,
+          "MinutesPlayed": 406,
+          "MatchesPlayed": 7,
+          "StatValueCount": 2,
+          "Rank": 5,
+          "TeamName": "Vila Nova",
+          "Positions": [
+            34
+          ]
+        },
+        {
+          "ParticipantName": "Lucas Belezi",
+          "ParticiantId": 1276550,
+          "TeamId": 1221604,
+          "TeamColor": "#000000",
+          "StatValue": 2.0,
+          "SubStatValue": 1.0,
+          "MinutesPlayed": 3057,
+          "MatchesPlayed": 35,
+          "StatValueCount": 2,
+          "Rank": 9,
+          "TeamName": "Athletic Club MG",
+          "Positions": [
+            36
+          ]
+        },
+        {
+          "ParticipantName": "Marcelo Ajul",
+          "ParticiantId": 1277901,
+          "TeamId": 6305,
+          "TeamColor": "#C80018",
+          "StatValue": 2.0,
+          "SubStatValue": 1.0,
+          "MinutesPlayed": 1892,
+          "MatchesPlayed": 24,
+          "StatValueCount": 2,
+          "Rank": 9,
+          "TeamName": "Sport Recife",
+          "Positions": [
+            36,
+            32
+          ]
+        },
+        {
+          "ParticipantName": "Marcos Paulo",
+          "ParticiantId": 1366061,
+          "TeamId": 10274,
+          "TeamColor": "#009030",
+          "StatValue": 1.0,
+          "SubStatValue": 11.0,
+          "MinutesPlayed": 2715,
+          "MatchesPlayed": 32,
+          "StatValueCount": 1,
+          "Rank": 11,
+          "TeamName": "Juventude",
+          "Positions": [
+            37,
+            68
+          ]
+        },
+        {
+          "ParticipantName": "Pierre",
+          "ParticiantId": 1320961,
+          "TeamId": 8287,
+          "TeamColor": "#314FAF",
+          "StatValue": 1.0,
+          "SubStatValue": 10.0,
+          "MinutesPlayed": 1780,
+          "MatchesPlayed": 25,
+          "StatValueCount": 1,
+          "Rank": 12,
+          "TeamName": "Fortaleza",
+          "Positions": [
+            75,
+            64
+          ]
+        },
+        {
+          "ParticipantName": "Gustavo Coutinho",
+          "ParticiantId": 1051843,
+          "TeamId": 165545,
+          "TeamColor": "#d00000",
+          "StatValue": 1.0,
+          "SubStatValue": 9.0,
+          "MinutesPlayed": 2574,
+          "MatchesPlayed": 35,
+          "StatValueCount": 1,
+          "Rank": 13,
+          "TeamName": "Atlético-GO",
+          "Positions": [
+            115
+          ]
+        },
+        {
+          "ParticipantName": "João Vieira",
+          "ParticiantId": 1462413,
+          "TeamId": 109706,
+          "TeamColor": "#A80202",
+          "StatValue": 1.0,
+          "SubStatValue": 9.0,
+          "MinutesPlayed": 2831,
+          "MatchesPlayed": 34,
+          "StatValueCount": 1,
+          "Rank": 13,
+          "TeamName": "Vila Nova",
+          "Positions": [
+            64,
+            73,
+            86
+          ]
+        },
+        {
+          "ParticipantName": "Danilo",
+          "ParticiantId": 498624,
+          "TeamId": 8630,
+          "TeamColor": "#111111",
+          "StatValue": 1.0,
+          "SubStatValue": 8.0,
+          "MinutesPlayed": 1744,
+          "MatchesPlayed": 25,
+          "StatValueCount": 1,
+          "Rank": 15,
+          "TeamName": "Ponte Preta",
+          "Positions": [
+            37,
+            38,
+            77,
+            65,
+            103,
+            88
+          ]
+        },
+        {
+          "ParticipantName": "Dudu",
+          "ParticiantId": 1376786,
+          "TeamId": 109706,
+          "TeamColor": "#A80202",
+          "StatValue": 1.0,
+          "SubStatValue": 8.0,
+          "MinutesPlayed": 2469,
+          "MatchesPlayed": 35,
+          "StatValueCount": 1,
+          "Rank": 15,
+          "TeamName": "Vila Nova",
+          "Positions": [
+            66,
+            34,
+            74
+          ]
+        },
+        {
+          "ParticipantName": "Luiz Felipe",
+          "ParticiantId": 675000,
+          "TeamId": 9862,
+          "TeamColor": "#1e672e",
+          "StatValue": 1.0,
+          "SubStatValue": 8.0,
+          "MinutesPlayed": 2353,
+          "MatchesPlayed": 29,
+          "StatValueCount": 1,
+          "Rank": 15,
+          "TeamName": "Goiás",
+          "Positions": [
+            34
+          ]
+        },
+        {
+          "ParticipantName": "Machado",
+          "ParticiantId": 769815,
+          "TeamId": 9862,
+          "TeamColor": "#1e672e",
+          "StatValue": 1.0,
+          "SubStatValue": 8.0,
+          "MinutesPlayed": 2554,
+          "MatchesPlayed": 31,
+          "StatValueCount": 1,
+          "Rank": 15,
+          "TeamName": "Goiás",
+          "Positions": [
+            66,
+            74,
+            55
+          ]
+        },
+        {
+          "ParticipantName": "Patrick",
+          "ParticiantId": 1612264,
+          "TeamId": 581838,
+          "TeamColor": "#e09c00",
+          "StatValue": 1.0,
+          "SubStatValue": 8.0,
+          "MinutesPlayed": 2735,
+          "MatchesPlayed": 33,
+          "StatValueCount": 1,
+          "Rank": 15,
+          "TeamName": "Novorizontino",
+          "Positions": [
+            36,
+            38
+          ]
+        },
+        {
+          "ParticipantName": "Diogo Batista",
+          "ParticiantId": 1469119,
+          "TeamId": 1221604,
+          "TeamColor": "#000000",
+          "StatValue": 1.0,
+          "SubStatValue": 7.0,
+          "MinutesPlayed": 2109,
+          "MatchesPlayed": 28,
+          "StatValueCount": 1,
+          "Rank": 20,
+          "TeamName": "Athletic Club MG",
+          "Positions": [
+            32,
+            62,
+            72
+          ]
+        },
+        {
+          "ParticipantName": "Lucas Lovat",
+          "ParticiantId": 673728,
+          "TeamId": 104821,
+          "TeamColor": "#D2031D",
+          "StatValue": 1.0,
+          "SubStatValue": 7.0,
+          "MinutesPlayed": 2118,
+          "MatchesPlayed": 30,
+          "StatValueCount": 1,
+          "Rank": 20,
+          "TeamName": "CRB",
+          "Positions": [
+            38,
+            59
+          ]
+        },
+        {
+          "ParticipantName": "Maílton",
+          "ParticiantId": 1086537,
+          "TeamId": 8287,
+          "TeamColor": "#314FAF",
+          "StatValue": 1.0,
+          "SubStatValue": 7.0,
+          "MinutesPlayed": 2707,
+          "MatchesPlayed": 34,
+          "StatValueCount": 1,
+          "Rank": 20,
+          "TeamName": "Fortaleza",
+          "Positions": [
+            32,
+            62
+          ]
+        },
+        {
+          "ParticipantName": "Nicolas",
+          "ParticiantId": 756082,
+          "TeamId": 9862,
+          "TeamColor": "#1e672e",
+          "StatValue": 1.0,
+          "SubStatValue": 7.0,
+          "MinutesPlayed": 2064,
+          "MatchesPlayed": 29,
+          "StatValueCount": 1,
+          "Rank": 20,
+          "TeamName": "Goiás",
+          "Positions": [
+            38
+          ]
+        },
+        {
+          "ParticipantName": "Rodriguinho",
+          "ParticiantId": 1355637,
+          "TeamId": 8287,
+          "TeamColor": "#314FAF",
+          "StatValue": 1.0,
+          "SubStatValue": 7.0,
+          "MinutesPlayed": 2122,
+          "MatchesPlayed": 31,
+          "StatValueCount": 1,
+          "Rank": 20,
+          "TeamName": "Fortaleza",
+          "Positions": [
+            85,
+            77,
+            62,
+            78,
+            107
+          ]
+        },
+        {
+          "ParticipantName": "Allyson",
+          "ParticiantId": 693500,
+          "TeamId": 104822,
+          "TeamColor": "#256fa8",
+          "StatValue": 1.0,
+          "SubStatValue": 6.0,
+          "MinutesPlayed": 2654,
+          "MatchesPlayed": 31,
+          "StatValueCount": 1,
+          "Rank": 25,
+          "TeamName": "Avaí",
+          "Positions": [
+            34
+          ]
+        },
+        {
+          "ParticipantName": "Hildeberto",
+          "ParticiantId": 623984,
+          "TeamId": 197429,
+          "TeamColor": "#101010",
+          "StatValue": 1.0,
+          "SubStatValue": 6.0,
+          "MinutesPlayed": 1899,
+          "MatchesPlayed": 32,
+          "StatValueCount": 1,
+          "Rank": 25,
+          "TeamName": "Operário-PR",
+          "Positions": [
+            83,
+            87,
+            72
+          ]
+        },
+        {
+          "ParticipantName": "Iago Teles",
+          "ParticiantId": 1340807,
+          "TeamId": 298660,
+          "TeamColor": "#51aee8",
+          "StatValue": 1.0,
+          "SubStatValue": 6.0,
+          "MinutesPlayed": 1036,
+          "MatchesPlayed": 13,
+          "StatValueCount": 1,
+          "Rank": 25,
+          "TeamName": "Londrina",
+          "Positions": [
+            87,
+            86
+          ]
+        },
+        {
+          "ParticipantName": "Jemerson",
+          "ParticiantId": 449666,
+          "TeamId": 231931,
+          "TeamColor": "#e19c00",
+          "StatValue": 1.0,
+          "SubStatValue": 6.0,
+          "MinutesPlayed": 2472,
+          "MatchesPlayed": 31,
+          "StatValueCount": 1,
+          "Rank": 25,
+          "TeamName": "São Bernardo",
+          "Positions": [
+            34
+          ]
+        },
+        {
+          "ParticipantName": "Samuel",
+          "ParticiantId": 1641852,
+          "TeamId": 2369,
+          "TeamColor": "#C00010",
+          "StatValue": 1.0,
+          "SubStatValue": 6.0,
+          "MinutesPlayed": 1438,
+          "MatchesPlayed": 25,
+          "StatValueCount": 1,
+          "Rank": 25,
+          "TeamName": "Náutico",
+          "Positions": [
+            66,
+            74
+          ]
+        },
+        {
+          "ParticipantName": "Hayner",
+          "ParticiantId": 765156,
+          "TeamId": 109706,
+          "TeamColor": "#A80202",
+          "StatValue": 1.0,
+          "SubStatValue": 5.0,
+          "MinutesPlayed": 1673,
+          "MatchesPlayed": 35,
+          "StatValueCount": 1,
+          "Rank": 30,
+          "TeamName": "Vila Nova",
+          "Positions": [
+            32
+          ]
+        },
+        {
+          "ParticipantName": "Hereda",
+          "ParticiantId": 1225468,
+          "TeamId": 104821,
+          "TeamColor": "#D2031D",
+          "StatValue": 1.0,
+          "SubStatValue": 5.0,
+          "MinutesPlayed": 2022,
+          "MatchesPlayed": 30,
+          "StatValueCount": 1,
+          "Rank": 30,
+          "TeamName": "CRB",
+          "Positions": [
+            32
+          ]
+        },
+        {
+          "ParticipantName": "João Miguel",
+          "ParticiantId": 1789979,
+          "TeamId": 1221604,
+          "TeamColor": "#000000",
+          "StatValue": 1.0,
+          "SubStatValue": 5.0,
+          "MinutesPlayed": 2886,
+          "MatchesPlayed": 36,
+          "StatValueCount": 1,
+          "Rank": 30,
+          "TeamName": "Athletic Club MG",
+          "Positions": [
+            65,
+            76,
+            35
+          ]
+        },
+        {
+          "ParticipantName": "Jota",
+          "ParticiantId": 1741569,
+          "TeamId": 1221604,
+          "TeamColor": "#000000",
+          "StatValue": 1.0,
+          "SubStatValue": 5.0,
+          "MinutesPlayed": 1511,
+          "MatchesPlayed": 30,
+          "StatValueCount": 1,
+          "Rank": 30,
+          "TeamName": "Athletic Club MG",
+          "Positions": [
+            75,
+            66,
+            85
+          ]
+        },
+        {
+          "ParticipantName": "Luan Gonçalves",
+          "ParticiantId": 1653493,
+          "TeamId": 10274,
+          "TeamColor": "#009030",
+          "StatValue": 1.0,
+          "SubStatValue": 5.0,
+          "MinutesPlayed": 1313,
+          "MatchesPlayed": 27,
+          "StatValueCount": 1,
+          "Rank": 30,
+          "TeamName": "Juventude",
+          "Positions": [
+            76,
+            64,
+            33
+          ]
+        },
+        {
+          "ParticipantName": "Max",
+          "ParticiantId": 1605938,
+          "TeamId": 1221604,
+          "TeamColor": "#000000",
+          "StatValue": 1.0,
+          "SubStatValue": 5.0,
+          "MinutesPlayed": 1881,
+          "MatchesPlayed": 28,
+          "StatValueCount": 1,
+          "Rank": 30,
+          "TeamName": "Athletic Club MG",
+          "Positions": [
+            82,
+            104,
+            84,
+            107
+          ]
+        },
+        {
+          "ParticipantName": "Messias",
+          "ParticiantId": 749382,
+          "TeamId": 10274,
+          "TeamColor": "#009030",
+          "StatValue": 1.0,
+          "SubStatValue": 5.0,
+          "MinutesPlayed": 2141,
+          "MatchesPlayed": 27,
+          "StatValueCount": 1,
+          "Rank": 30,
+          "TeamName": "Juventude",
+          "Positions": [
+            35
+          ]
+        },
+        {
+          "ParticipantName": "Tiago Pagnussat",
+          "ParticiantId": 574664,
+          "TeamId": 109706,
+          "TeamColor": "#A80202",
+          "StatValue": 1.0,
+          "SubStatValue": 5.0,
+          "MinutesPlayed": 2070,
+          "MatchesPlayed": 31,
+          "StatValueCount": 1,
+          "Rank": 30,
+          "TeamName": "Vila Nova",
+          "Positions": [
+            34
+          ]
+        },
+        {
+          "ParticipantName": "Willean Lepo",
+          "ParticiantId": 942855,
+          "TeamId": 7729,
+          "TeamColor": "#e09c00",
+          "StatValue": 1.0,
+          "SubStatValue": 5.0,
+          "MinutesPlayed": 2396,
+          "MatchesPlayed": 33,
+          "StatValueCount": 1,
+          "Rank": 30,
+          "TeamName": "Criciúma",
+          "Positions": [
+            72,
+            62,
+            32,
+            38
+          ]
+        },
+        {
+          "ParticipantName": "Zé Ricardo",
+          "ParticiantId": 811221,
+          "TeamId": 104822,
+          "TeamColor": "#256fa8",
+          "StatValue": 1.0,
+          "SubStatValue": 5.0,
+          "MinutesPlayed": 2363,
+          "MatchesPlayed": 30,
+          "StatValueCount": 1,
+          "Rank": 30,
+          "TeamName": "Avaí",
+          "Positions": [
+            64,
+            74
+          ]
+        },
+        {
+          "ParticipantName": "Betão",
+          "ParticiantId": 1653469,
+          "TeamId": 2369,
+          "TeamColor": "#C00010",
+          "StatValue": 1.0,
+          "SubStatValue": 4.0,
+          "MinutesPlayed": 1998,
+          "MatchesPlayed": 27,
+          "StatValueCount": 1,
+          "Rank": 40,
+          "TeamName": "Náutico",
+          "Positions": [
+            36
+          ]
+        },
+        {
+          "ParticipantName": "Daniel Penha",
+          "ParticiantId": 813810,
+          "TeamId": 104822,
+          "TeamColor": "#256fa8",
+          "StatValue": 1.0,
+          "SubStatValue": 4.0,
+          "MinutesPlayed": 1947,
+          "MatchesPlayed": 25,
+          "StatValueCount": 1,
+          "Rank": 40,
+          "TeamName": "Avaí",
+          "Positions": [
+            85,
+            83,
+            115
+          ]
+        },
+        {
+          "ParticipantName": "Dixon Vera",
+          "ParticiantId": 1354140,
+          "TeamId": 1221604,
+          "TeamColor": "#000000",
+          "StatValue": 1.0,
+          "SubStatValue": 4.0,
+          "MinutesPlayed": 1196,
+          "MatchesPlayed": 30,
+          "StatValueCount": 1,
+          "Rank": 40,
+          "TeamName": "Athletic Club MG",
+          "Positions": [
+            87,
+            86,
+            83,
+            106
+          ]
+        },
+        {
+          "ParticipantName": "Iury Castilho",
+          "ParticiantId": 637570,
+          "TeamId": 6305,
+          "TeamColor": "#C80018",
+          "StatValue": 1.0,
+          "SubStatValue": 4.0,
+          "MinutesPlayed": 664,
+          "MatchesPlayed": 13,
+          "StatValueCount": 1,
+          "Rank": 40,
+          "TeamName": "Sport Recife",
+          "Positions": [
+            107,
+            83
+          ]
+        },
+        {
+          "ParticipantName": "Lucas Marques",
+          "ParticiantId": 642764,
+          "TeamId": 298660,
+          "TeamColor": "#51aee8",
+          "StatValue": 1.0,
+          "SubStatValue": 4.0,
+          "MinutesPlayed": 1934,
+          "MatchesPlayed": 28,
+          "StatValueCount": 1,
+          "Rank": 40,
+          "TeamName": "Londrina",
+          "Positions": [
+            64,
+            73,
+            84
+          ]
+        },
+        {
+          "ParticipantName": "Luis Phelipe",
+          "ParticiantId": 1073978,
+          "TeamId": 8630,
+          "TeamColor": "#111111",
+          "StatValue": 1.0,
+          "SubStatValue": 4.0,
+          "MinutesPlayed": 341,
+          "MatchesPlayed": 8,
+          "StatValueCount": 1,
+          "Rank": 40,
+          "TeamName": "Ponte Preta",
+          "Positions": [
+            104
+          ]
+        },
+        {
+          "ParticipantName": "Márcio Silva",
+          "ParticiantId": 1230673,
+          "TeamId": 8630,
+          "TeamColor": "#111111",
+          "StatValue": 1.0,
+          "SubStatValue": 4.0,
+          "MinutesPlayed": 1120,
+          "MatchesPlayed": 14,
+          "StatValueCount": 1,
+          "Rank": 40,
+          "TeamName": "Ponte Preta",
+          "Positions": [
+            36
+          ]
+        },
+        {
+          "ParticipantName": "Matheus Bianqui",
+          "ParticiantId": 1116650,
+          "TeamId": 581838,
+          "TeamColor": "#e09c00",
+          "StatValue": 1.0,
+          "SubStatValue": 4.0,
+          "MinutesPlayed": 1822,
+          "MatchesPlayed": 30,
+          "StatValueCount": 1,
+          "Rank": 40,
+          "TeamName": "Novorizontino",
+          "Positions": [
+            64,
+            74,
+            83
+          ]
+        },
+        {
+          "ParticipantName": "Netinho",
+          "ParticiantId": 1439755,
+          "TeamId": 165545,
+          "TeamColor": "#d00000",
+          "StatValue": 1.0,
+          "SubStatValue": 4.0,
+          "MinutesPlayed": 918,
+          "MatchesPlayed": 16,
+          "StatValueCount": 1,
+          "Rank": 40,
+          "TeamName": "Atlético-GO",
+          "Positions": [
+            66,
+            85
+          ]
+        },
+        {
+          "ParticipantName": "Tomás Cardona",
+          "ParticiantId": 616168,
+          "TeamId": 8287,
+          "TeamColor": "#314FAF",
+          "StatValue": 1.0,
+          "SubStatValue": 4.0,
+          "MinutesPlayed": 1484,
+          "MatchesPlayed": 19,
+          "StatValueCount": 1,
+          "Rank": 40,
+          "TeamName": "Fortaleza",
+          "Positions": [
+            36
+          ]
+        },
+        {
+          "ParticipantName": "Wanderson",
+          "ParticiantId": 1468784,
+          "TeamId": 2369,
+          "TeamColor": "#C00010",
+          "StatValue": 1.0,
+          "SubStatValue": 4.0,
+          "MinutesPlayed": 1064,
+          "MatchesPlayed": 21,
+          "StatValueCount": 1,
+          "Rank": 40,
+          "TeamName": "Náutico",
+          "Positions": [
+            34
+          ]
+        },
+        {
+          "ParticipantName": "Baianinho",
+          "ParticiantId": 1436043,
+          "TeamId": 8630,
+          "TeamColor": "#111111",
+          "StatValue": 1.0,
+          "SubStatValue": 3.0,
+          "MinutesPlayed": 638,
+          "MatchesPlayed": 15,
+          "StatValueCount": 1,
+          "Rank": 51,
+          "TeamName": "Ponte Preta",
+          "Positions": [
+            87,
+            83,
+            68
+          ]
+        },
+        {
+          "ParticipantName": "Bruno José",
+          "ParticiantId": 1035342,
+          "TeamId": 165545,
+          "TeamColor": "#d00000",
+          "StatValue": 1.0,
+          "SubStatValue": 3.0,
+          "MinutesPlayed": 1158,
+          "MatchesPlayed": 30,
+          "StatValueCount": 1,
+          "Rank": 51,
+          "TeamName": "Atlético-GO",
+          "Positions": [
+            83
+          ]
+        },
+        {
+          "ParticipantName": "Careca",
+          "ParticiantId": 583766,
+          "TeamId": 581838,
+          "TeamColor": "#e09c00",
+          "StatValue": 1.0,
+          "SubStatValue": 3.0,
+          "MinutesPlayed": 882,
+          "MatchesPlayed": 20,
+          "StatValueCount": 1,
+          "Rank": 51,
+          "TeamName": "Novorizontino",
+          "Positions": [
+            87,
+            78
+          ]
+        },
+        {
+          "ParticipantName": "Emanuel Brítez",
+          "ParticiantId": 427614,
+          "TeamId": 8287,
+          "TeamColor": "#314FAF",
+          "StatValue": 1.0,
+          "SubStatValue": 3.0,
+          "MinutesPlayed": 1073,
+          "MatchesPlayed": 12,
+          "StatValueCount": 1,
+          "Rank": 51,
+          "TeamName": "Fortaleza",
+          "Positions": [
+            33,
+            32
+          ]
+        },
+        {
+          "ParticipantName": "Jean Irmer",
+          "ParticiantId": 792064,
+          "TeamId": 7729,
+          "TeamColor": "#e09c00",
+          "StatValue": 1.0,
+          "SubStatValue": 3.0,
+          "MinutesPlayed": 678,
+          "MatchesPlayed": 18,
+          "StatValueCount": 1,
+          "Rank": 51,
+          "TeamName": "Criciúma",
+          "Positions": [
+            75
+          ]
+        },
+        {
+          "ParticipantName": "Júlio",
+          "ParticiantId": 1936806,
+          "TeamId": 8630,
+          "TeamColor": "#111111",
+          "StatValue": 1.0,
+          "SubStatValue": 3.0,
+          "MinutesPlayed": 1135,
+          "MatchesPlayed": 18,
+          "StatValueCount": 1,
+          "Rank": 51,
+          "TeamName": "Ponte Preta",
+          "Positions": [
+            32,
+            72,
+            62
+          ]
+        },
+        {
+          "ParticipantName": "Lucas Emanoel",
+          "ParticiantId": 1766354,
+          "TeamId": 8287,
+          "TeamColor": "#314FAF",
+          "StatValue": 1.0,
+          "SubStatValue": 3.0,
+          "MinutesPlayed": 290,
+          "MatchesPlayed": 8,
+          "StatValueCount": 1,
+          "Rank": 51,
+          "TeamName": "Fortaleza",
+          "Positions": [
+            105
+          ]
+        },
+        {
+          "ParticipantName": "Luiz Otávio",
+          "ParticiantId": 498729,
+          "TeamId": 172341,
+          "TeamColor": "#101010",
+          "StatValue": 1.0,
+          "SubStatValue": 3.0,
+          "MinutesPlayed": 1049,
+          "MatchesPlayed": 16,
+          "StatValueCount": 1,
+          "Rank": 51,
+          "TeamName": "Ceará",
+          "Positions": [
+            34
+          ]
+        },
+        {
+          "ParticipantName": "Sánchez",
+          "ParticiantId": 670806,
+          "TeamId": 172341,
+          "TeamColor": "#101010",
+          "StatValue": 1.0,
+          "SubStatValue": 3.0,
+          "MinutesPlayed": 1609,
+          "MatchesPlayed": 25,
+          "StatValueCount": 1,
+          "Rank": 51,
+          "TeamName": "Ceará",
+          "Positions": [
+            38,
+            78,
+            68
+          ]
+        },
+        {
+          "ParticipantName": "Walace França",
+          "ParticiantId": 1927905,
+          "TeamId": 104822,
+          "TeamColor": "#256fa8",
+          "StatValue": 1.0,
+          "SubStatValue": 3.0,
+          "MinutesPlayed": 534,
+          "MatchesPlayed": 12,
+          "StatValueCount": 1,
+          "Rank": 51,
+          "TeamName": "Avaí",
+          "Positions": [
+            115
+          ]
+        },
+        {
+          "ParticipantName": "Dellatorre",
+          "ParticiantId": 278723,
+          "TeamId": 109706,
+          "TeamColor": "#A80202",
+          "StatValue": 1.0,
+          "SubStatValue": 2.0,
+          "MinutesPlayed": 1181,
+          "MatchesPlayed": 23,
+          "StatValueCount": 1,
+          "Rank": 61,
+          "TeamName": "Vila Nova",
+          "Positions": [
+            115
+          ]
+        },
+        {
+          "ParticipantName": "Diego Tavares",
+          "ParticiantId": 793265,
+          "TeamId": 8630,
+          "TeamColor": "#111111",
+          "StatValue": 1.0,
+          "SubStatValue": 2.0,
+          "MinutesPlayed": 726,
+          "MatchesPlayed": 12,
+          "StatValueCount": 1,
+          "Rank": 61,
+          "TeamName": "Ponte Preta",
+          "Positions": [
+            83,
+            84,
+            72
+          ]
+        },
+        {
+          "ParticipantName": "Esli García",
+          "ParticiantId": 845941,
+          "TeamId": 9862,
+          "TeamColor": "#1e672e",
+          "StatValue": 1.0,
+          "SubStatValue": 2.0,
+          "MinutesPlayed": 539,
+          "MatchesPlayed": 15,
+          "StatValueCount": 1,
+          "Rank": 61,
+          "TeamName": "Goiás",
+          "Positions": [
+            106
+          ]
+        },
+        {
+          "ParticipantName": "Gabriel Knesowitsch",
+          "ParticiantId": 1463482,
+          "TeamId": 197815,
+          "TeamColor": "#35A14C",
+          "StatValue": 1.0,
+          "SubStatValue": 2.0,
+          "MinutesPlayed": 243,
+          "MatchesPlayed": 4,
+          "StatValueCount": 1,
+          "Rank": 61,
+          "TeamName": "Cuiabá",
+          "Positions": [
+            36
+          ]
+        },
+        {
+          "ParticipantName": "Habraão",
+          "ParticiantId": 1320951,
+          "TeamId": 6305,
+          "TeamColor": "#C80018",
+          "StatValue": 1.0,
+          "SubStatValue": 2.0,
+          "MinutesPlayed": 933,
+          "MatchesPlayed": 12,
+          "StatValueCount": 1,
+          "Rank": 61,
+          "TeamName": "Sport Recife",
+          "Positions": [
+            36
+          ]
+        },
+        {
+          "ParticipantName": "Marlon",
+          "ParticiantId": 670799,
+          "TeamId": 197815,
+          "TeamColor": "#35A14C",
+          "StatValue": 1.0,
+          "SubStatValue": 2.0,
+          "MinutesPlayed": 1409,
+          "MatchesPlayed": 18,
+          "StatValueCount": 1,
+          "Rank": 61,
+          "TeamName": "Cuiabá",
+          "Positions": [
+            38,
+            68,
+            37
+          ]
+        },
+        {
+          "ParticipantName": "Rodrigo Soares",
+          "ParticiantId": 666956,
+          "TeamId": 9862,
+          "TeamColor": "#1e672e",
+          "StatValue": 1.0,
+          "SubStatValue": 2.0,
+          "MinutesPlayed": 1695,
+          "MatchesPlayed": 30,
+          "StatValueCount": 1,
+          "Rank": 61,
+          "TeamName": "Goiás",
+          "Positions": [
+            32
+          ]
+        },
+        {
+          "ParticipantName": "Ryan Andrade",
+          "ParticiantId": 2175420,
+          "TeamId": 8630,
+          "TeamColor": "#111111",
+          "StatValue": 1.0,
+          "SubStatValue": 2.0,
+          "MinutesPlayed": 185,
+          "MatchesPlayed": 5,
+          "StatValueCount": 1,
+          "Rank": 61,
+          "TeamName": "Ponte Preta",
+          "Positions": [
+            83
+          ]
+        },
+        {
+          "ParticipantName": "Yuri Felipe",
+          "ParticiantId": 1776096,
+          "TeamId": 8355,
+          "TeamColor": "#E03237",
+          "StatValue": 1.0,
+          "SubStatValue": 2.0,
+          "MinutesPlayed": 534,
+          "MatchesPlayed": 13,
+          "StatValueCount": 1,
+          "Rank": 61,
+          "TeamName": "Botafogo SP",
+          "Positions": [
+            64
+          ]
+        },
+        {
+          "ParticipantName": "Chumbinho",
+          "ParticiantId": 1669655,
+          "TeamId": 298660,
+          "TeamColor": "#51aee8",
+          "StatValue": 1.0,
+          "SubStatValue": 1.0,
+          "MinutesPlayed": 214,
+          "MatchesPlayed": 6,
+          "StatValueCount": 1,
+          "Rank": 70,
+          "TeamName": "Londrina",
+          "Positions": [
+            85
+          ]
+        },
+        {
+          "ParticipantName": "Clayson",
+          "ParticiantId": 629937,
+          "TeamId": 6305,
+          "TeamColor": "#C80018",
+          "StatValue": 1.0,
+          "SubStatValue": 1.0,
+          "MinutesPlayed": 1064,
+          "MatchesPlayed": 22,
+          "StatValueCount": 1,
+          "Rank": 70,
+          "TeamName": "Sport Recife",
+          "Positions": [
+            87,
+            83
+          ]
+        },
+        {
+          "ParticipantName": "Denis",
+          "ParticiantId": 1613176,
+          "TeamId": 8630,
+          "TeamColor": "#111111",
+          "StatValue": 1.0,
+          "SubStatValue": 1.0,
+          "MinutesPlayed": 472,
+          "MatchesPlayed": 8,
+          "StatValueCount": 1,
+          "Rank": 70,
+          "TeamName": "Ponte Preta",
+          "Positions": [
+            86,
+            66,
+            77
+          ]
+        },
+        {
+          "ParticipantName": "Fernandinho",
+          "ParticiantId": 813039,
+          "TeamId": 172341,
+          "TeamColor": "#101010",
+          "StatValue": 1.0,
+          "SubStatValue": 1.0,
+          "MinutesPlayed": 638,
+          "MatchesPlayed": 11,
+          "StatValueCount": 1,
+          "Rank": 70,
+          "TeamName": "Ceará",
+          "Positions": [
+            87,
+            115,
+            78
+          ]
+        },
+        {
+          "ParticipantName": "Gustavo Almeida",
+          "ParticiantId": 1936798,
+          "TeamId": 8630,
+          "TeamColor": "#111111",
+          "StatValue": 1.0,
+          "SubStatValue": 1.0,
+          "MinutesPlayed": 1076,
+          "MatchesPlayed": 14,
+          "StatValueCount": 1,
+          "Rank": 70,
+          "TeamName": "Ponte Preta",
+          "Positions": [
+            37,
+            32
+          ]
+        },
+        {
+          "ParticipantName": "Igor Henrique",
+          "ParticiantId": 833981,
+          "TeamId": 165545,
+          "TeamColor": "#d00000",
+          "StatValue": 1.0,
+          "SubStatValue": 1.0,
+          "MinutesPlayed": 647,
+          "MatchesPlayed": 13,
+          "StatValueCount": 1,
+          "Rank": 70,
+          "TeamName": "Atlético-GO",
+          "Positions": [
+            63,
+            73,
+            84
+          ]
+        },
+        {
+          "ParticipantName": "Jailson",
+          "ParticiantId": 637726,
+          "TeamId": 8287,
+          "TeamColor": "#314FAF",
+          "StatValue": 1.0,
+          "SubStatValue": 1.0,
+          "MinutesPlayed": 295,
+          "MatchesPlayed": 6,
+          "StatValueCount": 1,
+          "Rank": 70,
+          "TeamName": "Fortaleza",
+          "Positions": [
+            74
+          ]
+        },
+        {
+          "ParticipantName": "Jonathan Cafú",
+          "ParticiantId": 305846,
+          "TeamId": 8630,
+          "TeamColor": "#111111",
+          "StatValue": 1.0,
+          "SubStatValue": 1.0,
+          "MinutesPlayed": 250,
+          "MatchesPlayed": 10,
+          "StatValueCount": 1,
+          "Rank": 70,
+          "TeamName": "Ponte Preta",
+          "Positions": [
+            88
+          ]
+        },
+        {
+          "ParticipantName": "Lucas Rian",
+          "ParticiantId": 1616627,
+          "TeamId": 231931,
+          "TeamColor": "#e19c00",
+          "StatValue": 1.0,
+          "SubStatValue": 1.0,
+          "MinutesPlayed": 636,
+          "MatchesPlayed": 16,
+          "StatValueCount": 1,
+          "Rank": 70,
+          "TeamName": "São Bernardo",
+          "Positions": [
+            107,
+            103
+          ]
+        },
+        {
+          "ParticipantName": "Patricio Núñez",
+          "ParticiantId": 1245739,
+          "TeamId": 2369,
+          "TeamColor": "#C00010",
+          "StatValue": 1.0,
+          "SubStatValue": 1.0,
+          "MinutesPlayed": 150,
+          "MatchesPlayed": 6,
+          "StatValueCount": 1,
+          "Rank": 70,
+          "TeamName": "Náutico",
+          "Positions": [
+            83
+          ]
+        },
+        {
+          "ParticipantName": "Ramon",
+          "ParticiantId": 646349,
+          "TeamId": 9862,
+          "TeamColor": "#1e672e",
+          "StatValue": 1.0,
+          "SubStatValue": 1.0,
+          "MinutesPlayed": 1513,
+          "MatchesPlayed": 20,
+          "StatValueCount": 1,
+          "Rank": 70,
+          "TeamName": "Goiás",
+          "Positions": [
+            36
+          ]
+        },
+        {
+          "ParticipantName": "André Dhominique",
+          "ParticiantId": 1359383,
+          "TeamId": 298660,
+          "TeamColor": "#51aee8",
+          "StatValue": 1.0,
+          "SubStatValue": 0.0,
+          "MinutesPlayed": 451,
+          "MatchesPlayed": 9,
+          "StatValueCount": 1,
+          "Rank": 81,
+          "TeamName": "Londrina",
+          "Positions": [
+            32
+          ]
+        },
+        {
+          "ParticipantName": "Brandão",
+          "ParticiantId": 1550696,
+          "TeamId": 8630,
+          "TeamColor": "#111111",
+          "StatValue": 1.0,
+          "SubStatValue": 0.0,
+          "MinutesPlayed": 1871,
+          "MatchesPlayed": 27,
+          "StatValueCount": 1,
+          "Rank": 81,
+          "TeamName": "Ponte Preta",
+          "Positions": [
+            115
+          ]
+        },
+        {
+          "ParticipantName": "Emerson",
+          "ParticiantId": 750911,
+          "TeamId": 1757,
+          "TeamColor": "#6CBC3C",
+          "StatValue": 1.0,
+          "SubStatValue": 0.0,
+          "MinutesPlayed": 768,
+          "MatchesPlayed": 11,
+          "StatValueCount": 1,
+          "Rank": 81,
+          "TeamName": "América-MG",
+          "Positions": [
+            36
+          ]
+        },
+        {
+          "ParticipantName": "Galdino",
+          "ParticiantId": 1931818,
+          "TeamId": 231931,
+          "TeamColor": "#e19c00",
+          "StatValue": 1.0,
+          "SubStatValue": 0.0,
+          "MinutesPlayed": 82,
+          "MatchesPlayed": 3,
+          "StatValueCount": 1,
+          "Rank": 81,
+          "TeamName": "São Bernardo",
+          "Positions": [
+            78
+          ]
+        },
+        {
+          "ParticipantName": "Léo Campos",
+          "ParticiantId": 298227,
+          "TeamId": 104821,
+          "TeamColor": "#D2031D",
+          "StatValue": 1.0,
+          "SubStatValue": 0.0,
+          "MinutesPlayed": 123,
+          "MatchesPlayed": 5,
+          "StatValueCount": 1,
+          "Rank": 81,
+          "TeamName": "CRB",
+          "Positions": [
+            38
+          ]
+        },
+        {
+          "ParticipantName": "Pedro Rocha",
+          "ParticiantId": 1460458,
+          "TeamId": 10274,
+          "TeamColor": "#009030",
+          "StatValue": 1.0,
+          "SubStatValue": 0.0,
+          "MinutesPlayed": 270,
+          "MatchesPlayed": 3,
+          "StatValueCount": 1,
+          "Rank": 81,
+          "TeamName": "Juventude",
+          "Positions": [
+            11
+          ]
+        },
+        {
+          "ParticipantName": "Rodrigo Saravia",
+          "ParticiantId": 1353738,
+          "TeamId": 8630,
+          "TeamColor": "#111111",
+          "StatValue": 1.0,
+          "SubStatValue": 0.0,
+          "MinutesPlayed": 202,
+          "MatchesPlayed": 3,
+          "StatValueCount": 1,
+          "Rank": 81,
+          "TeamName": "Ponte Preta",
+          "Positions": [
+            66,
+            76
+          ]
+        },
+        {
+          "ParticipantName": "William",
+          "ParticiantId": 1929091,
+          "TeamId": 104822,
+          "TeamColor": "#256fa8",
+          "StatValue": 1.0,
+          "SubStatValue": 0.0,
+          "MinutesPlayed": 506,
+          "MatchesPlayed": 12,
+          "StatValueCount": 1,
+          "Rank": 81,
+          "TeamName": "Avaí",
+          "Positions": [
+            78
+          ]
+        }
+      ],
+      "StatFormat": "number",
+      "SubstatFormat": "number",
+      "StatDecimals": 0,
+      "SubstatDecimals": 0,
+      "Order": 48,
+      "Category": "Discipline",
+      "LocalizedCategoryId": "discipline"
+    }
+  ],
+  "LeagueName": "Série B"
+}

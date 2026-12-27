@@ -1,34 +1,26 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type JSX } from 'react'
+import { useMemo, type JSX } from 'react'
 import { AsyncStatus, SIMULATIONS_LOADING, SIMULATIONS_UNAVAILABLE } from './AsyncStatus'
 import { EmptyState } from './EmptyState'
-import { EXPECTED_SIMULATION_COUNT, PROJECTION_TIMEOUT_MS } from './ProjectionContext'
-import { parseProjectionsSnapshotEntry } from './projectionsSnapshot'
-import type { RawProjectionResult } from './projectionDerived'
+import { EXPECTED_SIMULATION_COUNT } from './ProjectionContext'
+import { Projection2027Provider, useOptionalProjection2027, useProjection2027 } from './Projection2027Context'
 import {
-  LEGACY_LIBERTADORES_SCENARIO,
   LIBERTADORES_LINES,
   SIMULATION_SEED,
   resolveLibertadoresZones,
   scenarioForLine,
   type LibertadoresScenario,
 } from './projectionConfig'
-import { deriveProjection2027Result, type Projection2027Club } from './projection2027Derived'
+import type { Projection2027Club, Projection2027Result } from './projection2027Derived'
 import type { ProbabilityInterval } from './pointsDistribution'
 
 /**
- * Projeções de pré-temporada da Série A 2027 expostas na rota `/` (calendário
- * 2027). Mesmo motor, mesma semente e mesma derivação de cenários G-5…G-9 da
- * projeção 2026; o caminho rápido lê `public/projecoes-2027.json` (gerado pelo
- * pipeline com 500 mil simulações) e, se o artefato faltar ou o hash divergir,
- * o `projection.worker.ts` recalcula a temporada 2027 no navegador.
+ * Projeções de pré-temporada da Série A 2027. Mesmo motor, mesma semente e
+ * mesma derivação de cenários G-5…G-9 da projeção 2026; o caminho rápido lê
+ * `public/projecoes-2027.json` (gerado pelo pipeline com 500 mil simulações)
+ * e, se o artefato faltar ou o hash divergir, o `projection.worker.ts` recalcula
+ * a temporada 2027 no navegador. O carregamento vive em `Projection2027Context`
+ * para ser compartilhado entre Início, Tabelas e Projeções.
  */
-
-/** Caminho sob o base path do Pages (`/brasileirao-2026/projecoes-2027.json`). */
-export const PROJECTION_2027_SNAPSHOT_URL = `${import.meta.env.BASE_URL}projecoes-2027.json`
-const SNAPSHOT_FETCH_TIMEOUT_MS = 5_000
-
-type LoadStatus = 'loading' | 'ready' | 'error'
-type Projection2027Source = 'snapshot' | 'worker'
 
 const percent = new Intl.NumberFormat('pt-BR', {
   style: 'percent',
@@ -39,13 +31,13 @@ const points = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 1, maximu
 const integer = new Intl.NumberFormat('pt-BR')
 const dateFormat = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short' })
 
-function dateLabel(iso: string | null): string | null {
+export function dateLabel(iso: string | null): string | null {
   if (iso === null) return null
   const date = new Date(iso)
   return Number.isNaN(date.getTime()) ? null : dateFormat.format(date)
 }
 
-function zoneSummary(scenario: LibertadoresScenario): { zones: ReturnType<typeof resolveLibertadoresZones>; text: string } {
+export function zoneSummary(scenario: LibertadoresScenario): { zones: ReturnType<typeof resolveLibertadoresZones>; text: string } {
   const zones = resolveLibertadoresZones(scenario)
   return {
     zones,
@@ -53,10 +45,17 @@ function zoneSummary(scenario: LibertadoresScenario): { zones: ReturnType<typeof
   }
 }
 
-function priorDescription(club: Projection2027Club): string {
+export function priorDescription(club: Projection2027Club): string {
   return club.prior === 'historical'
     ? `prior histórico decaído (${club.historicalMatches} jogos em 2012–2025)`
     : 'sem histórico modelável em 2012–2025: prior = média da liga'
+}
+
+export function sortClubs(clubs: readonly Projection2027Club[]): Projection2027Club[] {
+  return [...clubs].sort((left, right) =>
+    right.expectedPoints - left.expectedPoints
+    || right.title - left.title
+    || left.club.localeCompare(right.club, 'pt-BR'))
 }
 
 function ProbabilityCell({ interval, label }: { interval: ProbabilityInterval; label: string }): JSX.Element {
@@ -70,126 +69,56 @@ function ProbabilityCell({ interval, label }: { interval: ProbabilityInterval; l
   )
 }
 
-function sortClubs(clubs: readonly Projection2027Club[]): Projection2027Club[] {
-  return [...clubs].sort((left, right) =>
-    right.expectedPoints - left.expectedPoints
-    || right.title - left.title
-    || left.club.localeCompare(right.club, 'pt-BR'))
+/** Tabela por clube da projeção 2027 (ordem de pontos esperados). */
+export function Projection2027Table({ result, zones }: { result: Projection2027Result; zones: ReturnType<typeof resolveLibertadoresZones> }): JSX.Element {
+  const sortedClubs = useMemo(() => sortClubs(result.clubs), [result])
+  return (
+    <div
+      className="table-scroll br27-proj-scroll"
+      role="region"
+      aria-label="Projeções 2027 por clube; role para rolagem horizontal em telas pequenas"
+      tabIndex={0}
+    >
+      <table className="br27-proj-table">
+        <thead>
+          <tr>
+            <th scope="col">Clube</th>
+            <th scope="col" className="numeric">Pts esperados</th>
+            <th scope="col" className="numeric">Título</th>
+            <th scope="col" className="numeric">Libertadores <span className="sr-only">(1º–{zones.libertadoresTo}º)</span></th>
+            <th scope="col" className="numeric">Sul-Americana</th>
+            <th scope="col" className="numeric">Rebaixamento</th>
+          </tr>
+        </thead>
+        <tbody>
+          {sortedClubs.map((club) => (
+            <tr key={club.id}>
+              <th scope="row">
+                {club.club}
+                {club.promoted && (
+                  <span
+                    className="br27-badge"
+                    title={`${club.club} — promovido sem 2026 na Série A; ${priorDescription(club)}`}
+                  >
+                    Promovido
+                  </span>
+                )}
+              </th>
+              <td className="numeric">{points.format(club.expectedPoints)}</td>
+              <ProbabilityCell interval={club.titleInterval} label="Título" />
+              <ProbabilityCell interval={club.libertadoresInterval} label={`Libertadores 1º–${zones.libertadoresTo}º`} />
+              <ProbabilityCell interval={club.sudamericanaInterval} label="Sul-Americana" />
+              <ProbabilityCell interval={club.relegationInterval} label="Rebaixamento" />
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
 }
 
-export function Projection2027Section(): JSX.Element {
-  const [rawResult, setRawResult] = useState<RawProjectionResult | null>(null)
-  const [status, setStatus] = useState<LoadStatus>('loading')
-  const [source, setSource] = useState<Projection2027Source | null>(null)
-  const [generatedAt, setGeneratedAt] = useState<string | null>(null)
-  const [scenario, setScenario] = useState<LibertadoresScenario>(LEGACY_LIBERTADORES_SCENARIO)
-  const [attempt, setAttempt] = useState(0)
-  const rawRef = useRef<RawProjectionResult | null>(null)
-
-  useEffect(() => {
-    let cancelled = false
-    let settled = false
-    let worker: Worker | null = null
-    let watchdog: ReturnType<typeof setTimeout> | undefined
-    const controller = new AbortController()
-
-    const clearWatchdog = (): void => {
-      if (watchdog === undefined) return
-      clearTimeout(watchdog)
-      watchdog = undefined
-    }
-
-    const fail = (): void => {
-      if (cancelled || settled) return
-      settled = true
-      clearWatchdog()
-      worker?.terminate()
-      // Um resultado bom anterior permanece visível (degradação, não apagão).
-      setStatus('error')
-    }
-
-    const adoptSnapshot = (raw: RawProjectionResult, snapshotGeneratedAt: string): void => {
-      settled = true
-      rawRef.current = raw
-      setRawResult(raw)
-      setSource('snapshot')
-      setGeneratedAt(snapshotGeneratedAt)
-      setStatus('ready')
-    }
-
-    const startWorker = (): void => {
-      if (typeof Worker === 'undefined') {
-        fail()
-        return
-      }
-      let created: Worker
-      try {
-        created = new Worker(new URL('./projection.worker.ts', import.meta.url), { type: 'module' })
-      } catch {
-        fail()
-        return
-      }
-      worker = created
-      watchdog = setTimeout(fail, PROJECTION_TIMEOUT_MS)
-      created.onmessage = (event: MessageEvent<RawProjectionResult>): void => {
-        if (cancelled || settled) return
-        settled = true
-        clearWatchdog()
-        rawRef.current = event.data
-        setRawResult(event.data)
-        setSource('worker')
-        setGeneratedAt(null)
-        setStatus('ready')
-        created.terminate()
-      }
-      created.onerror = (): void => fail()
-      created.onmessageerror = (): void => fail()
-      created.postMessage({ type: 'run', season: 2027 })
-    }
-
-    const bootstrap = async (): Promise<void> => {
-      setStatus('loading')
-      const timeout = setTimeout(() => controller.abort(), SNAPSHOT_FETCH_TIMEOUT_MS)
-      try {
-        const response = await fetch(PROJECTION_2027_SNAPSHOT_URL, { cache: 'default', signal: controller.signal })
-        if (cancelled || settled) return
-        if (response.ok) {
-          const value: unknown = await response.json()
-          if (cancelled || settled) return
-          const snapshot = parseProjectionsSnapshotEntry(value)
-          if (snapshot !== null) {
-            const { computeProjection2027InputHash } = await import('./projection2027InputHash')
-            if (cancelled || settled) return
-            if (snapshot.inputHash === computeProjection2027InputHash()) {
-              adoptSnapshot(snapshot.raw, snapshot.generatedAt)
-              return
-            }
-          }
-        }
-      } catch {
-        // Falha no caminho rápido é esperada; o worker assume.
-      } finally {
-        clearTimeout(timeout)
-      }
-      if (cancelled || settled) return
-      startWorker()
-    }
-
-    void bootstrap()
-
-    return () => {
-      cancelled = true
-      settled = true
-      clearWatchdog()
-      controller.abort()
-      worker?.terminate()
-    }
-  }, [attempt])
-
-  const result = useMemo(
-    () => (rawResult ? deriveProjection2027Result(rawResult, scenario) : null),
-    [rawResult, scenario],
-  )
+function Projection2027SectionContent(): JSX.Element {
+  const { result, status, source, generatedAt, scenario, setScenario, retry } = useProjection2027()
   const sortedClubs = useMemo(() => (result ? sortClubs(result.clubs) : []), [result])
   const promotedClubs = useMemo(() => (result ? result.clubs.filter((club) => club.promoted) : []), [result])
   const { zones, text: zonesText } = zoneSummary(scenario)
@@ -197,7 +126,6 @@ export function Projection2027Section(): JSX.Element {
   const refreshing = status === 'loading' && result !== null
   const degraded = status === 'error' && result !== null
   const snapshotLabel = source === 'snapshot' ? dateLabel(generatedAt) : null
-  const retry = useCallback(() => setAttempt((count) => count + 1), [])
 
   return (
     <section className="br27-projections" id="projecoes-2027" aria-labelledby="br27-proj-title">
@@ -278,47 +206,7 @@ export function Projection2027Section(): JSX.Element {
           ) : (
             <>
               <p className="br27-proj-scroll-hint">Deslize a tabela para o lado para ver as probabilidades →</p>
-              <div
-                className="table-scroll br27-proj-scroll"
-                role="region"
-                aria-label="Projeções 2027 por clube; role para rolagem horizontal em telas pequenas"
-                tabIndex={0}
-              >
-                <table className="br27-proj-table">
-                  <thead>
-                    <tr>
-                      <th scope="col">Clube</th>
-                      <th scope="col" className="numeric">Pts esperados</th>
-                      <th scope="col" className="numeric">Título</th>
-                      <th scope="col" className="numeric">Libertadores <span className="sr-only">(1º–{effectiveZones.libertadoresTo}º)</span></th>
-                      <th scope="col" className="numeric">Sul-Americana</th>
-                      <th scope="col" className="numeric">Rebaixamento</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {sortedClubs.map((club) => (
-                      <tr key={club.id}>
-                        <th scope="row">
-                          {club.club}
-                          {club.promoted && (
-                            <span
-                              className="br27-badge"
-                              title={`${club.club} — promovido sem 2026 na Série A; ${priorDescription(club)}`}
-                            >
-                              Promovido
-                            </span>
-                          )}
-                        </th>
-                        <td className="numeric">{points.format(club.expectedPoints)}</td>
-                        <ProbabilityCell interval={club.titleInterval} label="Título" />
-                        <ProbabilityCell interval={club.libertadoresInterval} label={`Libertadores 1º–${effectiveZones.libertadoresTo}º`} />
-                        <ProbabilityCell interval={club.sudamericanaInterval} label="Sul-Americana" />
-                        <ProbabilityCell interval={club.relegationInterval} label="Rebaixamento" />
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <Projection2027Table result={result} zones={effectiveZones} />
             </>
           )}
 
@@ -360,5 +248,19 @@ export function Projection2027Section(): JSX.Element {
         </>
       )}
     </section>
+  )
+}
+
+/**
+ * Seção de projeções 2027. Dentro do `Projection2027Provider` do painel usa o
+ * resultado compartilhado; isolada (testes/uso avulso) cria o próprio provedor.
+ */
+export function Projection2027Section(): JSX.Element {
+  const existing = useOptionalProjection2027()
+  if (existing) return <Projection2027SectionContent />
+  return (
+    <Projection2027Provider enabled>
+      <Projection2027SectionContent />
+    </Projection2027Provider>
   )
 }

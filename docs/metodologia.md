@@ -104,7 +104,7 @@ listados em um disclosure. Cobertura parcial nunca é apresentada como completa.
 
 ## Projeções pré-temporada 2027
 
-A rota `/` (calendário 2027) expõe a projeção completa dos 380 jogos de
+A aba **Projeções & Cenários** (`/projecoes`) do painel 2027 — compartilhada com a tabela projetada de Início e Tabelas pelo `Projection2027Provider` — expõe a projeção completa dos 380 jogos de
 `data/serie-a-2027.json` antes de qualquer resultado: os 20 clubes começam com
 0 pontos, 0 jogos e H2H vazio, e o motor Monte Carlo é o mesmo da temporada
 2026 (`runMonteCarloProjection` em `src/projection.ts`, chamado por

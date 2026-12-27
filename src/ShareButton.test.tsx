@@ -28,7 +28,7 @@ describe('ShareButton', () => {
 
     await user.click(screen.getByRole('button', { name: 'Compartilhar' }))
 
-    expect(share).toHaveBeenCalledWith({ title: 'Brasileirão 2026 — Painel da Série A', url: window.location.href })
+    expect(share).toHaveBeenCalledWith({ title: 'Painel Brasileirão', url: window.location.href })
     expect(screen.queryByText('Link copiado!')).not.toBeInTheDocument()
   })
 

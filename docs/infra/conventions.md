@@ -38,6 +38,15 @@ CBF calendário (380 jogos)  ─┘        │                     src/sourceMet
   snapshot, atualiza só `url`/`collected` em reedição idêntica e falha alto se
   o conteúdo mudar; a Tabela Detalhada futura tem caminho/validator prontos em
   `scripts/lib/season2027Table.mjs` e `docs/ingestao-2027.md`.
+- **Elencos e jogadores (FotMob)**: `npm run collect:squads`
+  (`scripts/collect-squads-2027.mjs`) coleta, sob demanda e fora do updater, os
+  elencos atuais dos 20 clubes de 2027, as estatísticas por temporada
+  (Série A/B 2026 e 2027 quando existir) e os mapas de calor/chutes dos
+  jogadores; grava `data/source-snapshots/fotmob/` (+ `manifest.json` com URL,
+  `fetchedAt` e SHA-256 de cada arquivo) e regenera `src/squads2027.ts` e
+  `src/playerMaps2027.ts`. `--offline` reproduz os módulos byte a byte;
+  `--dry-run` mede sem escrever; o relatório de custo/cobertura está em
+  `docs/elencos-2027.md`.
 - Fontes secundárias (`scripts/backfill-xg-cards.mjs` → 365scores,
   `scripts/refresh-espn-scorers.mjs` → eventos de partida da ESPN para a artilharia)
   rodam sempre que há rede. O xG/cartões regrava quando `shouldRefreshSecondary`
@@ -380,7 +389,7 @@ inválido). Sem `--strict` o script é o alarme de sempre: sai 0, escreve
    incluindo o sentinela de dados — no gate final.
 2. `npm run build` — `tsc -b` + Vite; o build não pode depender de dado de rede.
 3. `npm run smoke:pages` — rebuilda com `GITHUB_PAGES=true` e valida assets e o
-   worker sob `/brasileirao-2026/`.
+   worker sob `/painel-brasileirao/`.
 4. Provar o gate `changed` em clone descartável: rodar o updater, conferir
    `before != after` com dado novo e `changed=false` na segunda execução.
 5. `npm run repro:gate` — prova offline os dois cenários do gate (vermelho com

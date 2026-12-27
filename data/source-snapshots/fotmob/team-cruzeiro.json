@@ -1,0 +1,563 @@
+{
+ "clubId": "cruzeiro",
+ "clubName": "Cruzeiro",
+ "teamId": 9781,
+ "teamName": "Cruzeiro",
+ "sourceUrl": "https://www.fotmob.com/en-GB/teams/9781/cruzeiro",
+ "fetchedAt": "2026-12-27T20:01:24.880Z",
+ "htmlSha256": "abad0d0aa5bcc889870c825c0025cac8acebc7550f0a0c315e5261a62b74f0a8",
+ "leagueSeasons": [
+  {
+   "league": "A",
+   "season": "2016",
+   "seasonId": "10271",
+   "name": "Série A 2016"
+  },
+  {
+   "league": "A",
+   "season": "2017",
+   "seasonId": "11289",
+   "name": "Série A 2017"
+  },
+  {
+   "league": "A",
+   "season": "2018",
+   "seasonId": "12515",
+   "name": "Série A 2018"
+  },
+  {
+   "league": "A",
+   "season": "2019",
+   "seasonId": "13680",
+   "name": "Série A 2019"
+  },
+  {
+   "league": "B",
+   "season": "2020",
+   "seasonId": "15029",
+   "name": "Série B 2020"
+  },
+  {
+   "league": "B",
+   "season": "2021",
+   "seasonId": "16202",
+   "name": "Série B 2021"
+  },
+  {
+   "league": "B",
+   "season": "2022",
+   "seasonId": "17417",
+   "name": "Série B 2022"
+  },
+  {
+   "league": "A",
+   "season": "2023",
+   "seasonId": "18982",
+   "name": "Série A 2023"
+  },
+  {
+   "league": "A",
+   "season": "2024",
+   "seasonId": "22978",
+   "name": "Série A 2024"
+  },
+  {
+   "league": "A",
+   "season": "2025",
+   "seasonId": "25077",
+   "name": "Série A 2025"
+  },
+  {
+   "league": "A",
+   "season": "2026",
+   "seasonId": "1000000388",
+   "name": "Série A 2026"
+  }
+ ],
+ "players": [
+  {
+   "id": 101584,
+   "name": "Cássio",
+   "shirt": 1,
+   "group": "GK",
+   "positionCodes": "GK",
+   "age": 39,
+   "birthDate": "1987-06-06",
+   "nationality": "BRA",
+   "heightCm": 195
+  },
+  {
+   "id": 1801534,
+   "name": "Marcelo",
+   "shirt": 24,
+   "group": "GK",
+   "positionCodes": null,
+   "age": 20,
+   "birthDate": "2006-02-12",
+   "nationality": "BRA",
+   "heightCm": null
+  },
+  {
+   "id": 1463167,
+   "name": "Leonardo",
+   "shirt": 41,
+   "group": "GK",
+   "positionCodes": "GK",
+   "age": 24,
+   "birthDate": "2002-04-19",
+   "nationality": "BRA",
+   "heightCm": null
+  },
+  {
+   "id": 1764866,
+   "name": "Vitor Lamounier",
+   "shirt": 51,
+   "group": "GK",
+   "positionCodes": null,
+   "age": 19,
+   "birthDate": "2007-10-18",
+   "nationality": "BRA",
+   "heightCm": null
+  },
+  {
+   "id": 1732742,
+   "name": "Otávio",
+   "shirt": 81,
+   "group": "GK",
+   "positionCodes": "GK",
+   "age": 21,
+   "birthDate": "2005-12-27",
+   "nationality": "BRA",
+   "heightCm": 191
+  },
+  {
+   "id": 1759878,
+   "name": "Kauã Moraes",
+   "shirt": 2,
+   "group": "DEF",
+   "positionCodes": "RB,LB",
+   "age": 20,
+   "birthDate": "2006-06-29",
+   "nationality": "BRA",
+   "heightCm": 174
+  },
+  {
+   "id": 840184,
+   "name": "Matías Viña",
+   "shirt": 6,
+   "group": "DEF",
+   "positionCodes": "LB",
+   "age": 29,
+   "birthDate": "1997-11-09",
+   "nationality": "URU",
+   "heightCm": 180
+  },
+  {
+   "id": 581920,
+   "name": "William",
+   "shirt": 12,
+   "group": "DEF",
+   "positionCodes": "RB",
+   "age": 31,
+   "birthDate": "1995-04-03",
+   "nationality": "BRA",
+   "heightCm": 176
+  },
+  {
+   "id": 750046,
+   "name": "Fabrício Bruno",
+   "shirt": 15,
+   "group": "DEF",
+   "positionCodes": "CB",
+   "age": 30,
+   "birthDate": "1996-02-12",
+   "nationality": "BRA",
+   "heightCm": 191
+  },
+  {
+   "id": 384587,
+   "name": "Lucas Villalba",
+   "shirt": 25,
+   "group": "DEF",
+   "positionCodes": "CB,LB",
+   "age": 32,
+   "birthDate": "1994-08-19",
+   "nationality": "ARG",
+   "heightCm": 177
+  },
+  {
+   "id": 805540,
+   "name": "Gabriel Rojas",
+   "shirt": 27,
+   "group": "DEF",
+   "positionCodes": "LB,LWB,LM",
+   "age": 29,
+   "birthDate": "1997-06-22",
+   "nationality": "ARG",
+   "heightCm": 173
+  },
+  {
+   "id": 1488554,
+   "name": "Jonathan Jesus",
+   "shirt": 34,
+   "group": "DEF",
+   "positionCodes": "CB",
+   "age": 22,
+   "birthDate": "2004-05-27",
+   "nationality": "BRA",
+   "heightCm": 187
+  },
+  {
+   "id": 1764862,
+   "name": "Nicolas",
+   "shirt": 42,
+   "group": "DEF",
+   "positionCodes": null,
+   "age": 20,
+   "birthDate": "2006-01-14",
+   "nationality": "BRA",
+   "heightCm": 174
+  },
+  {
+   "id": 1185338,
+   "name": "João Marcelo",
+   "shirt": 43,
+   "group": "DEF",
+   "positionCodes": "CB",
+   "age": 26,
+   "birthDate": "2000-06-13",
+   "nationality": "BRA",
+   "heightCm": 189
+  },
+  {
+   "id": 2464953,
+   "name": "Gustavo Alves",
+   "shirt": 54,
+   "group": "DEF",
+   "positionCodes": null,
+   "age": 19,
+   "birthDate": "2007-02-05",
+   "nationality": "BRA",
+   "heightCm": null
+  },
+  {
+   "id": 1950763,
+   "name": "Gustavo Carvalho",
+   "shirt": 60,
+   "group": "DEF",
+   "positionCodes": null,
+   "age": 19,
+   "birthDate": "2007-01-17",
+   "nationality": "BRA",
+   "heightCm": 171
+  },
+  {
+   "id": 1843222,
+   "name": "Vitor Hugo",
+   "shirt": 64,
+   "group": "DEF",
+   "positionCodes": null,
+   "age": 18,
+   "birthDate": "2008-06-12",
+   "nationality": "BRA",
+   "heightCm": 192
+  },
+  {
+   "id": 1950782,
+   "name": "Kelvin Coutinho",
+   "shirt": 84,
+   "group": "DEF",
+   "positionCodes": null,
+   "age": 20,
+   "birthDate": "2006-01-12",
+   "nationality": "BRA",
+   "heightCm": 180
+  },
+  {
+   "id": 1733226,
+   "name": "Zé Lucas",
+   "shirt": 5,
+   "group": "MID",
+   "positionCodes": "CDM,CM",
+   "age": 18,
+   "birthDate": "2008-03-23",
+   "nationality": "BRA",
+   "heightCm": 174
+  },
+  {
+   "id": 900043,
+   "name": "Matheus Henrique",
+   "shirt": 7,
+   "group": "MID",
+   "positionCodes": "CDM,CM",
+   "age": 29,
+   "birthDate": "1997-12-19",
+   "nationality": "BRA",
+   "heightCm": 175
+  },
+  {
+   "id": 580604,
+   "name": "Gérson",
+   "shirt": 8,
+   "group": "MID",
+   "positionCodes": "CDM,LW,RW",
+   "age": 29,
+   "birthDate": "1997-05-20",
+   "nationality": "BRA",
+   "heightCm": 184
+  },
+  {
+   "id": 522651,
+   "name": "Matheus Pereira",
+   "shirt": 10,
+   "group": "MID",
+   "positionCodes": "CAM",
+   "age": 30,
+   "birthDate": "1996-05-05",
+   "nationality": "BRA",
+   "heightCm": 176
+  },
+  {
+   "id": 346004,
+   "name": "Lucas Silva",
+   "shirt": 16,
+   "group": "MID",
+   "positionCodes": "CDM",
+   "age": 33,
+   "birthDate": "1993-02-16",
+   "nationality": "BRA",
+   "heightCm": 181
+  },
+  {
+   "id": 1372179,
+   "name": "Wesley",
+   "shirt": 20,
+   "group": "MID",
+   "positionCodes": "LW,LM,RM",
+   "age": 21,
+   "birthDate": "2005-03-05",
+   "nationality": "BRA",
+   "heightCm": 181
+  },
+  {
+   "id": 388605,
+   "name": "Lucas Daniel Romero",
+   "shirt": 29,
+   "group": "MID",
+   "positionCodes": "CDM,CM",
+   "age": 32,
+   "birthDate": "1994-04-18",
+   "nationality": "ARG",
+   "heightCm": 172
+  },
+  {
+   "id": 1819597,
+   "name": "Rhuan Gabriel",
+   "shirt": 40,
+   "group": "MID",
+   "positionCodes": null,
+   "age": 20,
+   "birthDate": "2006-02-06",
+   "nationality": "BRA",
+   "heightCm": 176
+  },
+  {
+   "id": 1950752,
+   "name": "André Balbino",
+   "shirt": 55,
+   "group": "MID",
+   "positionCodes": null,
+   "age": 19,
+   "birthDate": "2007-05-11",
+   "nationality": "BRA",
+   "heightCm": 180
+  },
+  {
+   "id": 1950747,
+   "name": "Alessandro",
+   "shirt": 56,
+   "group": "MID",
+   "positionCodes": null,
+   "age": 19,
+   "birthDate": "2007-08-22",
+   "nationality": "BRA",
+   "heightCm": 185
+  },
+  {
+   "id": 1950785,
+   "name": "Eduardo Pape",
+   "shirt": 58,
+   "group": "MID",
+   "positionCodes": "CM,CDM,CAM",
+   "age": 17,
+   "birthDate": "2009-03-20",
+   "nationality": "BRA",
+   "heightCm": null
+  },
+  {
+   "id": 1560063,
+   "name": "João Costa",
+   "shirt": 67,
+   "group": "MID",
+   "positionCodes": "RW,LWB,RM,LM",
+   "age": 21,
+   "birthDate": "2005-03-28",
+   "nationality": "POR",
+   "heightCm": 178
+  },
+  {
+   "id": 683709,
+   "name": "Bruno Rodrigues",
+   "shirt": 9,
+   "group": "ATT",
+   "positionCodes": "LW,ST,RW,CAM",
+   "age": 29,
+   "birthDate": "1997-03-07",
+   "nationality": "BRA",
+   "heightCm": 177
+  },
+  {
+   "id": 846369,
+   "name": "Luis Sinisterra",
+   "shirt": 17,
+   "group": "ATT",
+   "positionCodes": "LW",
+   "age": 27,
+   "birthDate": "1999-06-17",
+   "nationality": "COL",
+   "heightCm": 172
+  },
+  {
+   "id": 964661,
+   "name": "Kaio Jorge",
+   "shirt": 19,
+   "group": "ATT",
+   "positionCodes": "ST",
+   "age": 24,
+   "birthDate": "2002-01-24",
+   "nationality": "BRA",
+   "heightCm": 182
+  },
+  {
+   "id": 1680191,
+   "name": "Néiser Villarreal",
+   "shirt": 22,
+   "group": "ATT",
+   "positionCodes": "ST",
+   "age": 21,
+   "birthDate": "2005-04-24",
+   "nationality": "COL",
+   "heightCm": 186
+  },
+  {
+   "id": 1843214,
+   "name": "Felipe Morais",
+   "shirt": 38,
+   "group": "ATT",
+   "positionCodes": "LW",
+   "age": 18,
+   "birthDate": "2008-08-29",
+   "nationality": "BRA",
+   "heightCm": 175
+  },
+  {
+   "id": 1842711,
+   "name": "Rayan Lelis",
+   "shirt": 57,
+   "group": "ATT",
+   "positionCodes": "RW",
+   "age": 19,
+   "birthDate": "2007-01-19",
+   "nationality": "BRA",
+   "heightCm": null
+  },
+  {
+   "id": 1950783,
+   "name": "Danilo Gimenes",
+   "shirt": 59,
+   "group": "ATT",
+   "positionCodes": null,
+   "age": 19,
+   "birthDate": "2007-02-25",
+   "nationality": "BRA",
+   "heightCm": 180
+  },
+  {
+   "id": 1695248,
+   "name": "Kenji",
+   "shirt": 70,
+   "group": "ATT",
+   "positionCodes": "LW",
+   "age": 20,
+   "birthDate": "2006-01-30",
+   "nationality": "BRA",
+   "heightCm": 179
+  },
+  {
+   "id": 1090238,
+   "name": "Gabriel Pec",
+   "shirt": 77,
+   "group": "ATT",
+   "positionCodes": "RW,CAM",
+   "age": 25,
+   "birthDate": "2001-02-11",
+   "nationality": "BRA",
+   "heightCm": 173
+  },
+  {
+   "id": 1848717,
+   "name": "Pietro",
+   "shirt": 79,
+   "group": "ATT",
+   "positionCodes": null,
+   "age": 18,
+   "birthDate": "2008-12-21",
+   "nationality": "BRA",
+   "heightCm": 181
+  },
+  {
+   "id": 389202,
+   "name": "Wanderson",
+   "shirt": 94,
+   "group": "ATT",
+   "positionCodes": "LW",
+   "age": 32,
+   "birthDate": "1994-10-07",
+   "nationality": "BRA",
+   "heightCm": 176
+  },
+  {
+   "id": 1285291,
+   "name": "Luciano Rodríguez",
+   "shirt": 97,
+   "group": "ATT",
+   "positionCodes": "ST,RM,LW,LM",
+   "age": 23,
+   "birthDate": "2003-07-16",
+   "nationality": "URU",
+   "heightCm": 179
+  },
+  {
+   "id": 1626714,
+   "name": "Keny Arroyo",
+   "shirt": 99,
+   "group": "ATT",
+   "positionCodes": "RW,RM,LW",
+   "age": 20,
+   "birthDate": "2006-02-14",
+   "nationality": "ECU",
+   "heightCm": 174
+  },
+  {
+   "id": 1255210,
+   "name": "Marquinhos",
+   "shirt": null,
+   "group": "ATT",
+   "positionCodes": "RW",
+   "age": 23,
+   "birthDate": "2003-04-07",
+   "nationality": "BRA",
+   "heightCm": 175
+  }
+ ]
+}

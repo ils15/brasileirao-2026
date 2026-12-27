@@ -91,6 +91,22 @@ com fórmula explícita e base amostral declarada.
 | **Fronteira do modelo** | 5.319 partidas completas de 2012–2025 podem alimentar treino, projeções, calibração e backtests. As 3.857 partidas OpenFootball de 2003–2011 servem apenas ao H2H descritivo | Metodologia · `historicalSeasons.ts` |
 | **Snapshot estático** | Sem API nem atualização em runtime; o instante de geração e o corte do pacote corrente ficam em `docs/atualizacoes.md` e na aba Dados & Auditoria. Captura individual das fontes e horário da publicação não foram registrados | Badge em todas as telas |
 
+## Elencos e jogadores (Série A 2027)
+
+| Termo padronizado | Definição / fórmula | Onde aparece |
+|---|---|---|
+| **Elenco 2027** | Jogadores listados na página do clube no FotMob na data de coleta (`collectedAt` de `SQUADS_SOURCE`), agrupados em goleiros, defensores, meio-campistas e atacantes; técnico não entra | Aba Elencos & Comparador, exportações/diagnóstico |
+| **Temporada 2026 / 2027 (jogador)** | Estatística de liga do jogador no ano: Série A (16 clubes) ou Série B (os 4 promovidos em 2026); `playerStatsBySeason[temporada]` traz uma linha por jogador com `league` (`A`/`B`) | Ficha do jogador, comparador, tabela do elenco |
+| **Jogos / Minutos** | `MatchesPlayed`/`MinutesPlayed` do arquivo `mins_played` do FotMob (só quem entrou em campo ao menos 1 minuto) | Tabela do elenco, ficha, comparador |
+| **xG / xA (jogador)** | Gols esperados e assistências esperadas do FotMob (Opta) na liga da temporada, somados por jogador; arredondados a 1 casa na exibição | Ficha, comparador |
+| **Por 90 minutos** | Valor total × 90 ÷ minutos; nulo quando minutos = 0; arredondado a 2 casas | Comparador (bloco “Por 90 minutos”), ficha |
+| **Mapa de calor** | Grade 10×6 do campo (ataque para a direita) com a contagem de pontos de `firstSeasonStats.heatmap.coordinates`; opacidade proporcional à contagem da célula | Ficha, comparador (`PitchMap`) |
+| **Mapa de chutes** | Cada finalização de `firstSeasonStats.shotmap` em coordenadas 0–100 (x do gol próprio ao adversário, y entre laterais), raio proporcional ao xG, cor por desfecho (gol, no alvo, bloqueado, fora) | Ficha, comparador (`PitchMap`) |
+| **Fora da área / cabeceio** | `isFromInsideBox`/`box = OutsideBox` e `shotType = Header` do shotmap; usado no filtro de distância e no texto da legenda | Ficha (filtro), notas dos mapas |
+| **Vantagem (comparador)** | Quem tem o melhor valor na métrica: maior para gols, assistências, xG, xA, jogos, minutos e por 90; **menor** para cartões amarelos/vermelhos; empate quando o valor exibido é igual; métrica neutra (minutos por jogo) fica com `—` e não entra na contagem “A lidera X de Y” | Comparador mano a mano |
+| **Temporada do comparador** | `?temporada=` (default a mais recente com dados); 2026 hoje, 2027 quando o FotMob publicar — o seletor aparece só com duas ou mais temporadas | Elencos & Comparador |
+| **Fonte dos elencos e mapas** | FotMob: página do clube e página do jogador (`script#__NEXT_DATA__` → `props.pageProps.fallback`), estatísticas em `data.fotmob.com/stats/<liga>/season/<seasonId>/<métrica>.json`; snapshots + manifesto com SHA-256 em `docs/elencos-2027.md` | `SQUADS_SOURCE`, `PLAYER_MAPS_SOURCE` |
+
 ## Convenções de exibição
 
 - **Números, pontos e percentuais** usam fonte monoespaçada com

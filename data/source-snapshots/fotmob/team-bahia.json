@@ -1,0 +1,425 @@
+{
+ "clubId": "bahia",
+ "clubName": "Bahia",
+ "teamId": 7877,
+ "teamName": "Bahia",
+ "sourceUrl": "https://www.fotmob.com/en-GB/teams/7877/bahia",
+ "fetchedAt": "2026-12-27T20:01:24.687Z",
+ "htmlSha256": "1e0c6924e05ef0f1166a8dc12661a3209cd7354905ea0a158322e735ab527b17",
+ "leagueSeasons": [
+  {
+   "league": "A",
+   "season": "2017",
+   "seasonId": "11289",
+   "name": "Série A 2017"
+  },
+  {
+   "league": "A",
+   "season": "2018",
+   "seasonId": "12515",
+   "name": "Série A 2018"
+  },
+  {
+   "league": "A",
+   "season": "2019",
+   "seasonId": "13680",
+   "name": "Série A 2019"
+  },
+  {
+   "league": "A",
+   "season": "2020",
+   "seasonId": "15027",
+   "name": "Série A 2020"
+  },
+  {
+   "league": "A",
+   "season": "2021",
+   "seasonId": "16201",
+   "name": "Série A 2021"
+  },
+  {
+   "league": "B",
+   "season": "2022",
+   "seasonId": "17417",
+   "name": "Série B 2022"
+  },
+  {
+   "league": "A",
+   "season": "2023",
+   "seasonId": "18982",
+   "name": "Série A 2023"
+  },
+  {
+   "league": "A",
+   "season": "2024",
+   "seasonId": "22978",
+   "name": "Série A 2024"
+  },
+  {
+   "league": "A",
+   "season": "2025",
+   "seasonId": "25077",
+   "name": "Série A 2025"
+  },
+  {
+   "league": "A",
+   "season": "2026",
+   "seasonId": "1000000388",
+   "name": "Série A 2026"
+  }
+ ],
+ "players": [
+  {
+   "id": 322966,
+   "name": "Guido Herrera",
+   "shirt": 17,
+   "group": "GK",
+   "positionCodes": "GK",
+   "age": 34,
+   "birthDate": "1992-02-29",
+   "nationality": "ARG",
+   "heightCm": 187
+  },
+  {
+   "id": 124130,
+   "name": "Léo Vieira",
+   "shirt": 22,
+   "group": "GK",
+   "positionCodes": "GK",
+   "age": 36,
+   "birthDate": "1990-09-22",
+   "nationality": "BRA",
+   "heightCm": 193
+  },
+  {
+   "id": 812077,
+   "name": "Ronaldo",
+   "shirt": 96,
+   "group": "GK",
+   "positionCodes": "GK",
+   "age": 30,
+   "birthDate": "1996-08-22",
+   "nationality": "BRA",
+   "heightCm": 194
+  },
+  {
+   "id": 1343136,
+   "name": "Marco Moreno",
+   "shirt": 3,
+   "group": "DEF",
+   "positionCodes": "CB",
+   "age": 25,
+   "birthDate": "2001-02-20",
+   "nationality": "ESP",
+   "heightCm": 191
+  },
+  {
+   "id": 844161,
+   "name": "Kanu",
+   "shirt": 4,
+   "group": "DEF",
+   "positionCodes": "CB",
+   "age": 29,
+   "birthDate": "1997-03-07",
+   "nationality": "BRA",
+   "heightCm": 186
+  },
+  {
+   "id": 1617809,
+   "name": "Román Gómez",
+   "shirt": 31,
+   "group": "DEF",
+   "positionCodes": "RB,CB",
+   "age": 22,
+   "birthDate": "2004-07-14",
+   "nationality": "ARG",
+   "heightCm": 181
+  },
+  {
+   "id": 638782,
+   "name": "David Duarte",
+   "shirt": 33,
+   "group": "DEF",
+   "positionCodes": "CB",
+   "age": 31,
+   "birthDate": "1995-01-24",
+   "nationality": "BRA",
+   "heightCm": 192
+  },
+  {
+   "id": 1652050,
+   "name": "Luiz Gustavo",
+   "shirt": 43,
+   "group": "DEF",
+   "positionCodes": "CB",
+   "age": 20,
+   "birthDate": "2006-04-12",
+   "nationality": "BRA",
+   "heightCm": 188
+  },
+  {
+   "id": 1355337,
+   "name": "Marcos Victor",
+   "shirt": 44,
+   "group": "DEF",
+   "positionCodes": "RB,CB",
+   "age": 25,
+   "birthDate": "2001-12-26",
+   "nationality": "BRA",
+   "heightCm": 185
+  },
+  {
+   "id": 1174329,
+   "name": "Luciano Juba",
+   "shirt": 46,
+   "group": "DEF",
+   "positionCodes": "LB,LWB",
+   "age": 27,
+   "birthDate": "1999-08-29",
+   "nationality": "BRA",
+   "heightCm": 176
+  },
+  {
+   "id": 1462841,
+   "name": "Zé Guilherme",
+   "shirt": 66,
+   "group": "DEF",
+   "positionCodes": "LB",
+   "age": 21,
+   "birthDate": "2005-03-16",
+   "nationality": "BRA",
+   "heightCm": 181
+  },
+  {
+   "id": 1743199,
+   "name": "Fred",
+   "shirt": 83,
+   "group": "DEF",
+   "positionCodes": "RB",
+   "age": 20,
+   "birthDate": "2006-05-23",
+   "nationality": "BRA",
+   "heightCm": 178
+  },
+  {
+   "id": 934675,
+   "name": "Jean Lucas",
+   "shirt": 6,
+   "group": "MID",
+   "positionCodes": "CM,CDM,CAM",
+   "age": 28,
+   "birthDate": "1998-06-22",
+   "nationality": "BRA",
+   "heightCm": 181
+  },
+  {
+   "id": 263937,
+   "name": "Éverton Ribeiro",
+   "shirt": 10,
+   "group": "MID",
+   "positionCodes": "CM,CAM",
+   "age": 37,
+   "birthDate": "1989-04-10",
+   "nationality": "BRA",
+   "heightCm": 171
+  },
+  {
+   "id": 1118194,
+   "name": "Rodrigo Nestor",
+   "shirt": 11,
+   "group": "MID",
+   "positionCodes": "CM,LM,CDM,CAM",
+   "age": 26,
+   "birthDate": "2000-08-09",
+   "nationality": "BRA",
+   "heightCm": 175
+  },
+  {
+   "id": 1028125,
+   "name": "Erick",
+   "shirt": 14,
+   "group": "MID",
+   "positionCodes": "CM,CDM",
+   "age": 29,
+   "birthDate": "1997-11-14",
+   "nationality": "BRA",
+   "heightCm": 176
+  },
+  {
+   "id": 902826,
+   "name": "Michel Araújo",
+   "shirt": 15,
+   "group": "MID",
+   "positionCodes": "CM",
+   "age": 30,
+   "birthDate": "1996-09-28",
+   "nationality": "URU",
+   "heightCm": 178
+  },
+  {
+   "id": 1515144,
+   "name": "Lautaro López",
+   "shirt": 18,
+   "group": "MID",
+   "positionCodes": "CM,CDM",
+   "age": 21,
+   "birthDate": "2005-03-30",
+   "nationality": "ARG",
+   "heightCm": 184
+  },
+  {
+   "id": 1116234,
+   "name": "Caio Alexandre",
+   "shirt": 19,
+   "group": "MID",
+   "positionCodes": "CM,CDM",
+   "age": 27,
+   "birthDate": "1999-02-24",
+   "nationality": "BRA",
+   "heightCm": 175
+  },
+  {
+   "id": 1020027,
+   "name": "Nicolás Acevedo",
+   "shirt": 26,
+   "group": "MID",
+   "positionCodes": "CM,RB,CDM",
+   "age": 27,
+   "birthDate": "1999-04-14",
+   "nationality": "URU",
+   "heightCm": 173
+  },
+  {
+   "id": 1804813,
+   "name": "David Martins",
+   "shirt": 63,
+   "group": "MID",
+   "positionCodes": null,
+   "age": 19,
+   "birthDate": "2007-09-15",
+   "nationality": "BRA",
+   "heightCm": null
+  },
+  {
+   "id": 1797950,
+   "name": "Wendel",
+   "shirt": 67,
+   "group": "MID",
+   "positionCodes": null,
+   "age": 20,
+   "birthDate": "2006-02-28",
+   "nationality": "BRA",
+   "heightCm": 182
+  },
+  {
+   "id": 937552,
+   "name": "Ademir",
+   "shirt": 7,
+   "group": "ATT",
+   "positionCodes": "RW,RM",
+   "age": 31,
+   "birthDate": "1995-02-16",
+   "nationality": "BRA",
+   "heightCm": 172
+  },
+  {
+   "id": 1250658,
+   "name": "Alejo Véliz",
+   "shirt": 9,
+   "group": "ATT",
+   "positionCodes": "ST",
+   "age": 23,
+   "birthDate": "2003-09-19",
+   "nationality": "ARG",
+   "heightCm": 186
+  },
+  {
+   "id": 179083,
+   "name": "Willian José",
+   "shirt": 12,
+   "group": "ATT",
+   "positionCodes": "ST",
+   "age": 35,
+   "birthDate": "1991-11-23",
+   "nationality": "BRA",
+   "heightCm": 189
+  },
+  {
+   "id": 1340527,
+   "name": "Erick Pulga",
+   "shirt": 16,
+   "group": "ATT",
+   "positionCodes": "LW,ST,RW,CAM",
+   "age": 26,
+   "birthDate": "2000-10-02",
+   "nationality": "BRA",
+   "heightCm": 169
+  },
+  {
+   "id": 1338045,
+   "name": "Mateo Sanabria",
+   "shirt": 23,
+   "group": "ATT",
+   "positionCodes": "RW",
+   "age": 22,
+   "birthDate": "2004-03-31",
+   "nationality": "ARG",
+   "heightCm": 178
+  },
+  {
+   "id": 295103,
+   "name": "Everaldo",
+   "shirt": 27,
+   "group": "ATT",
+   "positionCodes": "ST",
+   "age": 35,
+   "birthDate": "1991-07-05",
+   "nationality": "BRA",
+   "heightCm": 181
+  },
+  {
+   "id": 1784621,
+   "name": "Kauê Furquim",
+   "shirt": 57,
+   "group": "ATT",
+   "positionCodes": "RW",
+   "age": 17,
+   "birthDate": "2009-02-27",
+   "nationality": "BRA",
+   "heightCm": 177
+  },
+  {
+   "id": 1664010,
+   "name": "Ruan Pablo",
+   "shirt": 77,
+   "group": "ATT",
+   "positionCodes": "RW",
+   "age": 18,
+   "birthDate": "2008-07-23",
+   "nationality": "BRA",
+   "heightCm": 183
+  },
+  {
+   "id": 1790209,
+   "name": "Dell",
+   "shirt": 89,
+   "group": "ATT",
+   "positionCodes": "ST",
+   "age": 18,
+   "birthDate": "2008-06-09",
+   "nationality": "BRA",
+   "heightCm": 174
+  },
+  {
+   "id": 1136409,
+   "name": "Cristian Olivera",
+   "shirt": 99,
+   "group": "ATT",
+   "positionCodes": "RW,RWB,LW",
+   "age": 24,
+   "birthDate": "2002-04-17",
+   "nationality": "URU",
+   "heightCm": 175
+  }
+ ]
+}

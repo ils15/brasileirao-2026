@@ -1,7 +1,7 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react'
 
 /** Quando a UI quebra, o código e os dados continuam auditáveis no repositório. */
-const REPOSITORY_URL = 'https://github.com/ils15/brasileirao-2026'
+const REPOSITORY_URL = 'https://github.com/ils15/painel-brasileirao'
 
 interface AppErrorBoundaryProps {
   children: ReactNode

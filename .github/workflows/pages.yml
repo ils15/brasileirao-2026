@@ -70,5 +70,5 @@ jobs:
       - name: Compare published bundle with this commit
         continue-on-error: true
         env:
-          FRESHNESS_URL: https://ils15.github.io/brasileirao-2026/
+          FRESHNESS_URL: https://ils15.github.io/painel-brasileirao/
         run: node scripts/check-deploy-freshness.mjs --expect-sha=${{ github.sha }}

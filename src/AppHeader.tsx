@@ -1,6 +1,6 @@
 import { Link, NavLink } from 'react-router-dom'
 import { useEffect, useState, type JSX } from 'react'
-import { APP_ROUTES } from './navigation'
+import { ARCHIVE_SEASON, routesForSeason, type SeasonId } from './navigation'
 import { ShareButton } from './ShareButton'
 import { ThemeToggle } from './ThemeToggle'
 import type { ThemeMode } from './useThemeMode'
@@ -22,8 +22,11 @@ export function BrandMark(): JSX.Element {
  * Header fixo: marca, navegação desktop (as mesmas rotas da barra inferior
  * mobile) e o controle de tema. Em telas pequenas o CSS esconde a nav — a
  * navegação fica na barra inferior (`MobileNav`).
+ *
+ * A temporada muda rótulos, destinos e o selo: `/` é a temporada corrente
+ * (2027) e `/2026` é o arquivo histórico.
  */
-export function AppHeader({ themeMode, onThemeChange }: { themeMode: ThemeMode; onThemeChange: (mode: ThemeMode) => void }): JSX.Element {
+export function AppHeader({ themeMode, onThemeChange, season }: { themeMode: ThemeMode; onThemeChange: (mode: ThemeMode) => void; season: SeasonId }): JSX.Element {
   const [isCondensed, setIsCondensed] = useState(false)
   useEffect(() => {
     const onScroll = (): void => setIsCondensed(window.scrollY > 24)
@@ -31,18 +34,20 @@ export function AppHeader({ themeMode, onThemeChange }: { themeMode: ThemeMode; 
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
+  const homePath = season === ARCHIVE_SEASON ? '/2026' : '/'
+  const isArchive = season === ARCHIVE_SEASON
   return (
     <header className={isCondensed ? 'site-header is-condensed' : 'site-header'}>
-      <Link className="brand" to="/" aria-label="Brasileirão 2026, início">
+      <Link className="brand" to={homePath} aria-label={`Painel Brasileirão ${season}, início`}>
         <BrandMark />
-        <span className="brand-copy"><strong>BRASILEIRÃO</strong><small>SÉRIE A · 2026</small></span>
+        <span className="brand-copy"><strong>PAINEL BRASILEIRÃO</strong><small>{isArchive ? `ARQUIVO · ${season}` : `SÉRIE A · ${season}`}</small></span>
       </Link>
       <nav className="header-nav" aria-label="Navegação principal">
-        {APP_ROUTES.map((route) => (
+        {routesForSeason(season).map((route) => (
           <NavLink
             key={route.id}
             to={route.path}
-            end={route.path === '/'}
+            end={route.id === 'visao-geral'}
             className={({ isActive }) => (isActive ? 'header-link is-active' : 'header-link')}
           >
             <route.icon aria-hidden="true" size={15} strokeWidth={2.2} />
@@ -51,7 +56,7 @@ export function AppHeader({ themeMode, onThemeChange }: { themeMode: ThemeMode; 
         ))}
       </nav>
       <div className="header-actions">
-        <span className="season-pill"><span aria-hidden="true" /> TEMPORADA 2026</span>
+        <span className="season-pill"><span aria-hidden="true" /> {isArchive ? `ARQUIVO ${season}` : `TEMPORADA ${season}`}</span>
         <ShareButton />
         <ThemeToggle value={themeMode} onChange={onThemeChange} />
       </div>

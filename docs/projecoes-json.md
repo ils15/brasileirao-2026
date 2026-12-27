@@ -184,7 +184,7 @@ O painel de Projeções lê este arquivo antes de simular (`src/projectionsSnaps
 valida, `ProjectionContext` decide):
 
 - URL montada com `import.meta.env.BASE_URL` — sob o Pages o base é
-  `/brasileirao-2026/` — e `cache: 'no-cache'`, para o browser não servir uma
+  `/painel-brasileirao/` — e `cache: 'no-cache'`, para o browser não servir uma
   cópia velha sem revalidar.
 - O documento só é adotado quando `schemaVersion` é **exatamente 2**, as
   contagens e o `pointCurve` fecham o contrato e `inputHash` é igual ao
